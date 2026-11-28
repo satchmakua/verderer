@@ -2,10 +2,66 @@
 
 *(formerly Druid)*
 
-> An immutable, provable record of what the government's environmental data said — and how it is being changed.
+> A tamper-evident record of what the government's environmental data said, and how it's being changed.
 
-**Live: [verderer.satchelhamilton.com](https://verderer.satchelhamilton.com)** — the public
-record, with downloadable proof bundles, WARCs, and in-browser offline verification.
+**Live: [verderer.satchelhamilton.com](https://verderer.satchelhamilton.com).** The public
+record, with downloadable proof bundles, WARCs and offline verification in your browser.
+
+![The Verderer home page: sources watched, changes detected and signed log entries](docs/img/home.png)
+
+Verderer keeps watch on a curated set of important US government environmental pages
+and datasets (20 right now). Every few hours it fetches each one, records what it saw
+in a signed, tamper-evident log, and flags the changes that matter: a definition
+swapped, a threshold edited, a dataset that quietly shifted. Byte-level noise gets
+ignored.
+
+The part I care most about is the **proof bundle**. You can download one for any source
+and verify it **offline**, without trusting the government or me. There's already a
+volunteer rescue community doing great archiving work (EDGI, PEDP, End-of-Term, Data
+Rescue Project), and Verderer is meant to sit next to them. It adds two things none of
+them treat as primary: **proof that an observation is intact**, and **classified
+detection of manipulation**.
+
+**Status:** the roadmap is complete (2026-07-21) and the watchdog runs on its own. A
+GitHub Actions workflow re-checks the curated set every 6 hours, and the record has
+already caught its first real change. See [ROADMAP.md](ROADMAP.md).
+
+## What's in it
+
+- **The log.** A Merkle log written in Rust, with C2SP signed checkpoints published as
+  tile files, so a verifier can recompute proofs with no live service.
+- **Time anchors.** Every scheduled run has DigiCert and FreeTSA timestamp the log head
+  (RFC 3161), so live proofs carry an independent "existed no later than". On top of
+  that, a Bitcoin-confirmed OpenTimestamps proof over the live checkpoint verifies
+  offline against the block header it carries.
+- **Witnesses and gossip.** Multi-party witness cosignatures with quorum verification.
+  And `verderer verify-consistency` proves, offline and under a pinned key, that a later
+  checkpoint *extends* an earlier one, so a forked, shrunk or rewritten log gets caught.
+- **Change detection.** Five layers, over static pages, JS-rendered tools and
+  scientific/tabular datasets (CSV/JSON, NetCDF/HDF, zip/xlsx). It compares numbers
+  across units (`10 ppb` == `0.010 ppm`), does structure- and table-aware diffs,
+  suppresses rendered-DOM noise, and treats a limit in a PFAS or NAAQS table row as a
+  regulatory number.
+- **Triage.** Ranks reworded passages and drafts plain-language summaries for a reviewer.
+- **Archives.** Every observation is stored as a standard WARC that any archive tool can
+  read (`verderer export` ships them). A federated overlay cross-references third-party
+  archives (Wayback CDX) against Verderer's own attested record and badges what carries
+  a proof.
+- **Polite collection.** It honors robots.txt (Disallow + Crawl-delay), rate-limits per
+  host with backoff, and uses conditional GET, so a `304` logs nothing.
+- **Running it.** `verderer run` re-observes each target on its own cadence, appends
+  diffs and fires alerts. It's restart-safe, with `--once` for cron/systemd (see
+  [docs/deployment.md](docs/deployment.md)). Storage is S3-portable, and there are
+  independent mirrors and an independently run witness.
+- **The public site.** A browsable Astro record written in plain language: one *change*
+  per comparison with its net effect, reversals linked, error-page churn set aside.
+  It has a [weekly digest](https://verderer.satchelhamilton.com/digest) (and
+  `/digest.xml`), RSS, search, and in-browser (WASM) offline proof verification. Alerts
+  go out per change over a webhook, email or a GitHub issue
+  ([docs/deployment.md](docs/deployment.md#alerts)).
+- **Hardening.** Hypothesis fuzzing checks that the differ and the WARC reader never
+  crash on untrusted bytes, and a 100k-leaf scale test checks that inclusion and
+  consistency proofs stay logarithmic.
 
 ## Pin the log's key
 
@@ -18,71 +74,18 @@ Checkpoints of the live log are C2SP signed notes under the origin
 
 Pin it from here (or from an independent mirror of this README), then bind your checks to
 it: `verderer verify-consistency gossip.json --pubkey <hex above>`. A proof verified only
-under a bundle's *own* embedded key proves internal consistency — the pinned key is what
-ties it to Verderer's log. (The 2026-07-16 → 2026-07-20 bootstrap snapshot was signed by a
-now-retired development key; it stays archived under the `pre-m15-snapshot` tag and on the
-Wayback/Software Heritage mirrors, and bundles downloaded from it remain offline-valid
-under their own embedded key.)
-
-Verderer continuously observes a curated set of high-value U.S. government environmental
-pages and datasets, cryptographically attests every observation in a tamper-evident
-ledger, detects *meaningful* change (definition swaps, threshold edits, silent dataset
-shifts — not byte noise), and emits a public, citable, self-verifying record. Its
-differentiator: a **downloadable proof bundle** anyone can verify **offline**, trusting
-neither the government nor Verderer's operators. Complementary to the volunteer rescue
-ecosystem (EDGI, PEDP, End-of-Term, Data Rescue Project) — adding the two things none of
-them treat as primary: **provable observation integrity** and **classified manipulation
-detection**.
-
-**Status:** **the roadmap is complete (2026-07-21) — a running watchdog with a fully closed
-trust core.** Phase 7 (M15) continuous cloud operation is live (a GitHub Actions workflow
-re-observes the curated set every 6 h, unattended; the record has already caught its first real
-change), and the last trust-core item — M13b/OpenTimestamps — landed: a real Bitcoin-confirmed
-OTS proof over the live checkpoint verifies **offline** against its carried block header. A provable trust spine: a Rust
-Merkle log, C2SP signed checkpoints published as
-tile files (M2c) so verifiers recompute proofs with no live service, RFC 3161 anchors from
-independent TSAs (M2b), and multi-party **witness cosignatures** with quorum verification
-(M8). Change detection spans five layers over static pages, JS-rendered tools (M3b render
-collector), and scientific/tabular datasets — CSV/JSON, NetCDF/HDF, zip/xlsx (M4a/M4b) — plus
-reviewer-aid triage that ranks reworded passages and drafts plain-language summaries (M6). A
-federated overlay (M7) cross-references third-party archives (Wayback CDX) with Verderer's
-attested record, badging what carries a proof. The public product: a browsable Astro record
-with RSS, webhook/email alerts, search, and in-browser (WASM) offline proof verification.
-Collection is **polite by construction** (M9): robots.txt (Disallow + Crawl-delay), per-host
-rate-limiting with backoff, and conditional GET (a `304` logs nothing). And it now **runs
-itself** (M10): `verderer run` re-observes the curated set on each target's cadence, appends
-diffs, and fires alerts on its own — restart-safe, with `--once` for cron/systemd (see
-[docs/deployment.md](docs/deployment.md)). Every observation is archived as a standards
-**WARC** (M11) — attested by `warc_record_hash`, recoverable by any archive tool, shipped by
-`verderer export` — so Verderer interoperates with the rescue ecosystem (Wayback / End-of-Term /
-EDGI). **The Phase 5–6 arc is complete (2026-07-17)**: live at [verderer.satchelhamilton.com](https://verderer.satchelhamilton.com), S3-portable storage, independent mirrors, an independently-run witness, fuzz/scale hardening, and a curated set with published criteria (20 targets since 2026-11). Detection got sharper (M12): pint cross-unit
-numerics (`10 ppb` == `0.010 ppm`), structure/table-aware localized diffs, rendered-DOM noise
-suppression, and an index-column truncation fix. And **gossip** closes the equivocation gap
-(M13a): `verderer verify-consistency` proves — offline, under a pinned key — that a later
-checkpoint *extends* an earlier one, so a forked, shrunk, or rewritten log is caught. And the
-core is now **stress-tested** (M14d-1): Hypothesis fuzzing proves the differ and the WARC
-reader never crash on untrusted bytes, and a 100k-leaf scale test proves inclusion/consistency
-proofs stay logarithmic. And the trust core is now **fully closed** (M13b): a real
-Bitcoin-confirmed **OpenTimestamps** proof over the live checkpoint verifies offline against its
-carried block header — a distinct `anchors` type, the maximally adversary-resistant time bound,
-added without a synthetic anchor on the trust path. See
-[ROADMAP.md](ROADMAP.md).
-
-**Since the roadmap closed (2026-11):** the record reads in plain language — source states,
-one *change* per comparison with its net effect, reversals linked, error-page churn set aside —
-with a [weekly digest](https://verderer.satchelhamilton.com/digest) (and `/digest.xml`). Every
-scheduled run now has DigiCert and FreeTSA timestamp the log head, so live proofs carry an
-independent "existed no later than". Alerts are sent per change over a webhook, email, or a
-GitHub issue, each switched on by setting its destination
-([docs/deployment.md](docs/deployment.md#alerts)). Limits that sit in table cells (a PFAS or
-NAAQS row) are now recognised as regulatory numbers by their row and column.
+under a bundle's *own* embedded key proves internal consistency. The pinned key is what
+ties it to Verderer's log. (The bootstrap snapshot from 2026-07-16 to 2026-07-20 was
+signed by a development key that's now retired. It stays archived under the
+`pre-m15-snapshot` tag and on the Wayback/Software Heritage mirrors, and bundles
+downloaded from it remain offline-valid under their own embedded key.)
 
 ---
 
 ## Run it
 
-**Prerequisites:** Python ≥ 3.11 and a Rust toolchain (the trust core is in Rust) —
-check `python --version` and `cargo --version`.
+**Prerequisites:** Python ≥ 3.11 and a Rust toolchain (the trust core is in Rust).
+Check `python --version` and `cargo --version`.
 
 ```bash
 # 1) Build the trust kernel (the Merkle log + offline verifier)
@@ -122,21 +125,21 @@ npm run dev                                        # browse the record at http:/
 A browsable, static-leaning record: recent classified changes, per-target timelines
 (attested observations + diffs with evidence), per-event permalinks, a subscribable **RSS
 feed** (`/feed.xml`, plus per-target feeds), and a **`/verify` page that checks a downloaded
-proof bundle entirely in your browser** (WebAssembly — nothing uploaded, trusting neither
+proof bundle entirely in your browser** (WebAssembly, so nothing is uploaded and you trust neither
 the source nor Verderer). The home page has client-side search over the classified changes,
 and `verderer notify` pushes each new change to webhook, email or GitHub-issue subscriptions. The site also serves
-the log itself — `/checkpoint` plus the C2SP `/tile/…` files — so an independent verifier
+the log itself (`/checkpoint` plus the C2SP `/tile/…` files), so an independent verifier
 can fetch tiles and recompute inclusion proofs with no live service (M2c).
 
 The anchor gives a **time bound** ("existed no later than T"): `verderer anchor` submits the
 checkpoint to independent third-party TSAs (**DigiCert**, **FreeTSA**), whose roots ship
-pinned in the verifier — so `verify-bundle` checks those anchors offline with no extra
+pinned in the verifier, so `verify-bundle` checks those anchors offline with no extra
 flags. An offline, self-hosted dev TSA is available via `--tsa dev` (proves the mechanism,
 not independence; verify it with `--root verderer-data/ledger/dev-tsa-root.pem`).
 
 `observe` a target twice with content that changed in between and Verderer flags the
 specific change (e.g. a watched term disappearing). `verify` proves the ledger hasn't
-been altered — corrupt any stored leaf and it reports `INVALID`. The trust core
+been altered. Corrupt any stored leaf and it reports `INVALID`. The trust core
 (`rust/ledger-core`) also produces inclusion/consistency proofs and an **offline**
 verifier (`verderer-verify`) that confirms a record against a signed checkpoint trusting
 neither the source nor Verderer. Runtime state lives in `./verderer-data/` (gitignored).
@@ -155,14 +158,14 @@ neither the source nor Verderer. Runtime state lives in `./verderer-data/` (giti
 
 | Doc | What's in it |
 |---|---|
-| [DESIGN.md](DESIGN.md) | The full design and rationale — the single source of truth. |
-| [ROADMAP.md](ROADMAP.md) | The milestone checklist (M0–M9 done; M10–M14 in Phase 5–6). |
+| [DESIGN.md](DESIGN.md) | The full design and the reasons behind it. |
+| [ROADMAP.md](ROADMAP.md) | The milestone checklist (complete as of 2026-07-21). |
 | [`docs/`](docs/) | Architecture decision records (ADRs). |
 
 ## Tech stack
 
-Python 3.11+ pipeline — `httpx`, `BeautifulSoup`, `cryptography`, `pandas`, and (optional)
-`playwright` for the render collector — with a content-addressed store and an append-only
+Python 3.11+ pipeline (`httpx`, `BeautifulSoup`, `cryptography`, `pandas`, and optionally
+`playwright` for the render collector) with a content-addressed store and an append-only
 signed ledger. The M1 trust kernel adds a **Rust** tile-based Merkle log (C2SP tlog-tiles)
 + a WASM offline verifier; later milestones add an `xarray` collector, FastAPI +
 SQLite/Litestream, and an Astro public record on Cloudflare R2/Pages. See
@@ -170,5 +173,5 @@ SQLite/Litestream, and an Astro public record on Cloudflare R2/Pages. See
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE). The verifier must be open and independently
+Apache-2.0, see [LICENSE](LICENSE). The verifier must be open and independently
 auditable for the proof bundles to mean anything; the security model *requires* OSS.
