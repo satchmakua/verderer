@@ -102,7 +102,7 @@ python -m verderer log                  # print the observation / diff timeline
 python -m verderer verify               # recompute the Merkle tree + check the signed checkpoint
 python -m verderer anchor --tsa digicert,freetsa     # timestamp via independent TSAs (over HTTP)
 python -m verderer bundle epa-ghgrp -o proof.json    # export a self-verifying proof bundle
-python -m verderer verify-bundle proof.json          # verify it offline — anchors included
+python -m verderer verify-bundle proof.json          # verify it offline, anchors included
 python -m verderer tiles                             # (re)publish the C2SP tile files for the ledger
 python -m verderer export --out web/public           # build the public record: record.json + RSS + checkpoint + tiles
 python -m verderer notify --dry-run                   # push alerts to webhook/email subscriptions (data/subscriptions.toml)
