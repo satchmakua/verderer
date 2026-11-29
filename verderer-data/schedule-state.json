@@ -3,28 +3,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795852152.6338463,
-      "last_run": 1795852152.6338463,
-      "last_status": "unchanged",
-      "next_due": 1795897184.8153894,
+      "last_ok": 1795937283.4812367,
+      "last_run": 1795937283.4812367,
+      "last_status": "observed",
+      "next_due": 1795979080.0551555,
       "target_id": "epa-ghgrp"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795852152.8654094,
-      "last_run": 1795852152.8654094,
+      "last_ok": 1795937283.6427164,
+      "last_run": 1795937283.6427164,
       "last_status": "unchanged",
-      "next_due": 1795930535.134647,
+      "next_due": 1796015103.5733604,
       "target_id": "epa-ghgrp-data"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795896130.7190337,
-      "last_run": 1795896130.7190337,
-      "last_status": "unchanged",
-      "next_due": 1795935019.2576776,
+      "last_ok": 1795937284.8892822,
+      "last_run": 1795937284.8892822,
+      "last_status": "observed",
+      "next_due": 1795981907.3392982,
       "target_id": "epa-drinking-water-mcl"
     },
     {
@@ -46,30 +46,30 @@
       "target_id": "epa-climate-indicators"
     },
     {
-      "consecutive_failures": 444,
+      "consecutive_failures": 445,
       "last_error": "TransientFetchError: https://ejscreen.epa.gov/mapper/: No module named 'playwright'",
       "last_ok": null,
-      "last_run": 1795896132.2301502,
+      "last_run": 1795937285.8847558,
       "last_status": "error",
-      "next_due": 1795899732.2301502,
+      "next_due": 1795940885.8847558,
       "target_id": "epa-ejscreen"
     },
     {
-      "consecutive_failures": 444,
+      "consecutive_failures": 445,
       "last_error": "TransientFetchError: https://www.globalchange.gov/: [Errno -5] No address associated with hostname",
       "last_ok": null,
-      "last_run": 1795896142.9889557,
+      "last_run": 1795937295.7991657,
       "last_status": "error",
-      "next_due": 1795899742.9889557,
+      "next_due": 1795940895.7991657,
       "target_id": "usgcrp"
     },
     {
-      "consecutive_failures": 444,
+      "consecutive_failures": 445,
       "last_error": "TransientFetchError: https://nca2023.globalchange.gov/: [Errno -5] No address associated with hostname",
       "last_ok": null,
-      "last_run": 1795896148.241676,
+      "last_run": 1795937306.8055365,
       "last_status": "error",
-      "next_due": 1795899748.241676,
+      "next_due": 1795940906.8055365,
       "target_id": "nca5"
     },
     {
@@ -93,10 +93,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795814307.760542,
-      "last_run": 1795814307.760542,
+      "last_ok": 1795937312.0077045,
+      "last_run": 1795937312.0077045,
       "last_status": "observed",
-      "next_due": 1795898177.801332,
+      "next_due": 1796015950.4792678,
       "target_id": "usda-climate-hubs"
     },
     {
@@ -156,19 +156,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795852179.3071866,
-      "last_run": 1795852179.3071866,
+      "last_ok": 1795937312.384245,
+      "last_run": 1795937312.384245,
       "last_status": "unchanged",
-      "next_due": 1795936711.1871884,
+      "next_due": 1796015602.385655,
       "target_id": "noaa-billion-dollar-disasters"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1795814311.4771056,
-      "last_run": 1795814311.4771056,
+      "last_ok": 1795937312.6850748,
+      "last_run": 1795937312.6850748,
       "last_status": "unchanged",
-      "next_due": 1795898418.9642003,
+      "next_due": 1796018863.5482156,
       "target_id": "cdc-environmental-justice-index"
     },
     {
