@@ -1,12 +1,12 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1795894227\"",
-      "last_modified": "Sat, 28 Nov 2026 19:30:27 GMT"
+      "etag": "\"1796023456\"",
+      "last_modified": "Mon, 30 Nov 2026 07:24:16 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
-      "etag": "\"1795935960-gzip\"",
-      "last_modified": "Sun, 29 Nov 2026 07:06:00 GMT"
+      "etag": "\"1796026039-gzip\"",
+      "last_modified": "Mon, 30 Nov 2026 08:07:19 GMT"
     },
     "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a": {
       "etag": "W/\"1795977504\"",
@@ -39,8 +39,8 @@
       "last_modified": "Sun, 29 Nov 2026 17:31:56 GMT"
     },
     "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas": {
-      "etag": "W/\"1795974105\"",
-      "last_modified": "Sun, 29 Nov 2026 17:41:45 GMT"
+      "etag": "W/\"1796011922\"",
+      "last_modified": "Mon, 30 Nov 2026 04:12:02 GMT"
     },
     "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip": {
       "last_modified": "Tue, 15 Oct 2024 14:42:16 GMT"
