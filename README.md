@@ -23,7 +23,7 @@ them treat as primary: **proof that an observation is intact**, and **classified
 detection of manipulation**.
 
 **Status:** the roadmap is complete (2026-07-21) and the watchdog runs on its own. A
-GitHub Actions workflow re-checks the curated set every 6 hours, and the record has
+GitHub Actions workflow re-checks the curated set on a schedule (about twice a day, since GitHub delays scheduled jobs), and the record has
 already caught its first real change. See [ROADMAP.md](ROADMAP.md).
 
 ## What's in it

@@ -181,7 +181,7 @@ EnvironmentFile=/etc/verderer/s3.env      # chmod 600, root:root
 ## Running continuously in the cloud (M15) — GitHub Actions
 
 The zero-cost way to make Verderer a *running* watchdog (not a snapshot). A scheduled workflow
-(`.github/workflows/watch.yml`, every 6 h) restores the ledger, re-observes the curated set,
+(`.github/workflows/watch.yml`, scheduled every 6 h; GitHub often runs it closer to every 12 h) restores the ledger, re-observes the curated set,
 has DigiCert and FreeTSA timestamp the new log head, redeploys the site, sends alerts, persists
 the new ledger state, and mirrors the checkpoint — all on a public repo, so the Actions minutes
 are free.
@@ -202,7 +202,7 @@ python -m verderer keygen           # prints the key JSON to stdout, the public 
    against a key pinned from a trusted channel.
 4. Kick the first run: repo → **Actions → watch → Run workflow** (or `gh workflow run watch.yml`).
 
-After that it runs itself every 6 h. The append-only ledger lives on a `state` branch (the key
+After that it runs itself on that schedule. The append-only ledger lives on a `state` branch (the key
 excluded); the site is force-published to `gh-pages` each run; both are safe to inspect. To
 pause it, disable the workflow in the Actions tab. To move blobs off the repo onto S3 later, set
 the `VERDERER_S3_*` secrets (see above) — no code change.

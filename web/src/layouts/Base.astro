@@ -344,7 +344,7 @@ const nav = [
             if (detail) {
               detail.textContent =
                 tone === 'ok'
-                  ? `Last run ${relative(date)}. Sources are re-checked several times a day.`
+                  ? `Last run ${relative(date)}. Sources are re-checked about twice a day.`
                   : tone === 'warn'
                     ? `Last run ${relative(date)} — later than usual. The record below is still accurate as of then.`
                     : `No completed run since ${relative(date)}. Everything below is accurate only as of that run.`;
