@@ -1,0 +1,1041 @@
+
+<!DOCTYPE html>
+<html  lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="og:title" content="NOAA Institutional Repository" />
+<meta name="og:description" content="The NOAA IR serves as an archival repository of NOAA-published products including scientific findings, journal articles, guidelines, recommendations, or other information authored or co-authored by NOAA or funded partners. As a repository, the NOAA IR retains documents in their original published format to ensure public access to scientific information." />
+<meta name="og:image" content="https://repository.library.noaa.gov/themes/custom/noaa/images/noaa_searchBar_logo1184-481.png" />
+<meta name="og:url" content="https://repository.library.noaa.gov" />
+<meta name="og:type" content="website" />
+<meta name="description" content="The Global Change Research Act of 1990 mandates that the US Global Change Research Program (USGCRP) deliver a report to Congress and the President not less frequently than every four years that “integrates, evaluates, and interprets the findings of the Program and discusses the scientific uncertainties associated with such findings; analyzes the effects of global change on the natural environment, agriculture, energy production and use, land and water resources, transportation, human health and welfare, human social systems, and biological diversity; and analyzes current trends in global change, both human-induced and natural, and projects major trends for the subsequent 25 to 100 years.”" />
+<meta name="citation_title" content="Fifth National Climate Assessment" />
+<meta name="author" content="Crimmins, A.R. (editor)" />
+<meta name="citation_author" content="Crimmins, A.R. (editor)" />
+<meta name="author" content="Avery, C.W. (editor)" />
+<meta name="citation_author" content="Avery, C.W. (editor)" />
+<meta name="author" content="Easterling, D.R." />
+<meta name="citation_author" content="Easterling, D.R." />
+<meta name="author" content="Kunkel, K.E. (editor)" />
+<meta name="citation_author" content="Kunkel, K.E. (editor)" />
+<meta name="author" content="Stewart, B.C. (editor)" />
+<meta name="citation_author" content="Stewart, B.C. (editor)" />
+<meta name="author" content="Maycock, T.K. (editor)" />
+<meta name="citation_author" content="Maycock, T.K. (editor)" />
+<meta name="citation_keywords" content="Assessment" />
+<meta name="citation_keywords" content="Climatic Changes" />
+<meta name="citation_keywords" content="Climatology" />
+<meta name="citation_keywords" content="Government report writing" />
+<meta name="citation_publication_date" content="2023" />
+<meta name="citation_publisher" content="U.S. Global Change Research Program." />
+<meta name="citation_publisher" content="United States. National Environmental Satellite, Data, and Information Service." />
+<meta name="citation_fulltext_html_url" content="https://repository.library.noaa.gov/view/noaa/61592" />
+<meta name="citation_pdf_url" content="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf" />
+<meta name="citation_abstract" content="The Global Change Research Act of 1990 mandates that the US Global Change Research Program (USGCRP) deliver a report to Congress and the President not less frequently than every four years that “integrates, evaluates, and interprets the findings of the Program and discusses the scientific uncertainties associated with such findings; analyzes the effects of global change on the natural environment, agriculture, energy production and use, land and water resources, transportation, human health and welfare, human social systems, and biological diversity; and analyzes current trends in global change, both human-induced and natural, and projects major trends for the subsequent 25 to 100 years.”" />
+<meta name="citation_doi" content="10.7930/NCA5.2023" />
+<link rel="canonical" href="https://repository.library.noaa.gov/view/noaa/61592" />
+<link rel="icon" href="/themes/custom/noaa/favicon.ico" type="image/vnd.microsoft.icon" />
+
+  <title>Fifth National Climate Assessment</title>
+  <link rel="icon"
+        href="/themes/custom/noaa/images/favicon.svg"
+        type="image/svg+xml"
+        sizes="any">
+    <link rel="preload" href="/sites/default/files/fonts/nunito.300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/nunito.400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/nunito.500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/nunito.600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/nunito.700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.100.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/poppins.700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/cdc-icons.woff2?_=28175" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/cdc-fa-light.woff2?_=28175" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/cdc-fa-regular.woff2?_=28175" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites/default/files/fonts/cdc-fa-solid.woff2?_=28175" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" media="all" href="/sites/default/files/css/css_w6PPfC7xK6bsQ_XDTcVtr1ggbXPT7XJGYiEOQnTffgk.css?delta=0&amp;language=en&amp;theme=noaa&amp;include=eJzzT8pKTS4Jy0wt1_eHM-NzMpOKEosqAaa-C2g" />
+
+  
+</head>
+<body>
+    <a href="#mainTitle" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+
+<div id="wrapper">
+	<div id="wrapper-inner">
+				<header>
+	<section class="official-notice container noindex noprint">
+		<div class="pt-3 pb-3">
+			<div class="official-notice__notice">
+				<img  class="usa-banner__header-flag"
+					src="/sites/default/files/images/uswds/us_flag_small.png"
+					alt="U.S. flag" width="16" height="11"> <span>An
+					official website of the United States government.</span> <a
+					href="#gov-notice" role="button" aria-expanded="false"
+					aria-controls="gov-notice" class="collapsed"> Here's how you
+					know <i class="cdc-fa-angle-down" aria-hidden="true"></i>
+				</a>
+			</div>
+		</div>
+		<div class="collapse" id="gov-notice">
+			<div class="row">
+				<div class="col-12 col-lg-6">
+					<img src="/sites/default/files/images/uswds/icon-dot-gov.svg" alt=""
+						aria-hidden="true">
+					<div>
+						<b>Official websites use .gov</b>
+						<p>A .gov website belongs to an official government
+							organization in the United States.</p>
+					</div>
+				</div>
+				<div class="col-12 col-lg-6">
+					<img src="/sites/default/files/images/uswds/icon-https.svg" alt="" aria-hidden="true">
+					<div>
+						<b>Secure .gov websites use HTTPS</b>
+						<p>
+							A <strong>lock</strong> ( <i class="cdc-icon-lock-01" alt=""></i> ) or <strong>https://</strong> means
+							you've safely connected to the .gov website. Share sensitive
+							information only on official, secure websites.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="mobile-menu">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="pt-2 pb-2 col-2 navbar-logo">
+					<a aria-label="NOAA" href="https://www.noaa.gov"> <img alt="NOAA"
+						class="header-logo" src="/themes/custom/noaa/images/logo/logo.svg" />
+					</a>
+				</div>
+				<div class="col-9 d-flex justify-content-end">
+					<button title="Search" class="btn align-items-center"
+						id="mobileSearchNav">
+						<i class="cdc-fa-magnifying-glass me-2"></i>
+					</button>
+				</div>
+				<div class="col-9 align-content-center" style="display: none">
+					<div class="container">
+						<form autocomplete="off" id='mobileNavbarSearchForm' action="/gsearch">
+							<div class="row">
+								<input type="search" placeholder="Search All NOAA IR Collections"
+									name="terms" class="ps-4 col-10" />
+								<button alt='' type="button" aria-label="Close"
+									class="ps-1 btn col-2">
+									<span class="cdc-icon-close"></span>
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+	<section>
+		<!--Menu construction-->
+		<div class="row" id="menu-row">
+			<!--menu row-->
+			<div class="col-12" id="menu-column">
+				<nav aria-label="Top navigation">
+					<div class="navbar navbar-default navbar-static-top mb-0">
+						<div class="navbar-row">
+							<div class="container d-flex justify-content-between">
+								<div class="pt-2 pb-2 pe-0 col-auto navbar-logo d-flex">
+									<a href="https://www.noaa.gov" class="d-flex">
+										<img alt="NOAA"
+											class="header-logo" src="/themes/custom/noaa/images/logo/logo.svg" />
+										<img alt="" class="header-logo-text" src="/themes/custom/noaa/images/logo/logo_text.svg" />
+									</a>
+								</div>
+								<div class='mobile-menu me-2'>
+									<button id='mobile-menu-btn'
+										class='btn cdc-mobile-btn btn-outline-primary'>
+										<span class="collapse show">Menu <span
+											class="cdc-fa-angle-down ps-1" ></span></span> <span
+											class="collapse">Close<span
+											class="cdc-icon-close align-middle ps-1"></span></span>
+									</button>
+								</div>
+								<!--End Navbar header-->
+								<div id="main-menu"
+									class="desktop-show col-auto p-0 align-self-end">
+									<ul class="nav navbar-nav navbar-left">
+																				<li class='left-nav-options'><a id="welcomeHeader"
+											href="/">Home</a></li>
+																														<li class='left-nav-options'><a id="collectionHeader"
+											href="/browse/collections">Collections</a></li>
+																														<li class='left-nav-options'><a id="recentHeader"
+											href="/browse/recent">Recent Additions</a></li>
+																				<li class='left-nav-options'><a target="_blank" id="recentHeader"
+											href="https://docs.google.com/forms/d/e/1FAIpQLSc7_zwKEJ4ANWsvnlJR1S-Bu2C2zhPGzoh2j6oNuNSbUtTe-Q/viewform">Submit</a></li>
+																				<li class='left-nav-options'><a id="comingSoonHeader"
+											href="/submissioninfo">Submission Info</a></li>
+																														<li class='left-nav-options'><a id="helpHeader"
+											href="/help">Help</a></li>
+																				<li class="left-nav-options"><a href='#'
+											id="navbarSearch"> <i
+												class="cdc-fa-magnifying-glass me-2"></i>Search
+										</a></li>
+									</ul>
+									<div class="nav navbar-nav navbar-left h-100 justify-content-center" style="display: none;">
+										<form autocomplete="off" id='navbarSearchForm'
+											action="/gsearch">
+											<input type="search" placeholder="Search All NOAA IR Collections"
+												name="terms" class="ps-4" />
+											<button type="submit" aria-label="Search">
+												<span class="cdc-fa-magnifying-glass"></span>
+											</button>
+											<button type="button" aria-label="Close" class="ps-1">
+												<span class="cdc-icon-close"></span>
+											</button>
+										</form>
+									</div>
+								</div>
+								<!--end main menu-->
+							</div>
+
+							<!--End right menu column-->
+						</div>
+						<!--end inner menu row-->
+					</div>
+					<div class='mobile-menu'>
+						<div class='container'>
+							<ul aria-expanded='false' id="mobile-main-menu" class='collapse'>
+								<li class='left-nav-options'><a id="welcomeHeader"
+									href="/">Home</a></li>
+								<li class='left-nav-options'><a id="collectionHeader"
+									href="/browse/collections">Collections</a></li>
+								<li class='left-nav-options'><a id="recentHeader"
+										href="/browse/recent">Recent Additions</a></li>
+								<li class='left-nav-options'><a id="recentHeader" target="_blank"
+									href="https://docs.google.com/forms/d/e/1FAIpQLSc7_zwKEJ4ANWsvnlJR1S-Bu2C2zhPGzoh2j6oNuNSbUtTe-Q/viewform">Submit</a></li>
+								<li class='left-nav-options'><a id="submissionInfo"
+									href="/submissioninfo">Submission Information</a></li>
+								<li class='left-nav-options'><a id="helpHeader"
+									href="/help">Help</a></li>
+								<li class='left-nav-options'><a id="capHeader"
+									href="/Content and Copyright">Content and Copyright</a></li>
+								<li class='left-nav-options'><a id="contactHeader"
+									href="/contact">Contact Us</a></li>
+								<li class='left-nav-options'><a id="papHeader"
+									href="/faqs">FAQs</a></li>
+							</ul>
+						</div>
+					</div>
+				</nav>
+				<!--End navbar-->
+			</div>
+			<!--End menu column-->
+		</div>
+		<!--End Menu Row-->
+	</section>
+</header>		
+<!-- Modal -->
+<div class="modal fade" id="searchModal" tabindex="-1" role="dialog"
+	aria-labelledby="header-search-modal" aria-hidden="true"
+	aria-modal="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<button type="button" class="close" data-bs-dismiss="modal"
+				aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+			<div class="modal-body">
+				<form autocomplete="off" id="modal-gsearch" action='/gsearch' method="get">
+					<input id='txt-search-box-mobile' type="search" name="terms"
+						title="Search NOAA IR Collections" autocomplete="off"
+						value=""
+						placeholder="Search NOAA IR Collections" id="terms"
+						title="Search Box" aria-label="Search Box"
+						class="searchBox clearable form-control" />
+					<div class="stacks-select">
+						<select
+							id="modal-collection" name="collection"
+							class="collectionList form-control"
+							title="Collection List Dropdown"
+							aria-label="Collection List Dropdown"> 
+													</select>
+						<i class="cdc-fa-angle-down"></i>
+					</div>
+					<button class="searchModalIcon" type="submit">
+						<svg xmlns="http://www.w3.org/2000/svg"
+							xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"
+							baseProfile="full" width="24" height="24"
+							viewBox="0 0 24.00 24.00" enable-background="new 0 0 24.00 24.00"
+							xml:space="preserve">
+								<title>Search</title>
+                        	<path fill="#0A4595" fill-opacity="1"
+								stroke-width="0.2" stroke-linejoin="round"
+								d="M 9.5,3C 13.0899,3 16,5.91015 16,9.5C 16,11.1149 15.411,12.5923 14.4362,13.7291L 14.7071,14L 15.5,14L 20.5,19L 19,20.5L 14,15.5L 14,14.7071L 13.7291,14.4362C 12.5923,15.411 11.1149,16 9.5,16C 5.91015,16 3,13.0899 3,9.5C 3,5.91015 5.91015,3 9.5,3 Z M 9.5,5.00001C 7.01472,5.00001 5,7.01473 5,9.50001C 5,11.9853 7.01472,14 9.5,14C 11.9853,14 14,11.9853 14,9.50001C 14,7.01473 11.9853,5.00001 9.5,5.00001 Z " />
+						</svg>
+					</button>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<a id="advanceSearchLinkModal" class="advance-search-link noMod"
+					href="/advancesearch">Advanced Search</a>
+			</div>
+		</div>
+	</div>
+</div>		<main>
+						<div class="col-12 bookHeaderListData">
+								<div class="record-note
+					">
+					<div class="container d-flex">
+						<span class="circle">  <i>i</i> 						</span>
+						<div class="text-contain">
+													</div>
+					</div>
+				</div>
+								
+							</div>
+						<div class="container" id="page">
+				<div id="main" class="main-full">
+					<div id="content">
+						  <div>
+    <div id="block-noaa-content">
+  
+    
+      <div class="page-view">
+						<div class="container-fluid" id="doc-viewr-container">
+		<div id="doc_details_top_row">
+			<h1 id="mainTitle" class="title">
+				Fifth National Climate Assessment
+			</h1>
+		</div>
+		<div class="row">
+			<div class="col-lg-9 col-12">
+				<div class="card-badge pb-3">
+					<div class="badges">
+																																									</div>
+					<div class="pt-3">
+											</div>
+				</div>
+				<ul class="bookHeaderList">
+																		<li style="display: flex; width: 100%" class="">
+								<div class="col-lg-12 col-12 bookHeaderListData">
+																																																																				<span class="metadata-line-value">
+																																							2023
+																																																																								</span>
+																																																																		</div>
+							</li>
+													<li style="display: flex; width: 100%" class="">
+								<div class="col-lg-12 col-12 bookHeaderListData">
+									<div class="metadata-line-limit" data-max-lines="2" data-value-truncated="false">																			<span>By </span>
+																																																											<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-crimmins-ar-editor"  href="/gsearch?ref=docDetails&amp;name_personal=Crimmins%2C+A.R.+%28editor%29" >Crimmins, A.R. (editor)</a>
+																																																													<span class="semicolon">; </span>
+																							</span>
+																					<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-avery-cw-editor"  href="/gsearch?ref=docDetails&amp;name_personal=Avery%2C+C.W.+%28editor%29" >Avery, C.W. (editor)</a>
+																																																													<span class="semicolon">; </span>
+																							</span>
+																					<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-easterling-dr"  href="/gsearch?ref=docDetails&amp;name_personal=Easterling%2C+D.R." >Easterling, D.R.</a>
+																																																	<a target="_blank" href="https://orcid.org/0000-0001-9691-0647 (editor)"><img id="orcid-icon-image" src='/sites/default/files/images/orcid-icon.png' alt="ORCID ICON IMG" border="0" /></a>
+																																					<span class="semicolon">; </span>
+																							</span>
+																					<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-kunkel-ke-editor"  href="/gsearch?ref=docDetails&amp;name_personal=Kunkel%2C+K.E.+%28editor%29" >Kunkel, K.E. (editor)</a>
+																																																													<span class="semicolon">; </span>
+																							</span>
+																					<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-stewart-bc-editor"  href="/gsearch?ref=docDetails&amp;name_personal=Stewart%2C+B.C.+%28editor%29" >Stewart, B.C. (editor)</a>
+																																																													<span class="semicolon">; </span>
+																							</span>
+																					<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-mods2name-personal-maycock-tk-editor"  href="/gsearch?ref=docDetails&amp;name_personal=Maycock%2C+T.K.+%28editor%29" >Maycock, T.K. (editor)</a>
+																																																											</span>
+																														<a class="btn btn-link metadata-show-all" href="#personal-author" hidden><i>Show All</i> <img src="/sites/default/files/images/moreIcon.svg" alt="Show All" /></a>										</div>																										</div>
+							</li>
+													<li style="display: flex; width: 100%" class="">
+								<div class="col-lg-12 col-12 bookHeaderListData">
+																												<span>Series: </span>
+																																																											<span class="metadata-line-value">
+																									<a id="metadataLink-abovefold-modsrelated-series-us-national-climate-assessment"  href="/gsearch?ref=docDetails&amp;related_series=U.S.+National+Climate+Assessment" >U.S. National Climate Assessment</a>
+																																																											</span>
+																																																																		</div>
+							</li>
+															</ul>
+				<div class="mobile-show pt-3">
+															<!-- END ALL LANGUAGE -->
+<div class="btn-group">
+						<div class="altmetric-download-button me-2">
+								<form autocomplete="off" action="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf" accept-charset="UTF-8" method="get" id="download-documentMobile">
+					<button type="button" name="download-document-submit" id="download-document-submitMobile" value="Download"
+						class="download-document-btn btn btn-primary w-100"
+						data-file-url="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf">Download<img style="height:12px;" class="ps-2" src="/sites/default/files/images/download_icon.svg" alt="Download Icon"></button>
+				</form>
+							</div>
+				<div class=" ">
+				<div class="dropdown-container">
+			<div data-bs-toggle="dropdown" class="w-100">
+				<button type="button" id="citeButtonRecordMobile" class="btn btn-primary dropdown-toggle w-100" aria-haspopup="true"
+					aria-expanded="false"><div >Citation<img class="ps-2" style="width:18px;height:8px;" src="/sites/default/files/images/quote_icon.svg" alt="Citation Icon"></div></button>
+			</div>
+			<div class="dropdown-menu dropdown-menu-right citeDrop p-2" id="citeFormatDropdown">
+				<div class="d-flex justify-content-end pb-2">
+					<div class="stacks-select">
+						<select aria-label="cite Format" id="citeFormatMobile"
+							name="citeFormat" class="citeFormat language-dropbox form-control"
+							onchange="formatChange('Mobile');">
+															<option class="formatListOption" value="Generic" >Generic</option>
+															<option class="formatListOption" value="APA" >APA</option>
+															<option class="formatListOption" value="MLA" >MLA</option>
+															<option class="formatListOption" value="Chicago" >Chicago</option>
+															<option class="formatListOption" value="RIS" >RIS</option>
+													</select>
+						<i class="cdc-fa-angle-down"></i>
+					</div>
+				</div>
+				<div class="form-group mb-3">
+					<textarea aria-label="Generic Preview" disabled readonly class="form-control" style=""
+						id="GenericpreviewMobile">Title : Fifth National Climate Assessment
+
+Personal Author(s) : Crimmins, A.R. (editor);Avery, C.W. (editor);Easterling, D.R.;Kunkel, K.E. (editor);Stewart, B.C. (editor);Maycock, T.K. (editor);
+
+Corporate Authors(s) : U.S. Global Change Research Program.;United States. National Environmental Satellite, Data, and Information Service.;
+
+Published Date : 2023
+
+Series : U.S. National Climate Assessment
+
+DOI : https://doi.org/10.7930/NCA5.2023
+
+</textarea>
+					<div aria-label="APA Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="APApreviewMobile">Crimmins, A. (., Avery, C. (., Easterling, D., Kunkel, K. (., Stewart, B. (., &amp; Maycock, T. (. (2023). <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a></div>
+					<div aria-label="Chicago Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="chicagopreviewMobile">Crimmins, A.R. (editor), C.W. (editor) Avery, D.R. Easterling, K.E. (editor) Kunkel, B.C. (editor) Stewart, and T.K. (editor) Maycock. <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program, 2023. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a>.</div>
+					<div aria-label="MLA Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="MLApreviewMobile">Crimmins, A.R. (editor), et al. <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program, 2023, NOAA IR. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a>.</div>
+					<textarea aria-label="RIS Preview" disabled readonly class="form-control" style=" display: none; "
+						id="RISpreviewMobile">Export RIS Citation Information.</textarea>
+					<textarea hidden class="d-none" id="RIScitation61592">TY  - 
+AU  - Crimmins, A.R. (editor)
+AU  - Avery, C.W. (editor)
+AU  - Easterling, D.R.
+AU  - Kunkel, K.E. (editor)
+AU  - Stewart, B.C. (editor)
+AU  - Maycock, T.K. (editor)
+A2  - U.S. Global Change Research Program.
+A2  - United States. National Environmental Satellite, Data, and Information Service.
+AB  - The Global Change Research Act of 1990 mandates that the US Global Change Research Program (USGCRP) deliver a report to Congress and the President not less frequently than every four years that “integrates, evaluates, and interprets the findings of the Program and discusses the scientific uncertainties associated with such findings; analyzes the effects of global change on the natural environment, agriculture, energy production and use, land and water resources, transportation, human health and welfare, human social systems, and biological diversity; and analyzes current trends in global change, both human-induced and natural, and projects major trends for the subsequent 25 to 100 years.”
+AN  - noaa:61592
+DO  - https://doi.org/10.7930/NCA5.2023
+KW  - Assessment
+KW  - Climatic Changes
+KW  - Climatology
+KW  - Government report writing
+KW  - Assessment
+KW  - Climatic Changes
+KW  - Climatology
+KW  - Government report writing
+PB  - U.S. Global Change Research Program.
+PY  - 2023
+T3  - U.S. National Climate Assessment
+TI  - Fifth National Climate Assessment
+UR  - https://repository.library.noaa.gov/view/noaa/61592
+ER  - 
+
+
+</textarea>
+				</div>
+				<div class="btn-contain justify-content-end">
+					<button id="copyBtnMobile"
+						class="btn btn-primary copyButton ">Copy</button>
+					<button id="copiedBtnMobile"
+						class="btn btn-primary copiedButton hideNoForce">Copied</button>
+					<button id="saveCiteMobile" class="btn btn-primary saveCite hideNoForce"
+						onClick="submitExport(61592);">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>																<div class="show-alt">
+															<div key='2355d4486f8ce9a3a3b986c2ee87955e' data-link-target="_blank" data-badge-type='donut'
+									data-hide-less-than='1' data-doi="10.7930/NCA5.2023" data-badge-popover="right" class="altmetric-icon
+									altmetric-embed
+									altmetric-badge-type-donut
+									altmetric-badge-popover-left">
+								</div>
+													</div>
+									</div>
+				<div id="tabs" class="tabsMargin">
+					
+						<br class="new-line">
+						<br class="new-line">
+						<!--Define/Setup Tabs-->
+						<!--************************TAB 1*********************************************-->
+						<div id="tabs-1" class="tab-height">
+																																																									<button type="button" id="exceed-limit-btn" class="document-view-error-message1 mb-2">
+													<b>Large File:</b>&nbsp;Click here to view
+												</button>
+																																							<div id="fileSizeInfo" class="d-flex justify-content-center">
+															<img style="vertical-align: middle; width: 23px; height: 23px;" src='/sites/default/files/images/pdf.svg'
+															alt="Filetype" />
+															<span class="fileimagetype">
+																[PDF - 209.69 MB]
+															</span>
+														</div>
+																																					<iframe id="iframe" aria-label="document viewer"
+													data-src="/pdfjs/web/viewer.html?file=https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf" class="googledocviewer hide" frameborder="0">
+												</iframe>
+																																																			</div>
+										<div id="tabs-2" class="bookDetails">
+						<h2 class="medium-bold-title
+															details-title
+							">
+							Details
+						</h2>
+						<ul class="bookDetailsList">
+																								<li id="modsalt-title" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Alternative Title:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 newline">
+																																																																																																				5th National Climate Assessment
+																																																																																																																																																			</div>
+																			</li>
+																	<li id="personal-author" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Personal Author:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-personal-author-crimmins-ar-editor" class="" href="/gsearch?ref=docDetails&amp;name_personal=Crimmins%2C+A.R.+%28editor%29" >Crimmins, A.R. (editor)</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-personal-author-avery-cw-editor" class="" href="/gsearch?ref=docDetails&amp;name_personal=Avery%2C+C.W.+%28editor%29" >Avery, C.W. (editor)</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-personal-author-easterling-dr" class="" href="/gsearch?ref=docDetails&amp;name_personal=Easterling%2C+D.R." >Easterling, D.R.</a>
+																																																							<a target="_blank" href="https://orcid.org/0000-0001-9691-0647 (editor)"><img id="orcid-icon-image-detail" src='/sites/default/files/images/orcid-icon.png' alt="ORCID ICON IMG" border="0" /></a>
+																																								<span class="semicolon">; </span>
+																																																				<a id="metadataLink-personal-author-kunkel-ke-editor" class="" href="/gsearch?ref=docDetails&amp;name_personal=Kunkel%2C+K.E.+%28editor%29" >Kunkel, K.E. (editor)</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-personal-author-stewart-bc-editor" class="" href="/gsearch?ref=docDetails&amp;name_personal=Stewart%2C+B.C.+%28editor%29" >Stewart, B.C. (editor)</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-personal-author-maycock-tk-editor" class="" href="/gsearch?ref=docDetails&amp;name_personal=Maycock%2C+T.K.+%28editor%29" >Maycock, T.K. (editor)</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="corporate-author" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Corporate Authors:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-corporate-author-us-global-change-research-program" class="" href="/gsearch?ref=docDetails&amp;name_corporate=U.S.+Global+Change+Research+Program." >U.S. Global Change Research Program.</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-corporate-author-united-states-national-environmental-satellite-data-and-information-service" class="" href="/gsearch?ref=docDetails&amp;name_corporate=United+States.+National+Environmental+Satellite%2C+Data%2C+and+Information+Service." >United States. National Environmental Satellite, Data, and Information Service.</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="mods2sm-localcorpname" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>NOAA Program &amp; Office:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-mods2sm-localcorpname-nesdis-national-environmental-satellite-data-and-information-service" class="" href="/gsearch?ref=docDetails&amp;sm_localcorpname=NESDIS+%28National+Environmental+Satellite%2C+Data%2C+and+Information+Service%29" >NESDIS (National Environmental Satellite, Data, and Information Service)</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modsabstract" class="bookDetails-row doc-details">
+										<div class="bookDetailsLabel">
+																							<b>Description:</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																																														The Global Change Research Act of 1990 mandates that the US Global Change Research Program (USGCRP) deliver a report to Congress and the President not less frequently than every four years that “integrates, evaluates, and interprets the findings of the Program and discusses the scientific uncertainties associated with such findings; analyzes the effects of global change on the natural environment, agriculture, energy production and use, land and water resources, transportation, human health and welfare, human social systems, and biological diversity; and analyzes current trends in global change, both human-induced and natural, and projects major trends for the subsequent 25 to 100 years.”
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modssubject-topic" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Subjects:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-flex">
+																																			<ul id="mesh-modssubject-topic" class="mesh-bullet-field mb-0 ps-0">
+																											<li>
+																															<a id="metadataLink-modssubject-topic-assessment" class="" href="/gsearch?ref=docDetails&amp;subject_topic=Assessment" >Assessment</a>
+																																																											</li>
+																											<li>
+																															<a id="metadataLink-modssubject-topic-climatic-changes" class="" href="/gsearch?ref=docDetails&amp;subject_topic=Climatic+Changes" >Climatic Changes</a>
+																																																											</li>
+																											<li>
+																															<a id="metadataLink-modssubject-topic-climatology" class="" href="/gsearch?ref=docDetails&amp;subject_topic=Climatology" >Climatology</a>
+																																																											</li>
+																											<li>
+																															<a id="metadataLink-modssubject-topic-government-report-writing" class="" href="/gsearch?ref=docDetails&amp;subject_topic=Government+report+writing" >Government report writing</a>
+																																																											</li>
+																									</ul>
+																																					
+																															</div>
+																			</li>
+																	<li id="modsrelated-series" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Series:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-modsrelated-series-us-national-climate-assessment" class="" href="/gsearch?ref=docDetails&amp;related_series=U.S.+National+Climate+Assessment" >U.S. National Climate Assessment</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modssm-digital-object-identifier" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>DOI:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-modssm-digital-object-identifier-httpsdoiorg107930nca52023" class="" href="https://doi.org/10.7930/NCA5.2023" target="_blank">https://doi.org/10.7930/NCA5.2023</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="mods2sm-format" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Format:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-mods2sm-format-pdf" class="" href="/gsearch?ref=docDetails&amp;sm_format=PDF" >PDF</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="mods2sm-publisher" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Publisher:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-mods2sm-publisher-us-global-change-research-program" class="" href="/gsearch?ref=docDetails&amp;sm_publisher=U.S.+Global+Change+Research+Program." >U.S. Global Change Research Program.</a>
+																																																																				<span class="semicolon">; </span>
+																																																				<a id="metadataLink-mods2sm-publisher-united-states-national-environmental-satellite-data-and-information-service" class="" href="/gsearch?ref=docDetails&amp;sm_publisher=United+States.+National+Environmental+Satellite%2C+Data%2C+and+Information+Service." >United States. National Environmental Satellite, Data, and Information Service.</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modstype-of-resource" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Document Type:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-modstype-of-resource-report-to-congress" class="" href="/gsearch?ref=docDetails&amp;type_of_resource=Report+to+Congress" >Report to Congress</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="mods2subject-geographic" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Place as Subject:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-mods2subject-geographic-united-states" class="" href="/gsearch?ref=docDetails&amp;subject_geographic=United+States" >United States</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modssm-license" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>License:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 d-inline-block">
+																																																																																					<a id="metadataLink-modssm-license-httpscreativecommonsorgpublicdomainzero10" class="" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">https://creativecommons.org/publicdomain/zero/1.0/</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="modssm-rights" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Rights Information:</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																																				CC0 Public Domain
+																																																																																																																																																			</div>
+																			</li>
+																	<li id="modssm-compliance" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Compliance:</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																																				Submitted
+																																																																																																																																																			</div>
+																			</li>
+																	<li id="systemdownload-url" class="bookDetails-row">
+										<div class="bookDetailsLabel main-check">
+																							<b>Download URL:</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																					<a id="metadataLink-systemdownload-url-httpsrepositorylibrarynoaagovviewnoaa61592noaa-61592-ds1pdf" class=" linebreak" href="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf" >https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="systemfile-type" class="bookDetails-row doc-details stacks-file-type">
+										<div class="bookDetailsLabel">
+																							<b>File Type:</b>
+																					</div>
+										<div class="bookDetailsData pt-3 docImgType">
+																																																																																					<div class="fileimagemargin altmetric-file-icon"><img style="vertical-align: middle; width: 23px; height: 23px;" src="/sites/default/files/images/pdf.svg" alt="Filetype" /><span class="fileimagetype">[PDF - 209.69 MB]</span></div>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="systemcollection" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Collection(s):</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																					<a id="metadataLink-systemcollection-national-environmental-satellite-and-data-information-service-nesdis" class="" href="/cbrowse?parentId=noaa%3A9" >National Environmental Satellite and Data Information Service (NESDIS)</a>
+																																																																																																																																					</div>
+																			</li>
+																	<li id="ds1checksum-txt-en" class="bookDetails-row">
+										<div class="bookDetailsLabel">
+																							<b>Main Document Checksum:</b>
+																					</div>
+										<div class="bookDetailsData pt-3">
+																																																																																																				<span class="linebreak">urn:sha-512:6a9a7e03b55802e89025dc2b38de1deac4af8ee4407821b5756fe8ca093db618cc63e919a8411ac62aa96eed93d1770b57f60af8d66e46d8092460daf7f96a4c</span>
+																																																																																																																																																			</div>
+																			</li>
+																					</ul>
+					</div>
+					<!--************************TAB 3*********************************************-->
+										<!--************************TAB 4  Dataset section********************************************* -->
+																				<!--************************TAB 6*********************************************-->
+									</div>
+				<div class="previous-section container col-12 col-lg-10 mt-5">
+					<a id="dynamicBackButton" class="d-block" href="">
+						<div class="d-flex">
+							<div class="col-2 col-lg-1 icon-section">
+								<span class="cdc-fa-regular-arrow-left"></span>
+							</div>
+							<div class="col-10 col-lg-11 text-section p-3">
+								<span class="title">PREVIOUS</span>
+								<div class="message-section">
+								</div>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+			<div class="sidenav desktop-show col-lg-3">
+				<div class="gray-logo ">
+					<img class="w-100" alt=""
+						src='/themes/custom/noaa/images/gray-logo.svg' />
+				</div>
+								<!-- END ALL LANGUAGE -->
+<div class="w-100 btn-group">
+						<div class="altmetric-download-button w-100 me-2">
+								<form autocomplete="off" action="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf" accept-charset="UTF-8" method="get" id="download-document">
+					<button type="button" name="download-document-submit" id="download-document-submit" value="Download"
+						class="download-document-btn btn btn-primary w-100"
+						data-file-url="https://repository.library.noaa.gov/view/noaa/61592/noaa_61592_DS1.pdf">Download<img style="height:12px;" class="ps-2" src="/sites/default/files/images/download_icon.svg" alt="Download Icon"></button>
+				</form>
+							</div>
+				<div class="w-100 ">
+				<div class="dropdown-container">
+			<div data-bs-toggle="dropdown" class="w-100">
+				<button type="button" id="citeButtonRecord" class="btn btn-primary dropdown-toggle w-100" aria-haspopup="true"
+					aria-expanded="false"><div >Citation<img class="ps-2" style="width:18px;height:8px;" src="/sites/default/files/images/quote_icon.svg" alt="Citation Icon"></div></button>
+			</div>
+			<div class="dropdown-menu dropdown-menu-right citeDrop p-2" id="citeFormatDropdown">
+				<div class="d-flex justify-content-end pb-2">
+					<div class="stacks-select">
+						<select aria-label="cite Format" id="citeFormat"
+							name="citeFormat" class="citeFormat language-dropbox form-control"
+							onchange="formatChange('');">
+															<option class="formatListOption" value="Generic" >Generic</option>
+															<option class="formatListOption" value="APA" >APA</option>
+															<option class="formatListOption" value="MLA" >MLA</option>
+															<option class="formatListOption" value="Chicago" >Chicago</option>
+															<option class="formatListOption" value="RIS" >RIS</option>
+													</select>
+						<i class="cdc-fa-angle-down"></i>
+					</div>
+				</div>
+				<div class="form-group mb-3">
+					<textarea aria-label="Generic Preview" disabled readonly class="form-control" style=""
+						id="Genericpreview">Title : Fifth National Climate Assessment
+
+Personal Author(s) : Crimmins, A.R. (editor);Avery, C.W. (editor);Easterling, D.R.;Kunkel, K.E. (editor);Stewart, B.C. (editor);Maycock, T.K. (editor);
+
+Corporate Authors(s) : U.S. Global Change Research Program.;United States. National Environmental Satellite, Data, and Information Service.;
+
+Published Date : 2023
+
+Series : U.S. National Climate Assessment
+
+DOI : https://doi.org/10.7930/NCA5.2023
+
+</textarea>
+					<div aria-label="APA Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="APApreview">Crimmins, A. (., Avery, C. (., Easterling, D., Kunkel, K. (., Stewart, B. (., &amp; Maycock, T. (. (2023). <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a></div>
+					<div aria-label="Chicago Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="chicagopreview">Crimmins, A.R. (editor), C.W. (editor) Avery, D.R. Easterling, K.E. (editor) Kunkel, B.C. (editor) Stewart, and T.K. (editor) Maycock. <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program, 2023. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a>.</div>
+					<div aria-label="MLA Preview" class="form-control citation-preview" style=" display: none; ; white-space: pre-wrap; min-height: 140px;"
+						id="MLApreview">Crimmins, A.R. (editor), et al. <i>Fifth National Climate Assessment</i>. U.S. Global Change Research Program, 2023, NOAA IR. <a href="https://doi.org/10.7930/NCA5.2023" target="_blank" rel="noopener noreferrer">https://doi.org/10.7930/NCA5.2023</a>.</div>
+					<textarea aria-label="RIS Preview" disabled readonly class="form-control" style=" display: none; "
+						id="RISpreview">Export RIS Citation Information.</textarea>
+					<textarea hidden class="d-none" id="RIScitation61592">TY  - 
+AU  - Crimmins, A.R. (editor)
+AU  - Avery, C.W. (editor)
+AU  - Easterling, D.R.
+AU  - Kunkel, K.E. (editor)
+AU  - Stewart, B.C. (editor)
+AU  - Maycock, T.K. (editor)
+A2  - U.S. Global Change Research Program.
+A2  - United States. National Environmental Satellite, Data, and Information Service.
+AB  - The Global Change Research Act of 1990 mandates that the US Global Change Research Program (USGCRP) deliver a report to Congress and the President not less frequently than every four years that “integrates, evaluates, and interprets the findings of the Program and discusses the scientific uncertainties associated with such findings; analyzes the effects of global change on the natural environment, agriculture, energy production and use, land and water resources, transportation, human health and welfare, human social systems, and biological diversity; and analyzes current trends in global change, both human-induced and natural, and projects major trends for the subsequent 25 to 100 years.”
+AN  - noaa:61592
+DO  - https://doi.org/10.7930/NCA5.2023
+KW  - Assessment
+KW  - Climatic Changes
+KW  - Climatology
+KW  - Government report writing
+KW  - Assessment
+KW  - Climatic Changes
+KW  - Climatology
+KW  - Government report writing
+PB  - U.S. Global Change Research Program.
+PY  - 2023
+T3  - U.S. National Climate Assessment
+TI  - Fifth National Climate Assessment
+UR  - https://repository.library.noaa.gov/view/noaa/61592
+ER  - 
+
+
+</textarea>
+				</div>
+				<div class="btn-contain justify-content-end">
+					<button id="copyBtn"
+						class="btn btn-primary copyButton ">Copy</button>
+					<button id="copiedBtn"
+						class="btn btn-primary copiedButton hideNoForce">Copied</button>
+					<button id="saveCite" class="btn btn-primary saveCite hideNoForce"
+						onClick="submitExport(61592);">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>									<div class="show-alt d-flex">
+													<div key='2355d4486f8ce9a3a3b986c2ee87955e' data-link-target="_blank" data-badge-type='donut'
+								data-hide-less-than='1' data-doi="10.7930/NCA5.2023" data-badge-popover="left" class="altmetric-icon
+								altmetric-embed
+								altmetric-badge-type-donut
+								altmetric-badge-popover-left">
+							</div>
+											</div>
+								<div class="mb-5">
+					<div class="mb-3">
+						<span class="heading-medium mb-2">ON THIS PAGE</span>
+						<hr style="display: block; width: 100%; margin: 0;">
+						<div class="tabLinks">
+							<a id="details" class="d-block" href="#tabs-2">Details</a>
+																																																</div>
+					</div>
+				</div>
+															<div class="mb-5">
+		<div>
+		<div class="heading-medium mb-2">
+			<img alt src="/sites/default/files/images/message_excl_icon.svg">&nbsp;Found an issue?
+		</div>
+									<div>
+					Send us an email at:
+				</div>
+				<div class="tabLinks">
+					<a href="mailto:noaa.repository@noaa.gov?subject=NOAA%20IR%20Issue%20-%20Fifth%20National%20Climate%20Assessment%20-%20noaa%3A61592&amp;body=To%20help%20us%20investigate%20and%20resolve%20the%20problem%20as%20quickly%20as%20possible%2C%20please%20reply%20with%20the%20following%20details%3A%0A%0A%0ADescribe%20the%20issue%20you%20encountered%3A%0A%0A%0AProvide%20your%20email%20if%20you%20would%20like%20a%20response%20from%20our%20support%20team%3A%0A%0A%0APage%20URL%3A%20http%3A%2F%2Frepository.library.noaa.gov%2Fview%2Fnoaa%2F61592%0A%0A%0AThank%20you%20for%20helping%20us%20improve%20the%20NOAA%20IR%20experience.">noaa.repository@noaa.gov</a>
+				</div>
+						</div>
+</div>
+				<div class="notify-container mt-5">
+					<div>
+						<div class="logo">
+							<img aria-hidden="true" class="logo" src="/themes/custom/noaa/images/SmallStacksIcon.svg">
+						</div>
+						<div class="notify-text">
+															The <strong>NOAA IR</strong> serves as an archival repository of NOAA-published products including scientific findings, journal articles,
+								guidelines, recommendations, or other information authored or co-authored by NOAA or funded partners. As a repository, the
+								<strong>NOAA IR</strong> retains documents in their original published format to ensure public access to scientific information.
+													</div>
+					</div>
+				</div>
+				<div class="pin">
+											<div class="youmayalsolike">
+							<div>
+								<div class="link-section p-3">
+									<span class="title">You May Also Like</span>
+									<ol class="related-articles" id="you-contain">
+																					<li>
+												<div class="myCardTitle">
+													<a href="/view/noaa/19485" title="Climate Change Impacts in the United States: The Third National Climate Assessment">Climate Change Impacts in the United States: The Third National Climate Assessment</a>
+												</div>
+											</li>
+																					<li>
+												<div class="myCardTitle">
+													<a href="/view/noaa/19486" title="Climate Science Special Report: Fourth National Climate Assessment, Volume I">Climate Science Special Report: Fourth National Climate Assessment, Volume I</a>
+												</div>
+											</li>
+																													</ol>
+								</div>
+								<div class="return-section p-3">
+																			<div>
+											COLLECTION
+										</div>
+																																	<a href="/cbrowse?parentId=noaa%3A9">National Environmental Satellite and Data Information Service (NESDIS)</a>
+																																						</div>
+							</div>
+						</div>
+										<div class="pt-3">
+						<a href="#mainTitle"><span class="cdc-fa-angle-up pe-1"></span>BACK TO TOP</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+  </div>
+
+  </div>
+
+					</div>
+				</div>
+			</div>
+			<div class="modal fade" id="batata" tabindex="-1" role="dialog"
+	aria-labelledby="batata" aria-modal="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title" id="modal-label">Exit
+					Notification/Disclaimer Policy</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"
+					aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<strong>Links with this icon <svg
+						class="bi bi-box-arrow-up-right blue-svg" width="1em" height="1em"
+						viewBox="0 0 16 16" fill="currentColor"
+						xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd"
+							d="M1.5 13A1.5 1.5 0 003 14.5h8a1.5 1.5 0 001.5-1.5V9a.5.5 0 00-1 0v4a.5.5 0 01-.5.5H3a.5.5 0 01-.5-.5V5a.5.5 0 01.5-.5h4a.5.5 0 000-1H3A1.5 1.5 0 001.5 5v8zm7-11a.5.5 0 01.5-.5h5a.5.5 0 01.5.5v5a.5.5 0 01-1 0V2.5H9a.5.5 0 01-.5-.5z"
+							clip-rule="evenodd" />
+  <path fill-rule="evenodd"
+							d="M14.354 1.646a.5.5 0 010 .708l-8 8a.5.5 0 01-.708-.708l8-8a.5.5 0 01.708 0z"
+							clip-rule="evenodd" />
+</svg> indicate that you are leaving the NOAA website.
+			</strong>
+			<ul class="list-false">
+				<li>The National Oceanic and Atmospheric Administration
+					(NOAA) cannot attest to the accuracy of a non-federal
+					website.</li>
+				<li>Linking to a non-federal Website does not constitute an
+					endorsement by NOAA or any of its employees of the sponsors
+					or the information and products presented on the website.</li>
+				<li>You will be subject to the destination website's privacy
+					policy when you follow the link.</li>
+				<li>NOAA is not responsible for Section 508 compliance
+					(accessibility) on other federal or private websites.</li>
+			</ul>
+			</div>
+			<div class="modal-footer footer-buttons">
+				<button type="button" class="btn btn-default footer-green"
+					data-bs-dismiss="modal">Cancel</button>
+				<button type="button"
+					class="btn btn-default footer-green dark-green rosaP_exit"
+					data-bs-dismiss="modal"">Continue</button>
+			</div>
+		</div>
+	</div>
+</div>		</main>
+				
+<footer>
+	<!--FOOTER CONSTRUCTION--->
+	<section class="footer-top">
+		<div class="container">
+			<div class="row">
+				<div class="col col-12 col-md-6 col-lg-5">
+					<div class="footer__description">
+						<a href="/Content and Copyright">NOAA Institutional Repository<span
+							class="cdc-fa-angle-right ps-1"></span></a>
+						<p>The <strong>NOAA IR</strong> serves as an archival repository of NOAA-published products including scientific findings, journal articles, guidelines, recommendations, or other information authored or co-authored by NOAA or funded partners. As a repository, the <strong>NOAA IR</strong> retains documents in their original published format to ensure public access to scientific information.</p>
+					</div>
+				</div>
+				<div class="col col-12 col-md-5 offset-md-1 col-lg-5 offset-lg-1">
+					<ul class="footer__main-nav">
+						<li><a href="/">NOAA Institutional Repository Home</a></li>
+						<li><a href="/browse/collections">Collections</a></li>
+						<li><a href="/browse/recent">Recent Additions</a></li>
+						<li><a target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSc7_zwKEJ4ANWsvnlJR1S-Bu2C2zhPGzoh2j6oNuNSbUtTe-Q/viewform">Submit</a></li>
+						<li><a href="/help">Help</a></li>
+						<li><a href="/Content and Copyright">Content and Copyright</a></li>
+						<li><a href="/contact">Contact Us</a></li>
+						<li><a href="/faqs">FAQs</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section id="footer-links">
+		<div class="container p-4">
+			<div class="d-flex flex-wrap justify-content-center white">
+				<div class="ps-4 pe-4">
+					<a href="/Content and Copyright">Content and Copyright</a>
+				</div>
+				|
+				<div class="ps-4 pe-4">
+					<a href="/contact">Contact</a>
+				</div>
+				|
+				<div class="ps-4 pe-4">
+					<a href="/help">Help</a>
+				</div>
+				|
+				<div class="ps-4 pe-4">
+					<a href="/faqs">FAQs</a>
+				</div>
+				|
+				<div class="ps-4 pe-4">
+					<a target="_blank" href="https://www.noaa.gov/accessibility">Accessibility</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<div class="container" id="footer-bottom-links">
+		<section>
+			<span class="desktop-show">Version 3.32</span>
+			<div>
+				<span class="pe-4"> <a target="_blank"
+					href="http://www.noaa.gov/">NOAA.GOV</a>
+				</span> <span id="usa-gov"> <a target="_blank"
+					href="http://www.usa.gov/">USA.GOV</a>
+				</span>
+			</div>
+			<span class="mobile-show">Version 3.32</span>
+		</section>
+	</div>
+</footer>
+	</div>
+</div>
+
+
+  </div>
+
+    
+	<script src="/sites/default/files/custom/js/modules/ObjectView/ObjectView.min.js?v=1.2.x" defer></script>
+
+    <script>
+      (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+          (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+          m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+      })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+  
+      ga('create', 'G-HS0NRB74WC', 'auto');
+      ga('send', 'pageview');
+  
+    </script>
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+          'gtm.start':
+            new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-T4QHP7S');</script>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-T4QHP7S"
+        height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+</body>
+</html>
