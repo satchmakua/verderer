@@ -1,6 +1,7 @@
-"""Faithful WARC capture (DESIGN §2/§7, M11): archive each observation as a standards
-**WARC** record so Verderer interoperates with the web-archiving ecosystem (Wayback,
-End-of-Term, EDGI) instead of being self-referential.
+"""Faithful WARC capture (DESIGN §2/§7, M11): archive each observation as a standards WARC.
+
+Each observation becomes a **WARC** record, so Verderer interoperates with the web-archiving
+ecosystem (Wayback, End-of-Term, EDGI) instead of being self-referential.
 
 The WARC is the *faithful capture* the design promised: the exact request + response bytes,
 in the ISO 28500 container every archive replays. It is stored content-addressed and
@@ -66,6 +67,22 @@ def build_warc(
     ``WARC-Record-ID`` is warcio's per-record UUID, so identical fetches yield distinct WARCs
     — harmless, since ``warc_record_hash`` attests the exact stored bytes, and a byte-identical
     re-observation is deduped before a WARC is ever stored.
+
+    Args:
+        target_uri: The final URL after redirects.
+        fetched_at: When it was fetched, RFC 3339 UTC.
+        payload: The artifact bytes.
+        record_type: "response" or "resource".
+        status: The HTTP status, for a response record.
+        response_headers: The response headers, for a response record.
+        content_type: The payload's media type.
+        user_agent: The user agent recorded in the request record.
+
+    Returns:
+        The WARC's bytes.
+
+    Raises:
+        ValueError: If `record_type` is neither "response" nor "resource".
     """
     from warcio.statusandheaders import StatusAndHeaders  # lazy: only when actually capturing
     from warcio.warcwriter import WARCWriter
@@ -127,9 +144,18 @@ def build_warc(
 
 
 def iter_records(data: bytes) -> Iterator[tuple[dict[str, str], bytes]]:
-    """Parse a WARC into ``(warc_headers, block)`` pairs without warcio. ``block`` is the
-    record's raw content (for a ``response``: the HTTP status line + headers + CRLFCRLF +
-    payload; for a ``resource``: the payload itself)."""
+    """Parse a WARC into ``(warc_headers, block)`` pairs without warcio.
+
+    Args:
+        data: The WARC's bytes.
+
+    Yields:
+        Each record's WARC headers and raw block (for a ``response``: the HTTP status line +
+        headers + CRLFCRLF + payload; for a ``resource``: the payload itself).
+
+    Raises:
+        ValueError: If a record's header or ``Content-Length`` is malformed.
+    """
     index = 0
     length = len(data)
     while index < length:
@@ -164,9 +190,20 @@ def iter_records(data: bytes) -> Iterator[tuple[dict[str, str], bytes]]:
 
 
 def archived_payload(data: bytes) -> bytes:
-    """Extract the archived artifact bytes from a WARC — the HTTP response body of the
-    ``response`` record, or the block of the ``resource`` record. This is what must hash to
-    the observation's ``raw_bytes_hash``."""
+    """Extract the archived artifact bytes from a WARC: what must hash to ``raw_bytes_hash``.
+
+    That is the HTTP response body of the ``response`` record, or the block of the
+    ``resource`` record.
+
+    Args:
+        data: The WARC's bytes.
+
+    Returns:
+        The artifact bytes.
+
+    Raises:
+        ValueError: If the WARC holds no response or resource record.
+    """
     for headers, block in iter_records(data):
         record_type = headers.get("warc-type")
         if record_type == "response":

@@ -13,6 +13,7 @@ import json
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from .anchors import Anchorer, anchored_hash
 from .collectors.base import Capture, Collector
@@ -49,12 +50,21 @@ _checkpoint_size = checkpoint_size
 
 
 def _same_content(previous: Observation, observation: Observation) -> bool:
-    """Whether ``observation`` is byte-for-byte identical to the last one — the attested
-    artifact bytes, the HTTP status, and (render collector) the captured-requests manifest
-    all match. Used to suppress re-logging an unchanged observation when a conditional GET
-    could not (no validator), so a continuously-running ledger doesn't grow without change.
-    A status flip (200→451/404) or a captured-requests change is *not* identical and is
-    logged."""
+    """Report whether an observation is byte-for-byte identical to the last one.
+
+    The attested artifact bytes, the HTTP status, and (render collector) the captured-requests
+    manifest must all match. Used to suppress re-logging an unchanged observation when a
+    conditional GET could not (no validator), so a continuously-running ledger doesn't grow
+    without change. A status flip (200→451/404) or a captured-requests change is *not*
+    identical and is logged.
+
+    Args:
+        previous: The last attested observation.
+        observation: The new one.
+
+    Returns:
+        True when nothing attested would differ.
+    """
     return (
         previous.http_status == observation.http_status
         and previous.raw_bytes_hash == observation.raw_bytes_hash
@@ -64,10 +74,20 @@ def _same_content(previous: Observation, observation: Observation) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class ObserveResult:
-    """The outcome of one ``observe`` call. ``status`` distinguishes a new attested
-    observation (``observed``) from a polite no-op — ``unchanged`` (a conditional-GET
-    ``304``) or ``skipped`` (robots.txt disallowed the URL). ``observation`` is ``None``
-    for the no-op outcomes (nothing was fetched or logged)."""
+    """The outcome of one ``observe`` call.
+
+    ``status`` distinguishes a new attested observation (``observed``) from a polite no-op —
+    ``unchanged`` (a conditional-GET ``304``, or byte-identical content) or ``skipped``
+    (robots.txt disallowed the URL).
+
+    Attributes:
+        observation: The attested observation; None for the no-op outcomes (nothing was
+            fetched or logged).
+        diffs: The differ's findings against the previous observation.
+        is_first: True for a target's first observation (its baseline).
+        status: "observed", "unchanged" or "skipped".
+        reason: Why it was a no-op, for the no-op outcomes.
+    """
 
     observation: Observation | None
     diffs: list[DiffRecord]
@@ -77,6 +97,18 @@ class ObserveResult:
 
 
 class Verderer:
+    """The application service: collect, store, diff and append, for the curated targets.
+
+    Args:
+        data_dir: Where blobs and the ledger live.
+        targets: The curated targets by id.
+        terms: The L1 term-watch dictionary.
+        collector: One collector for every target, overriding the registry; for tests.
+        collectors: Collectors by type; defaults to the polite static and render collectors.
+        embedder: An L3 embedder, to enable embedding triage.
+        politeness: The politeness policy; the default collectors get one by construction.
+        store: The blob store; defaults to a filesystem store under `data_dir`.
+    """
     def __init__(
         self,
         data_dir: Path,
@@ -136,10 +168,17 @@ class Verderer:
             ) from None
 
     def _latest_observation_for(self, target_id: str, *, served_only: bool = False) -> Observation | None:
-        """This target's most recent attested observation — or, with ``served_only``, the most
-        recent one whose response actually carried the resource (a 2xx), which is the version
-        a reappearing resource is compared against."""
-        latest: dict | None = None
+        """Find a target's most recent attested observation.
+
+        Args:
+            target_id: The target.
+            served_only: Only count observations whose response actually carried the resource
+                (a 2xx): the version a reappearing resource is compared against.
+
+        Returns:
+            The observation, or None when there is none.
+        """
+        latest: dict[str, Any] | None = None
         for entry in self.log.entries():
             record = entry.record
             if record.get("schema") != "verderer.observation/v1" or record.get("target_id") != target_id:
@@ -150,6 +189,20 @@ class Verderer:
         return Observation.from_record(latest) if latest is not None else None
 
     def observe(self, target_id: str) -> ObserveResult:
+        """Observe one target: fetch it politely, store it, diff it and append a signed leaf.
+
+        A byte-identical re-observation, or a conditional-GET ``304``, logs nothing.
+
+        Args:
+            target_id: The target to observe.
+
+        Returns:
+            The outcome: "observed" with the new observation and its diffs, or a polite no-op.
+
+        Raises:
+            RuntimeError: If a conditional GET returns ``304`` for a target with no baseline (a
+                stale validator), which must never pass as "unchanged".
+        """
         target = self.targets[target_id]
         previous = self._latest_observation_for(target_id)
         is_first = previous is None
@@ -221,15 +274,25 @@ class Verderer:
         return ObserveResult(observation=observation, diffs=diffs, is_first=is_first, status="observed")
 
     def _archive_warc(self, observation: Observation, body: bytes, capture: Capture) -> Observation:
-        """Build the WARC for this observation, store it content-addressed, and return the
-        observation carrying its ``warc_record_hash``. The WARC's archived payload hashes to
-        ``raw_bytes_hash`` (the same bytes), so the artifact is recoverable from the WARC.
+        """Build the WARC for this observation, store it content-addressed, and attach its hash.
+
+        The WARC's archived payload hashes to ``raw_bytes_hash`` (the same bytes), so the
+        artifact is recoverable from the WARC.
 
         Best-effort: WARC is an interop/archival feature *layered on* the trust core, never a
-        prerequisite for it. If archiving fails (e.g. a pathological URL warcio can't encode),
-        the observation is still attested — just without a ``warc_record_hash`` — rather than
-        losing the observation entirely (which, under the M10 scheduler, would retry-loop the
-        target forever and blind the watchdog to it)."""
+        prerequisite for it. If archiving fails (e.g. a pathological URL warcio can't encode), the
+        observation is still attested — just without a ``warc_record_hash`` — rather than losing
+        the observation entirely (which, under the M10 scheduler, would retry-loop the target
+        forever and blind the watchdog to it).
+
+        Args:
+            observation: The observation to archive.
+            body: Its artifact bytes.
+            capture: What the collector saw on the wire.
+
+        Returns:
+            The observation carrying its ``warc_record_hash``, or unchanged if archiving failed.
+        """
         from .warc import build_warc  # lazy: warcio only loads when actually archiving
 
         try:
@@ -254,8 +317,17 @@ class Verderer:
 
         Availability first (the status watch): an error response's body is the server's error
         page, not the resource's content, so the content layers only ever compare two responses
-        that were both *served*. A resource that comes back is compared with the last version
-        that was served — whether it returned altered is exactly what a reappearance raises.
+        that were both *served*. A resource that comes back is compared with the last version that
+        was served — whether it returned altered is exactly what a reappearance raises.
+
+        Args:
+            target: The target.
+            previous: The earlier observation.
+            observation: The new observation.
+            body: The new observation's artifact bytes.
+
+        Returns:
+            The diff records from every layer that applies.
         """
         now = _utc_now()
         was_served, now_served = is_served(previous.http_status), is_served(observation.http_status)
@@ -298,7 +370,19 @@ class Verderer:
         body: bytes,
         now: str,
     ) -> list[DiffRecord]:
-        """The content layers, over two responses that both carried the resource."""
+        """Run the content layers over two responses that both carried the resource.
+
+        Args:
+            target: The target.
+            previous: The earlier observation.
+            prev_body: Its artifact bytes.
+            observation: The new observation.
+            body: Its artifact bytes.
+            now: When the change was detected, RFC 3339 UTC.
+
+        Returns:
+            The diff records from the dataset or page layers, as the target's kind decides.
+        """
         if target.kind == "dataset":
             # L4 — tabular schema + distributional diff over the raw bytes.
             return dataset_diff(
@@ -387,14 +471,27 @@ class Verderer:
                 )
         return diffs
 
-    def timeline(self) -> list[dict]:
+    def timeline(self) -> list[dict[str, Any]]:
+        """List every record in the ledger: observations and diffs, oldest first.
+
+        Returns:
+            The records.
+        """
         return [entry.record for entry in self.log.entries()]
 
-    def gossip_bundle(self, old_checkpoint: str) -> dict:
-        """A self-contained `verderer.consistency/v1` proving the current checkpoint extends the
-        client's earlier `old_checkpoint` (M13 gossip). It carries both signed checkpoints and
-        a C2SP consistency proof, so `verderer-verify consistency` confirms — offline — that the
-        log never forked, shrank, or rewrote history between them."""
+    def gossip_bundle(self, old_checkpoint: str) -> dict[str, Any]:
+        """Build a `verderer.consistency/v1` bundle proving the log grew from a client's checkpoint (M13).
+
+        It carries both signed checkpoints and a C2SP consistency proof, so
+        `verderer-verify consistency` confirms — offline — that the log never forked, shrank, or
+        rewrote history between them.
+
+        Args:
+            old_checkpoint: The client's earlier signed checkpoint.
+
+        Returns:
+            The self-contained bundle.
+        """
         new_checkpoint = self.log.signed_checkpoint()
         old_size = _checkpoint_size(old_checkpoint)
         new_size = _checkpoint_size(new_checkpoint)
@@ -413,11 +510,17 @@ class Verderer:
     def _anchors_dir(self) -> Path:
         return self.data_dir / "ledger" / "anchors"
 
-    def anchor(self, anchorer: Anchorer) -> dict:
+    def anchor(self, anchorer: Anchorer) -> dict[str, Any]:
         """Anchor the current signed checkpoint with a TSA and store the token (M2b).
 
-        Anchor *after* logging observations: the token commits to the current checkpoint,
-        so a bundle for a leaf includes the anchor only when its checkpoint still matches.
+        Anchor *after* logging observations: the token commits to the current checkpoint, so a
+        bundle for a leaf includes the anchor only when its checkpoint still matches.
+
+        Args:
+            anchorer: The TSA to use.
+
+        Returns:
+            The TSA's name, the anchored hash and the token's size.
         """
         checkpoint = self.log.signed_checkpoint()
         digest = anchored_hash(checkpoint)
@@ -432,9 +535,14 @@ class Verderer:
         return {"tsa": anchorer.name, "anchored_hash": digest.hex(), "token_bytes": len(token)}
 
     def anchored_by(self) -> list[str]:
-        """The authorities whose anchors over the *current* checkpoint are on file (TSA names,
-        plus ``"ots"``). The operator's account of what it holds, not a verification: a
-        verifier checks each token itself."""
+        """List the authorities whose anchors over the *current* checkpoint are on file.
+
+        The operator's account of what it holds, not a verification: a verifier checks each
+        token itself.
+
+        Returns:
+            The TSA names, plus ``"ots"`` when an OpenTimestamps proof is on file.
+        """
         if not self.log.entries():
             return []
         digest = anchored_hash(self.log.signed_checkpoint()).hex()
@@ -446,13 +554,22 @@ class Verderer:
             names.append("ots")
         return names
 
-    def store_ots_anchor(self, ots_bytes: bytes, headers: dict[int, bytes]) -> dict:
+    def store_ots_anchor(self, ots_bytes: bytes, headers: dict[int, bytes]) -> dict[str, Any]:
         """Attach a Bitcoin-confirmed OpenTimestamps proof to the current checkpoint (M13b).
 
-        The `.ots` must commit to the current checkpoint's digest (it is refused otherwise, so
-        a bundle can never advertise an anchor for different bytes). Stored as
-        `{digest}.ots.json` beside the RFC 3161 tokens; `_anchors_for` then rides it into any
-        bundle for a leaf whose checkpoint still matches. Verified before it is stored.
+        Stored as `{digest}.ots.json` beside the RFC 3161 tokens; `_anchors_for` then rides it into
+        any bundle for a leaf whose checkpoint still matches. Verified before it is stored.
+
+        Args:
+            ots_bytes: The `.ots` proof; it must commit to the current checkpoint's digest.
+            headers: Each attested Bitcoin block height mapped to its raw 80-byte header.
+
+        Returns:
+            The anchored hash and the verifier's message.
+
+        Raises:
+            ValueError: If the proof doesn't verify against the current checkpoint, so a bundle
+                can never advertise an anchor for different bytes.
         """
         from .anchors import verify_ots_offline
 
@@ -473,30 +590,44 @@ class Verderer:
     def _cosignatures_dir(self) -> Path:
         return self.data_dir / "ledger" / "cosignatures"
 
-    def cosign(self, witness: Witness) -> dict:
+    def cosign(self, witness: Witness) -> dict[str, Any]:
         """Have `witness` co-sign the current checkpoint and store the cosignature (M8).
 
-        Like anchoring, cosign *after* logging: the cosignature covers the current
-        checkpoint, so a bundle for a leaf carries it only while that checkpoint matches.
-        Cosignatures are keyed by the checkpoint digest; one per witness name (latest wins).
+        Like anchoring, cosign *after* logging: the cosignature covers the current checkpoint, so
+        a bundle for a leaf carries it only while that checkpoint matches. Cosignatures are keyed
+        by the checkpoint digest; one per witness name (latest wins).
+
+        Args:
+            witness: The witness, with its name and key.
+
+        Returns:
+            The witness, the checkpoint's hash and how many cosignatures it now has.
         """
         line = self.log.cosign(witness.name, witness.seed_hex)
         return self.ingest_cosignature(line, witness.name)
 
-    def ingest_cosignature(self, line: str, name: str, *, covers: str | None = None) -> dict:
+    def ingest_cosignature(self, line: str, name: str, *, covers: str | None = None) -> dict[str, Any]:
         """Record a cosignature line for the current checkpoint, so proof bundles carry it.
 
-        This is how an **independently-run** witness's vouch reaches a bundle (M14c): the
-        witness (a separate party, its own key, its own memory of the log) verifies the
-        published checkpoint and hands back a C2SP line; the operator only files it. The
-        operator never holds the witness's key — which is exactly why a quorum is worth
-        something. Keyed by checkpoint digest; one entry per witness name (latest wins).
+        This is how an **independently-run** witness's vouch reaches a bundle (M14c): the witness
+        (a separate party, its own key, its own memory of the log) verifies the published
+        checkpoint and hands back a C2SP line; the operator only files it. The operator never
+        holds the witness's key — which is exactly why a quorum is worth something. Keyed by
+        checkpoint digest; one entry per witness name (latest wins).
 
-        `covers` is the checkpoint the line was actually made over (a witness reports it).
-        A cosignature only means anything *about that checkpoint*, so if the log has moved on
-        since the witness signed, filing the line here would silently produce a bundle whose
-        quorum can never hold — verified vouches that don't match its checkpoint. Reject that
-        loudly instead: re-witness the current checkpoint.
+        Args:
+            line: The C2SP cosignature line.
+            name: The witness's name.
+            covers: The checkpoint the line was actually made over, as the witness reports it.
+
+        Returns:
+            The witness, the checkpoint's hash and how many cosignatures it now has.
+
+        Raises:
+            ValueError: If `covers` isn't the current checkpoint: a cosignature only means
+                anything about the checkpoint it was made over, and filing a stale one would
+                produce a bundle whose quorum can never hold. Re-witness the current checkpoint
+                instead.
         """
         checkpoint = self.log.signed_checkpoint()
         if covers is not None and covers.strip() != checkpoint.strip():
@@ -520,12 +651,12 @@ class Verderer:
             return []
         return [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
-    def _anchors_for(self, checkpoint: str) -> list[dict]:
+    def _anchors_for(self, checkpoint: str) -> list[dict[str, Any]]:
         digest = anchored_hash(checkpoint).hex()
         adir = self._anchors_dir()
         if not adir.exists():
             return []
-        anchors: list[dict] = []
+        anchors: list[dict[str, Any]] = []
         for path in sorted(adir.glob(f"{digest}.*.der")):
             tsa_name = path.name[len(digest) + 1 : -4]
             anchors.append(
@@ -550,13 +681,24 @@ class Verderer:
             )
         return anchors
 
-    def bundle(self, target_id: str, index: int | None = None) -> dict:
+    def bundle(self, target_id: str, index: int | None = None) -> dict[str, Any]:
         """Assemble a self-verifying `verderer.proofbundle/v1` for an observation (DESIGN §6.4).
 
-        Picks the latest observation leaf for `target_id` (or the leaf at ledger `index`),
-        and packages: the observation record, the raw response bytes (the artifact), the
-        Merkle inclusion proof, and the signed checkpoint + pinned public key. The bundle
-        verifies offline via `verderer-verify bundle` — trusting neither the source nor Verderer.
+        It packages the observation record, the raw response bytes (the artifact), the Merkle
+        inclusion proof, and the signed checkpoint + pinned public key, plus any anchors and
+        cosignatures over that checkpoint. The bundle verifies offline via `verderer-verify
+        bundle` — trusting neither the source nor Verderer.
+
+        Args:
+            target_id: The target.
+            index: A ledger index to bundle; defaults to the target's latest observation.
+
+        Returns:
+            The bundle.
+
+        Raises:
+            ValueError: If the target has no observation, or the index isn't one of its
+                observations.
         """
         observations = [
             entry

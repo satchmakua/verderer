@@ -36,6 +36,15 @@ def _httpx_request(url: str, method: str = "GET") -> tuple[int, str, bytes]:
 
 @dataclass(frozen=True, slots=True)
 class MirrorReceipt:
+    """What one mirror said when asked to preserve something.
+
+    Attributes:
+        mirror: Which mirror: "wayback" or "software-heritage".
+        submitted: What it was asked to preserve.
+        ok: Whether it accepted.
+        location: Where the archived copy lives, when the mirror reports one.
+        detail: The mirror's response, or the error.
+    """
     mirror: str  # "wayback" | "software-heritage"
     submitted: str  # what we asked it to preserve
     ok: bool
@@ -50,6 +59,13 @@ def submit_wayback(target_url: str, http: HttpFn = _httpx_request) -> MirrorRece
     response redirects to (or names) the new snapshot. SPN can also queue the capture — a
     2xx/3xx without a snapshot URL still means "accepted", so that is reported ok with the
     generic `/web/<url>` locator a reader can resolve later.
+
+    Args:
+        target_url: The address to capture.
+        http: The HTTP seam; injectable for tests.
+
+    Returns:
+        The receipt.
     """
     save_url = f"https://web.archive.org/save/{target_url}"
     try:
@@ -67,6 +83,13 @@ def submit_software_heritage(repo_url: str, http: HttpFn = _httpx_request) -> Mi
 
     SWH archives every branch — including `gh-pages`, which carries the published checkpoints,
     tiles, bundles, and WARCs — into a globally deduplicated, independently operated archive.
+
+    Args:
+        repo_url: The repository's address.
+        http: The HTTP seam; injectable for tests.
+
+    Returns:
+        The receipt.
     """
     api = f"https://archive.softwareheritage.org/api/1/origin/save/git/url/{repo_url}/"
     try:
@@ -89,6 +112,14 @@ def verify_wayback_copy(target_url: str, expected: bytes, http: HttpFn = _httpx_
 
     Uses the `id_` (identity) flag so Wayback serves the original bytes without its replay
     banner/rewriting — required for a signed checkpoint to survive the round trip intact.
+
+    Args:
+        target_url: The address that was captured.
+        expected: The bytes the snapshot should hold.
+        http: The HTTP seam; injectable for tests.
+
+    Returns:
+        True when the snapshot matches exactly.
     """
     snapshot = f"https://web.archive.org/web/0id_/{target_url}"
     try:
@@ -103,7 +134,16 @@ def mirror_checkpoint(
     repo_url: str,
     http: HttpFn = _httpx_request,
 ) -> list[MirrorReceipt]:
-    """Submit the published checkpoint to every mirror. Fail-soft per mirror."""
+    """Submit the published checkpoint to every mirror. Fail-soft per mirror.
+
+    Args:
+        checkpoint_url: The published checkpoint's address, for Wayback.
+        repo_url: The repository's address, for Software Heritage.
+        http: The HTTP seam; injectable for tests.
+
+    Returns:
+        One receipt per mirror.
+    """
     return [
         submit_wayback(checkpoint_url, http),
         submit_software_heritage(repo_url, http),

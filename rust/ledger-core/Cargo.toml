@@ -43,3 +43,6 @@ path = "src/bin/verderer-ledger.rs"
 [[bin]]
 name = "verderer-verify"
 path = "src/bin/verderer-verify.rs"
+
+[lints]
+workspace = true

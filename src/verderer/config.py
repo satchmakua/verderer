@@ -16,12 +16,22 @@ _UNIT_SECONDS = {"s": 1.0, "m": 60.0, "h": 3600.0, "d": 86400.0}
 
 
 def parse_duration(value: str | int | float) -> float:
-    """Parse a human cadence into seconds: ``"6h"``, ``"30m"``, ``"1d"``, ``"90s"``, or a
-    bare number (seconds). Used for a target's re-observation interval (M10 scheduler).
+    """Parse a human cadence into seconds, for a target's re-observation interval (M10).
 
-    Rejects non-positive / non-finite durations: a ``0`` or negative interval would make the
+    Accepts ``"6h"``, ``"30m"``, ``"1d"``, ``"90s"``, or a bare number of seconds. Rejects
+    non-positive and non-finite durations: a ``0`` or negative interval would make the
     scheduler treat a target as perpetually due and hot-spin the loop, so a config typo must
-    fail fast at load rather than silently wedge the watchdog."""
+    fail fast at load rather than silently wedge the watchdog.
+
+    Args:
+        value: The cadence.
+
+    Returns:
+        The cadence in seconds.
+
+    Raises:
+        ValueError: If the value can't be parsed, or isn't positive and finite.
+    """
     if isinstance(value, int | float):
         seconds = float(value)
     else:
@@ -37,6 +47,17 @@ def parse_duration(value: str | int | float) -> float:
 
 @dataclass(frozen=True, slots=True)
 class Target:
+    """One curated target: a page or dataset Verderer watches.
+
+    Attributes:
+        id: The target's id, unique in the curated set.
+        title: A human-readable title.
+        url: The address to observe.
+        collector: Which collector fetches it: "static" or "render".
+        kind: "page" (HTML/text) or "dataset" (CSV/TSV/JSON); selects the differ.
+        criteria: Why it's in the curated set.
+        interval_seconds: How often it is re-observed; one day by default.
+    """
     id: str
     title: str
     url: str
@@ -47,6 +68,14 @@ class Target:
 
 
 def load_targets(path: Path) -> dict[str, Target]:
+    """Read the curated set from ``targets.toml``.
+
+    Args:
+        path: The targets file.
+
+    Returns:
+        The targets by id, in file order.
+    """
     data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     targets: dict[str, Target] = {}
     for item in data.get("target", []):
@@ -64,5 +93,13 @@ def load_targets(path: Path) -> dict[str, Target]:
 
 
 def load_terms(path: Path) -> list[str]:
+    """Read the L1 term-watch dictionary from ``terms.toml``.
+
+    Args:
+        path: The terms file.
+
+    Returns:
+        The terms, lowercased.
+    """
     data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     return [str(term).lower() for term in data.get("terms", [])]

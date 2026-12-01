@@ -56,9 +56,12 @@ enum DigestKind {
 /// What an anchor proves, extracted from a verified token. Facts only.
 #[derive(Debug, Clone)]
 pub struct AnchorInfo {
-    pub gen_time: String, // TSTInfo.genTime as YYYY-MM-DDTHH:MM:SSZ (the upper time bound)
-    pub policy: String,   // TSTInfo.policy OID (informational)
-    pub tsa: String,      // signer cert subject (informational)
+    /// TSTInfo.genTime as YYYY-MM-DDTHH:MM:SSZ (the upper time bound).
+    pub gen_time: String,
+    /// TSTInfo.policy OID (informational).
+    pub policy: String,
+    /// The signer certificate's subject (informational).
+    pub tsa: String,
 }
 
 fn dn_der(name: &x509_cert::name::Name) -> Vec<u8> {
@@ -269,6 +272,12 @@ pub const ERR_UNTRUSTED_ROOT: &str = "signer cert does not chain to a pinned TSA
 /// * `token_der` — the raw TimeStampToken (CMS SignedData) DER.
 /// * `expected_hash` — the bytes the token must commit to (the SHA-256 of the anchored data).
 /// * `roots_pem` — the pinned TSA root certificates (PEM).
+///
+/// # Errors
+///
+/// Returns [`ERR_UNTRUSTED_ROOT`] when the token is internally consistent but its root isn't
+/// pinned (non-fatal), and any other message when the token is malformed, doesn't commit to
+/// `expected_hash`, or its signature or chain doesn't verify (tamper).
 pub fn verify_rfc3161_token(
     token_der: &[u8],
     expected_hash: &[u8],

@@ -19,7 +19,7 @@ import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 from ..differ.numeric import relative_change
 from ..differ.status import is_served
@@ -122,7 +122,14 @@ def _percent(fraction: float | None) -> str:
 
 
 def status_phrase(status: object) -> str:
-    """``403`` -> ``"HTTP 403 Forbidden"``; an unknown code is still named."""
+    """Name an HTTP status, such as ``403`` -> ``"HTTP 403 Forbidden"``.
+
+    Args:
+        status: The status.
+
+    Returns:
+        The phrase; an unknown code is still named.
+    """
     code = _int(status)
     if code is None:
         return "an unknown status"
@@ -133,8 +140,17 @@ def status_phrase(status: object) -> str:
 
 
 def to_ascii(text: str) -> str:
-    """The same sentence for an ASCII-only channel (the CLI: piped Windows stdout cannot
-    encode the typographic quotes and arrows these explanations use)."""
+    """Rewrite a sentence for an ASCII-only channel.
+
+    The CLI needs this: piped Windows stdout cannot encode the typographic quotes and arrows
+    these explanations use.
+
+    Args:
+        text: The sentence.
+
+    Returns:
+        The same sentence in ASCII.
+    """
     table = {
         "“": '"',
         "”": '"',
@@ -152,7 +168,14 @@ def to_ascii(text: str) -> str:
 
 
 def describe_block(path: object) -> str:
-    """A structural path from the structure diff, in words: ``li[4]`` -> ``list item 5``."""
+    """Describe a structural path from the structure diff in words: ``li[4]`` -> ``list item 5``.
+
+    Args:
+        path: The path.
+
+    Returns:
+        The description.
+    """
     match = _BLOCK.match(str(path))
     if match is None:
         return str(path)
@@ -164,9 +187,20 @@ def describe_block(path: object) -> str:
 
 
 def word_diff(before: str, after: str, *, context: int = 12) -> dict[str, str]:
-    """Where two versions of a passage differ: the words they share at each end are context,
-    what sits between is what changed. Word-level, so a one-character edit in a long sentence
-    is shown as exactly that, not as two near-identical paragraphs."""
+    """Show where two versions of a passage differ, word by word.
+
+    The words they share at each end are context; what sits between is what changed.
+    Word-level, so a one-character edit in a long sentence is shown as exactly that, not as
+    two near-identical paragraphs.
+
+    Args:
+        before: The earlier passage.
+        after: The later passage.
+        context: The most shared words to keep on each side.
+
+    Returns:
+        The shared lead-in and tail and the removed and added words.
+    """
     a, b = before.split(), after.split()
     head = 0
     while head < len(a) and head < len(b) and a[head] == b[head]:
@@ -184,7 +218,14 @@ def word_diff(before: str, after: str, *, context: int = 12) -> dict[str, str]:
 
 
 def parse_criteria(criteria: str) -> tuple[list[str], str]:
-    """Split a target's published criteria into its ``[tag]`` prefixes and the prose."""
+    """Split a target's published criteria into its ``[tag]`` prefixes and the prose.
+
+    Args:
+        criteria: The criteria text.
+
+    Returns:
+        The tags and the remaining prose.
+    """
     match = _TAG.match(criteria or "")
     if match is None:
         return [], (criteria or "").strip()
@@ -195,7 +236,15 @@ def parse_criteria(criteria: str) -> tuple[list[str], str]:
 
 
 def _where(evidence: Mapping[str, Any], subject: str) -> str:
-    """`` (in <sheet/archive member>)`` when a dataset finding is scoped to part of a file."""
+    """Say which part of a file a dataset finding is scoped to.
+
+    Args:
+        evidence: The finding's evidence.
+        subject: The kind of part, such as "sheet".
+
+    Returns:
+        `` (in <sheet/archive member>)``, or "" when the finding covers the whole file.
+    """
     parts = [str(evidence[key]) for key in ("member", "scope") if evidence.get(key) and key != subject]
     return f" (in {', '.join(parts)})" if parts else ""
 
@@ -383,10 +432,18 @@ def _explain_metadata(e: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def explain_event(event: Mapping[str, Any], *, to_status: int | None = None) -> dict[str, Any]:
-    """One finding, in plain language: ``{"kind", "title", "summary"}`` (plus a word-level
-    ``diff`` for an edited passage). ``to_status`` is the HTTP status of the observation the
-    finding leads to, when known — it distinguishes an edit to a page from an edit to an error
-    page. Total: unknown types and malformed evidence still get an honest generic reading."""
+    """Explain one finding in plain language.
+
+    Total: unknown types and malformed evidence still get an honest generic reading.
+
+    Args:
+        event: The finding's event view.
+        to_status: The HTTP status of the observation the finding leads to, when known — it
+            distinguishes an edit to a page from an edit to an error page.
+
+    Returns:
+        ``{"kind", "title", "summary"}``, plus a word-level ``diff`` for an edited passage.
+    """
     raw_evidence = event.get("evidence")
     e: Mapping[str, Any] = raw_evidence if isinstance(raw_evidence, Mapping) else {}
     diff_type = str(event.get("diff_type", ""))
@@ -452,8 +509,17 @@ def _same_address(a: str, b: str) -> bool:
 
 
 def _failure_reason(error: str) -> str:
-    """A scheduler error message, classified. Distinguishes the source failing from the
-    collector failing — the difference between "the site is gone" and "the tool is broken"."""
+    """Classify a scheduler error message.
+
+    It distinguishes the source failing from the collector failing — the difference between
+    "the site is gone" and "the tool is broken".
+
+    Args:
+        error: The error message.
+
+    Returns:
+        A short reason for readers.
+    """
     text = error.lower()
     if not text:
         return ""
@@ -477,13 +543,23 @@ def target_state(
     observations: Sequence[Mapping[str, Any]],
     monitor: Mapping[str, Any] | None,
 ) -> dict[str, Any]:
-    """The reader-facing state of one source, derived from its latest attested observation
-    and the scheduler's own account of recent checks. ``code`` is one of ``live``,
-    ``blocked``, ``gone``, ``error``, ``failing``, ``unreachable``, ``excluded``, ``pending``.
+    """Describe the reader-facing state of one source.
 
-    The status and final URL come from attested leaves; the liveness (``failing`` /
-    ``unreachable``) comes from operator-reported scheduler state and is labelled as such
-    wherever it is shown — a fetch that got no answer leaves nothing to attest."""
+    It is derived from the source's latest attested observation and the scheduler's own
+    account of recent checks. The status and final URL come from attested leaves; the liveness
+    (``failing`` / ``unreachable``) comes from operator-reported scheduler state and is
+    labelled as such wherever it is shown — a fetch that got no answer leaves nothing to
+    attest.
+
+    Args:
+        target_url: The target's curated address.
+        observations: The target's observation views, oldest first.
+        monitor: The scheduler's state for the target, or None.
+
+    Returns:
+        The state; its ``code`` is one of ``live``, ``blocked``, ``gone``, ``error``,
+        ``failing``, ``unreachable``, ``excluded``, ``pending``.
+    """
     monitor = monitor or {}
     failures = _int(monitor.get("consecutive_failures")) or 0
     reason = _failure_reason(str(monitor.get("last_error") or ""))
@@ -575,13 +651,20 @@ def target_state(
 
 
 def _net_text_changes(findings: Sequence[Mapping[str, Any]]) -> tuple[list[str], list[str]] | None:
-    """The net effect of a run of positional text findings.
+    """Work out the net effect of a run of positional text findings.
 
     The structure diff addresses blocks by position, so one list item inserted or removed
     re-indexes everything after it and is reported as a cascade of "edits" (item 5 became old
     item 6, item 6 became old item 7, ...). Comparing the two sides as multisets cancels the
-    shuffle and leaves what was actually removed and added. Returns ``None`` when netting
-    doesn't shorten the account (the edits were genuinely independent)."""
+    shuffle and leaves what was actually removed and added.
+
+    Args:
+        findings: The change's findings.
+
+    Returns:
+        The texts removed and added, or None when netting doesn't shorten the account (the
+        edits were genuinely independent).
+    """
     before: Counter[str] = Counter()
     after: Counter[str] = Counter()
     for finding in findings:
@@ -597,8 +680,15 @@ def _net_text_changes(findings: Sequence[Mapping[str, Any]]) -> tuple[list[str],
 
 
 def _signature(findings: Sequence[Mapping[str, Any]]) -> Counter[tuple[Any, ...]] | None:
-    """What a change did, in a form that can be compared with its exact opposite. ``None`` if
-    any finding has no well-defined inverse (a broad "page text changed" does not)."""
+    """Summarise what a change did, in a form that can be compared with its exact opposite.
+
+    Args:
+        findings: The change's findings.
+
+    Returns:
+        A multiset of the change's effects, or None if any finding has no well-defined
+        inverse (a broad "page text changed" does not).
+    """
     deltas: Counter[tuple[Any, ...]] = Counter()
     texts = []
     for finding in findings:
@@ -653,11 +743,20 @@ def _headline(findings: Sequence[Mapping[str, Any]], net: tuple[list[str], list[
     if top["kind"] in _TEXT_KINDS and len(findings) > 1:
         return f"Text edited in {len(findings)} places"
     others = len(findings) - 1
-    return top["title"] + (f" (+{others} more finding{'s' if others > 1 else ''})" if others else "")
+    return cast(str, top["title"]) + (f" (+{others} more finding{'s' if others > 1 else ''})" if others else "")
 
 
 def _points(findings: Sequence[Mapping[str, Any]], net: tuple[list[str], list[str]] | None, cap: int = 8) -> list[str]:
-    """The change as a short list of sentences, most important first, cascades netted."""
+    """Describe a change as a short list of sentences, most important first, cascades netted.
+
+    Args:
+        findings: The change's findings.
+        net: Their net effect, from `_net_text_changes`.
+        cap: The most sentences to keep.
+
+    Returns:
+        The sentences.
+    """
     ranked = sorted(findings, key=lambda f: _PRIORITY.get(f["explain"]["kind"], len(_PRIORITY)))
     points: list[str] = []
     text_findings = [f for f in ranked if f["explain"]["kind"] in _TEXT_KINDS]
@@ -684,10 +783,17 @@ def build_changes(
 ) -> list[dict[str, Any]]:
     """Group findings into one *change* per observed transition, oldest first.
 
-    ``events`` are the record's event views in ledger order (each gains an ``explain`` entry
-    and a ``change_id``); ``observations`` maps a target id to its observation views, oldest
-    first. Findings from one transition share a destination hash and a detection time; a
-    change's permanent id is the leaf hash of its first finding."""
+    Findings from one transition share a destination hash and a detection time; a change's
+    permanent id is the leaf hash of its first finding.
+
+    Args:
+        events: The record's event views in ledger order; each gains an ``explain`` entry and
+            a ``change_id``.
+        observations: Each target id mapped to its observation views, oldest first.
+
+    Returns:
+        The change views.
+    """
 
     def before_or_at(target_id: str, content_hash: object, moment: str) -> Mapping[str, Any] | None:
         found = None

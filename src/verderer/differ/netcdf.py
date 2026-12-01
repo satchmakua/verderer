@@ -34,7 +34,14 @@ def _scalar(value: object) -> Any:
 
     Everything eventually lands in a ledger leaf via canonical JSON, so the result must be
     a plain str/int/float/bool/None — and never a non-finite float, whose `NaN`/`Infinity`
-    JSON tokens are non-standard (and would make identical NaN attrs compare unequal)."""
+    JSON tokens are non-standard (and would make identical NaN attrs compare unequal).
+
+    Args:
+        value: The attribute's value.
+
+    Returns:
+        The plain value; a non-finite float becomes its string form.
+    """
     item = getattr(value, "item", None)
     if callable(item):
         try:
@@ -51,8 +58,15 @@ def _scalar(value: object) -> Any:
 
 
 def _var_stats(data_array: object) -> dict[str, float] | None:
-    """Summary stats for a numeric variable. `None` = not a numeric variable (skip); an
-    empty dict = numeric but no finite data (all NaN/fill — a silent wipe to flag)."""
+    """Compute summary statistics for a numeric variable.
+
+    Args:
+        data_array: The variable's data.
+
+    Returns:
+        The statistics; None when the variable isn't numeric (skip it); an empty dict when
+        it is numeric but has no finite data (all NaN or fill — a silent wipe to flag).
+    """
     import numpy as np
 
     dtype = getattr(data_array, "dtype", None)
@@ -89,6 +103,19 @@ def _attr_changes(prev_attrs: Mapping[str, object], curr_attrs: Mapping[str, obj
 
 
 def netcdf_diff(prev_body: bytes, curr_body: bytes, *, record: RecordFn) -> list[DiffRecord]:
+    """Compare two NetCDF/HDF datasets (L4): variables, dimensions, attributes and statistics.
+
+    Needs the optional `science` extra (xarray), imported lazily.
+
+    Args:
+        prev_body: The earlier version's bytes.
+        curr_body: The current version's bytes.
+        record: Builds a diff record from a type, a severity and evidence.
+
+    Returns:
+        The diff records: variables added or removed, dimension sizes, global and
+        per-variable attributes, and per-variable summary statistics that changed.
+    """
     import xarray as xr  # lazy: optional `science` extra
 
     # ExitStack closes prev even if opening curr raises (no leaked backend file handle).

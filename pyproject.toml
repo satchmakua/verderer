@@ -30,6 +30,7 @@ dev = [
   "pytest>=8",
   "ruff>=0.6",
   "mypy>=1.11",
+  "pydoclint>=0.12,<0.13",  # docstrings match each function's args, returns and errors
   # The S3 store's contract must actually RUN in CI, not importorskip into a green nothing —
   # so the client ships with the dev deps even though the adapter itself is an optional extra.
   "boto3>=1.34",
@@ -74,12 +75,25 @@ target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
 
 [tool.mypy]
 python_version = "3.11"
 files = ["src"]
-disallow_untyped_defs = true
-check_untyped_defs = true
-warn_redundant_casts = true
+strict = true
 ignore_missing_imports = true
+
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+skip-checking-short-docstrings = false
+exclude = '\.git|\.venv|tests'

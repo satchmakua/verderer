@@ -26,16 +26,35 @@ from .ledger.core import checkpoint_size, cosign_checkpoint_offline, verify_cons
 
 @dataclass(frozen=True, slots=True)
 class Witness:
+    """A witness's identity: its name and Ed25519 key.
+
+    Attributes:
+        name: The witness's name.
+        seed_hex: Its 32-byte Ed25519 seed, hex. Secret.
+        public_hex: Its 32-byte Ed25519 public key, hex: what a verifier pins.
+    """
     name: str
     seed_hex: str  # 32-byte Ed25519 seed (secret)
     public_hex: str  # 32-byte Ed25519 public key (what a verifier pins)
 
     def pin(self) -> str:
-        """The `name:pubkeyhex` string a verifier passes to `--witness`."""
+        """Format the witness for a verifier's `--witness` option.
+
+        Returns:
+            `name:pubkeyhex`.
+        """
         return f"{self.name}:{self.public_hex}"
 
 
 def generate_witness(name: str) -> Witness:
+    """Generate a new witness with a fresh Ed25519 key.
+
+    Args:
+        name: The witness's name.
+
+    Returns:
+        The witness.
+    """
     key = Ed25519PrivateKey.generate()
     seed = key.private_bytes(
         serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption()
@@ -45,7 +64,15 @@ def generate_witness(name: str) -> Witness:
 
 
 def load_or_create_witness(path: Path, name: str) -> Witness:
-    """Load a witness key from `path` (JSON), or generate + persist a new one."""
+    """Load a witness key from a JSON file, or generate and save a new one there.
+
+    Args:
+        path: The key file.
+        name: The name for a new witness.
+
+    Returns:
+        The witness.
+    """
     path = Path(path)
     if path.exists():
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -64,7 +91,15 @@ def load_or_create_witness(path: Path, name: str) -> Witness:
 
 @dataclass(frozen=True, slots=True)
 class WitnessObservation:
-    """What the witness did with a checkpoint it was shown."""
+    """What the witness did with a checkpoint it was shown.
+
+    Attributes:
+        status: "cosigned" or "refused".
+        reason: Why, in plain words.
+        cosignature: The C2SP cosignature line; set if and only if it cosigned.
+        size: The checkpoint's tree size, when it was read.
+        checkpoint: The checkpoint it judged.
+    """
 
     status: str  # "cosigned" | "refused"
     reason: str = ""
@@ -77,8 +112,7 @@ class WitnessObservation:
 
 
 class WitnessService:
-    """An **independently-run** witness (M14c) — the piece that turns M8 from an in-process
-    demo into real multi-party gossip.
+    """An **independently-run** witness (M14c): it turns M8 from an in-process demo into real gossip.
 
     It holds *its own* key and *its own* memory of the log (the last checkpoint it accepted),
     and needs no operator ledger: it is handed a checkpoint it fetched, and decides for itself
@@ -92,6 +126,11 @@ class WitnessService:
     **refuses to cosign** and says why. That refusal is what a quorum is worth: to forge the
     record an operator must now also make an independent party vouch for a history that
     doesn't check out.
+
+    Args:
+        witness: The witness's own identity and key.
+        log_pubkey_hex: The log's Ed25519 public key, pinned out-of-band.
+        state_path: Where the witness keeps its memory: the last checkpoint it accepted.
     """
 
     def __init__(self, witness: Witness, log_pubkey_hex: str, state_path: Path) -> None:
@@ -100,13 +139,15 @@ class WitnessService:
         self.state_path = Path(state_path)
 
     def last_accepted(self) -> str | None:
-        """The last checkpoint this witness vouched for — its independent memory of the log.
+        """Read the last checkpoint this witness vouched for: its independent memory of the log.
 
-        ``None`` means *genuinely no memory yet* (a first sighting). Any other read failure
-        **propagates**: an unreadable memory must never be mistaken for an absent one. That
-        distinction is load-bearing — see :meth:`observe`. (Deliberately no ``exists()``
-        pre-check: it also reports False when ``stat`` fails, which would smuggle an
-        unreadable memory back in as "no memory".)
+        Any read failure other than a missing file **propagates**: an unreadable memory must never
+        be mistaken for an absent one. That distinction is load-bearing — see :meth:`observe`.
+        (Deliberately no ``exists()`` pre-check: it also reports False when ``stat`` fails, which
+        would smuggle an unreadable memory back in as "no memory".)
+
+        Returns:
+            The checkpoint, or None when there is *genuinely no memory yet* (a first sighting).
         """
         try:
             return self.state_path.read_text(encoding="utf-8") or None
@@ -122,10 +163,15 @@ class WitnessService:
     def observe(self, checkpoint: str, proof: list[str] | None = None) -> WitnessObservation:
         """Decide whether to vouch for `checkpoint`, and cosign it if so.
 
-        `proof` is the consistency proof from the last checkpoint this witness accepted to
-        this one (the operator supplies it; the witness checks it). On the first sighting
-        there is no history to extend, so the witness only verifies the signature — but it
-        still refuses anything not signed by the pinned log key.
+        Args:
+            checkpoint: The signed checkpoint, as the witness fetched it.
+            proof: The consistency proof from the last checkpoint this witness accepted to this
+                one (the operator supplies it; the witness checks it). On the first sighting there
+                is no history to extend, so the witness only verifies the signature — but it still
+                refuses anything not signed by the pinned log key.
+
+        Returns:
+            What it did: "cosigned" with the line, or "refused" with the reason.
         """
         try:
             previous = self.last_accepted()

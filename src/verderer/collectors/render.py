@@ -49,6 +49,14 @@ def playwright_engine(url: str, *, timeout: float = 30.0, settle: float = 3.0) -
     deliberately: a live map/dashboard that polls or streams (SSE) never goes idle, so it
     would time out and yield *no* observation — failing hardest on exactly the JS-heavy
     pages this collector exists for.
+
+    Args:
+        url: The page to render.
+        timeout: Seconds to wait for the page to load.
+        settle: The most seconds to wait for the network to go idle afterwards.
+
+    Returns:
+        The rendered DOM, the main document's status and headers, and the page's data calls.
     """
     from playwright.sync_api import TimeoutError as PlaywrightTimeoutError  # lazy: optional dep
     from playwright.sync_api import sync_playwright
@@ -101,6 +109,19 @@ def playwright_engine(url: str, *, timeout: float = 30.0, settle: float = 3.0) -
 
 
 class RenderCollector:
+    """Attests a page's post-JS rendered DOM, with its own data calls as side artifacts (M3b).
+
+    ``raw_bytes_hash == rendered_dom_hash``, so diff, bundle and tiles work unchanged. The
+    data calls are stored content-addressed and listed in a ``verderer.captured_requests/v1``
+    manifest, whose hash goes in ``captured_requests_hash``.
+
+    Args:
+        engine: The render engine; headless Chromium by default.
+
+    Attributes:
+        type: The collector's type, "render".
+        version: The collector's version.
+    """
     type = "render"
     version = "0.1.0"
 
@@ -108,6 +129,18 @@ class RenderCollector:
         self._render = engine
 
     def collect(self, target: Target) -> Collected:
+        """Render a target and attest its DOM, storing its data calls beside it.
+
+        Calls are sorted by a stable key, so the same set of calls hashes the same whatever
+        order the responses arrived in.
+
+        Args:
+            target: The target to render.
+
+        Returns:
+            The observation, the rendered DOM, the data-call blobs and manifest, and a
+            ``resource`` capture for the WARC.
+        """
         result = self._render(target.url)
 
         # The page's own data calls: store each response body, reference it by hash in a

@@ -1,5 +1,7 @@
-"""Status watch (DESIGN §6.1 taxonomy — `Deletion`, `Reappearance`): classify a change in a
-resource's *availability* from the attested response metadata alone.
+"""Status watch (DESIGN §6.1 taxonomy — `Deletion`, `Reappearance`): changes in availability.
+
+It classifies a change in a resource's *availability* from the attested response
+metadata alone.
 
 The content layers (L1 term-watch, L2 numeric, the structure diff) compare page text. That is
 only meaningful when both responses actually carried the resource: an error response's body is
@@ -36,8 +38,16 @@ NO_EARLIER_VERSION = "no_earlier_version"
 
 
 def is_served(status: int) -> bool:
-    """Whether a response carried the resource itself (2xx) rather than an error or a refusal.
-    Redirects are followed by the collectors, so a 3xx seen here is a terminal non-answer."""
+    """Report whether a response carried the resource itself rather than an error or a refusal.
+
+    Redirects are followed by the collectors, so a 3xx seen here is a terminal non-answer.
+
+    Args:
+        status: The HTTP status.
+
+    Returns:
+        True for a 2xx status.
+    """
     return 200 <= status < 300
 
 
@@ -48,10 +58,18 @@ def status_watch(
     detected_at: str,
     versus_last_served: str | None = None,
 ) -> list[DiffRecord]:
-    """Availability findings for the transition `previous` -> `current` (possibly none).
+    """Report availability findings for the transition `previous` -> `current` (possibly none).
 
-    `versus_last_served` annotates a `Reappearance` with how the returned content compares to
-    the last served version — the caller knows, this layer only records it.
+    Args:
+        previous: The earlier observation.
+        current: The current observation.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        versus_last_served: For a `Reappearance`, how the returned content compares to the
+            last served version — the caller knows; this layer only records it.
+
+    Returns:
+        The diff records: a deletion, a reappearance, a changed refusal, and a changed final
+        URL, as they apply.
     """
 
     def record(diff_type: DiffType, severity: Severity, evidence: dict[str, object]) -> DiffRecord:

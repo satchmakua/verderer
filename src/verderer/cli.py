@@ -40,6 +40,14 @@ def _build(args: argparse.Namespace, *, embedder: object = None) -> Verderer:
 
 
 def cmd_targets(args: argparse.Namespace) -> int:
+    """List the curated targets with their addresses.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0.
+    """
     verderer = _build(args)
     for target in verderer.targets.values():
         print(f"{target.id:24} {target.url}")
@@ -47,6 +55,14 @@ def cmd_targets(args: argparse.Namespace) -> int:
 
 
 def cmd_observe(args: argparse.Namespace) -> int:
+    """Observe one target now: fetch, store, diff and append a signed leaf.
+
+    Args:
+        args: The parsed command line: `target_id`, and `embed` for L3 embedding triage.
+
+    Returns:
+        0 on success, 1 when the observation fails, 2 for an unknown target.
+    """
     embedder = None
     if getattr(args, "embed", False):
         from .differ.embedding import sentence_transformer_embedder
@@ -79,6 +95,14 @@ def cmd_observe(args: argparse.Namespace) -> int:
 
 
 def cmd_log(args: argparse.Namespace) -> int:
+    """Print the observation and diff timeline, oldest first.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0.
+    """
     verderer = _build(args)
     rows = verderer.timeline()
     if not rows:
@@ -95,6 +119,14 @@ def cmd_log(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
+    """Recompute the Merkle tree and check the signed checkpoint.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0 when the ledger verifies, 1 when it doesn't.
+    """
     verderer = _build(args)
     ok, message = verderer.log.verify()
     print(("VALID   " if ok else "INVALID ") + message)
@@ -103,6 +135,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def cmd_bundle(args: argparse.Namespace) -> int:
+    """Build a self-contained proof bundle for one observation of a target.
+
+    Args:
+        args: The parsed command line: `target_id`, `index`, and `output` to write a file
+            instead of printing.
+
+    Returns:
+        0 on success, 1 when the bundle can't be built.
+    """
     verderer = _build(args)
     try:
         bundle = verderer.bundle(args.target_id, args.index)
@@ -119,6 +160,14 @@ def cmd_bundle(args: argparse.Namespace) -> int:
 
 
 def cmd_anchor(args: argparse.Namespace) -> int:
+    """Anchor the current checkpoint with TSAs, or attach an OpenTimestamps proof.
+
+    Args:
+        args: The parsed command line: the TSAs to use, or `ots` with its block headers.
+
+    Returns:
+        0 on success, 1 when there is nothing to anchor or anchoring fails.
+    """
     from .anchors import HttpTsaAnchorer, OpensslTsaAnchorer
 
     verderer = _build(args)
@@ -171,6 +220,14 @@ def cmd_anchor(args: argparse.Namespace) -> int:
 
 
 def cmd_tiles(args: argparse.Namespace) -> int:
+    """Publish the C2SP tile files for the ledger, for ledgers made before tiles existed.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0 on success, 1 when the ledger is empty.
+    """
     verderer = _build(args)
     if not verderer.log.entries():
         print("nothing to tile — run `verderer observe <target>` first")
@@ -182,6 +239,16 @@ def cmd_tiles(args: argparse.Namespace) -> int:
 
 
 def cmd_triage(args: argparse.Namespace) -> int:
+    """Write a plain-language summary of a target's latest change to a review sidecar.
+
+    The summary is a reviewer aid, never attested, and the call to the model is billable.
+
+    Args:
+        args: The parsed command line: `target_id` and the `model` to summarize with.
+
+    Returns:
+        0 on success, 1 when triage fails, 2 for an unknown target.
+    """
     from .triage import claude_summarizer, summarize_event
 
     verderer = _build(args)
@@ -205,6 +272,14 @@ def cmd_triage(args: argparse.Namespace) -> int:
 
 
 def cmd_overlay(args: argparse.Namespace) -> int:
+    """Cross-reference third-party archive captures with attested observations.
+
+    Args:
+        args: The parsed command line: the archive `sources`, a URL `prefix`, and `out`.
+
+    Returns:
+        0 on success, 1 when building the overlay fails, 2 for an unknown source.
+    """
     from .overlay import ArchiveSource, WaybackSource, write_overlay
 
     verderer = _build(args)
@@ -229,6 +304,14 @@ def cmd_overlay(args: argparse.Namespace) -> int:
 
 
 def cmd_export(args: argparse.Namespace) -> int:
+    """Export the public record (record.json, feeds, checkpoint, tiles, WARCs) for the site.
+
+    Args:
+        args: The parsed command line: `out` and the site's `base_url`.
+
+    Returns:
+        0.
+    """
     from .web.export import export_site
 
     verderer = _build(args)
@@ -243,6 +326,15 @@ def cmd_export(args: argparse.Namespace) -> int:
 
 
 def cmd_notify(args: argparse.Namespace) -> int:
+    """Deliver pending diff alerts to the matching subscriptions, idempotently.
+
+    Args:
+        args: The parsed command line: the `subscriptions` file, the `site_url`, and
+            whether this is a dry run.
+
+    Returns:
+        1 when every delivery failed, otherwise 0.
+    """
     from .notify import alerts, default_notifiers, dispatch, load_state, load_subscriptions, matches, save_state
     from .web.explain import to_ascii
 
@@ -283,7 +375,14 @@ def cmd_notify(args: argparse.Namespace) -> int:
 
 
 def _build_notify_fn(args: argparse.Namespace):  # type: ignore[no-untyped-def]
-    """Wire the real M5c notify pipeline as a scheduler seam: (verderer) -> deliveries."""
+    """Wire the real M5c notify pipeline as a scheduler seam.
+
+    Args:
+        args: The parsed command line, for the subscriptions file and site address.
+
+    Returns:
+        A function from a Verderer instance to the deliveries it made.
+    """
     from .notify import alerts, default_notifiers, dispatch, load_state, load_subscriptions, save_state
 
     subs_path = args.subscriptions or _repo_data_dir() / "subscriptions.toml"
@@ -324,6 +423,12 @@ def cmd_keygen(args: argparse.Namespace) -> int:
     whoever holds it *is* the log operator) and the public key to **stderr** (publish/pin it —
     it is what a verifier checks against). Used to provision the always-on cloud instance's key
     without the private key ever passing through the operator's tooling.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0.
     """
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -337,7 +442,14 @@ def cmd_keygen(args: argparse.Namespace) -> int:
 
 
 def cmd_mirror(args: argparse.Namespace) -> int:
-    """Submit the live checkpoint to independent archives; optionally verify the round trip."""
+    """Submit the live checkpoint to independent archives; optionally verify the round trip.
+
+    Args:
+        args: The parsed command line: the archives to use and whether to verify.
+
+    Returns:
+        0 when at least one archive accepted the checkpoint, otherwise 1.
+    """
     from .mirror import _httpx_request, mirror_checkpoint, verify_wayback_copy
 
     checkpoint_url = args.site.rstrip("/") + "/checkpoint"
@@ -360,6 +472,14 @@ def cmd_mirror(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
+    """Re-observe the curated set on each target's cadence: once, or until interrupted.
+
+    Args:
+        args: The parsed command line: `once`, `no_notify`, and the `poll` cap in seconds.
+
+    Returns:
+        0.
+    """
     from .scheduler import Scheduler
 
     verderer = _build(args)
@@ -377,6 +497,14 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_cosign(args: argparse.Namespace) -> int:
+    """Cosign the current checkpoint as a witness (C2SP tlog-cosignature).
+
+    Args:
+        args: The parsed command line: the witness `key_file` and `name`.
+
+    Returns:
+        0 on success, 1 when the ledger is empty or cosigning fails.
+    """
     from .witness import load_or_create_witness
 
     verderer = _build(args)
@@ -399,6 +527,12 @@ def cmd_consistency(args: argparse.Namespace) -> int:
 
     Records a baseline the first time; on later runs it proves — offline — that the log has
     only *grown* from that baseline (never forked/shrank/rewrote) and advances the baseline.
+
+    Args:
+        args: The parsed command line.
+
+    Returns:
+        0 when the log only grew (or a baseline was recorded), 1 when the proof fails.
     """
     verderer = _build(args)
     if not verderer.log.entries():
@@ -439,7 +573,14 @@ def cmd_verify_consistency(args: argparse.Namespace) -> int:
     Soundness note: pin Verderer's public key with `--pubkey` (obtained from a trusted channel).
     A gossip proof is only meaningful against a *pinned* key — verifying a bundle under the key
     it carries proves it is internally consistent, not that it is Verderer's real log (an attacker
-    can fabricate a self-consistent history under their own key)."""
+    can fabricate a self-consistent history under their own key).
+
+    Args:
+        args: The parsed command line: the bundle's `path` and the pinned `pubkey`.
+
+    Returns:
+        0 when the bundle verifies, 1 when it doesn't or the verifier is missing.
+    """
     try:
         verifier = find_binary("verderer-verify")
     except LedgerBinaryNotFound as error:
@@ -472,6 +613,15 @@ def cmd_verify_consistency(args: argparse.Namespace) -> int:
 
 
 def cmd_verify_bundle(args: argparse.Namespace) -> int:
+    """Verify a proof bundle offline with the Rust `verderer-verify`.
+
+    Args:
+        args: The parsed command line: the bundle's `path`, any pinned TSA `root`s, and the
+            `witness`es and `quorum` to require.
+
+    Returns:
+        0 when the bundle verifies, otherwise 1 (including when the verifier isn't built).
+    """
     try:
         verifier = find_binary("verderer-verify")
     except LedgerBinaryNotFound as error:
@@ -490,6 +640,14 @@ def cmd_verify_bundle(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the `verderer` command line.
+
+    Args:
+        argv: The arguments, without the program name; defaults to `sys.argv[1:]`.
+
+    Returns:
+        The subcommand's exit code.
+    """
     parser = argparse.ArgumentParser(prog="verderer", description="A verifiable watchdog for public environmental data.")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR, help="where blobs + ledger live")
     parser.add_argument("--targets", type=Path, default=None, help="override targets.toml")

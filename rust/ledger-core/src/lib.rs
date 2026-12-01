@@ -60,6 +60,10 @@ fn multihash_sha256(data: &[u8]) -> String {
 }
 
 /// Parse a hex-encoded Ed25519 public key (used to pin the log key and witness keys).
+///
+/// # Errors
+///
+/// Returns a message if `h` isn't hex, isn't 32 bytes, or isn't a valid Ed25519 point.
 pub fn vk_from_hex(h: &str) -> Result<VerifyingKey, String> {
     let bytes = hex::decode(h).map_err(|e| e.to_string())?;
     let arr: [u8; 32] = bytes
@@ -71,6 +75,10 @@ pub fn vk_from_hex(h: &str) -> Result<VerifyingKey, String> {
 
 /// Produce a C2SP tlog-cosignature line for a checkpoint (M8 witness tooling). `seed_hex`
 /// is the witness's 32-byte Ed25519 seed; `timestamp` is Unix seconds.
+///
+/// # Errors
+///
+/// Returns a message if the checkpoint is malformed or the seed isn't 32 bytes of hex.
 pub fn cosign_checkpoint(
     checkpoint: &str,
     name: &str,
@@ -129,26 +137,43 @@ impl HashReader for FileHashReader {
     }
 }
 
+/// What [`Ledger::append`] did.
 pub struct AppendResult {
+    /// The new record's index, from 0.
     pub index: u64,
+    /// The RFC 6962 leaf hash of the record.
     pub leaf_hash: Hash,
+    /// The tree size after the append.
     pub size: u64,
+    /// The new signed checkpoint.
     pub checkpoint: String,
 }
 
+/// An inclusion proof for one record, from [`Ledger::inclusion`].
 pub struct InclusionResult {
+    /// The record's index.
     pub index: u64,
+    /// The record's RFC 6962 leaf hash.
     pub leaf_hash: Hash,
+    /// The size of the tree the proof is against.
     pub tree_size: u64,
+    /// The Merkle audit path.
     pub proof: RecordProof,
+    /// The signed checkpoint committing to that tree.
     pub checkpoint: String,
 }
 
+/// A Merkle log stored in a directory: entries, hashes, the signing key and checkpoints.
 pub struct Ledger {
     dir: PathBuf,
 }
 
 impl Ledger {
+    /// Open the ledger in `dir`, creating the directory if needed.
+    ///
+    /// # Errors
+    ///
+    /// Returns the I/O error if the directory can't be created.
     pub fn open(dir: impl Into<PathBuf>) -> std::io::Result<Self> {
         let dir = dir.into();
         std::fs::create_dir_all(&dir)?;
@@ -183,6 +208,10 @@ impl Ledger {
     }
 
     /// The raw leaf bytes of record `n`.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if the entries can't be read or there is no record `n`.
     pub fn entry_bytes(&self, n: u64) -> Result<Vec<u8>, String> {
         let data = std::fs::read_to_string(self.entries_path()).map_err(|e| e.to_string())?;
         let line = data
@@ -223,6 +252,10 @@ impl Ledger {
     }
 
     /// The log's public key (read from `key.json`).
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if `key.json` is missing or doesn't hold a valid public key.
     pub fn public_key(&self) -> Result<VerifyingKey, String> {
         let value: serde_json::Value =
             serde_json::from_slice(&std::fs::read(self.key_path()).map_err(|e| e.to_string())?)
@@ -242,6 +275,10 @@ impl Ledger {
     /// partials MAY be dropped: writing a wider partial removes narrower ones, and a
     /// completed full tile removes its `.p/` directory. `write_tiles(0, size)`
     /// regenerates everything (idempotent — the migration path for pre-tile ledgers).
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if a hash can't be read or a tile can't be written.
     pub fn write_tiles(&self, old_size: u64, new_size: u64) -> Result<usize, String> {
         let reader = self.reader();
         let tiles = Tile::new_tiles(TILE_HEIGHT, old_size, new_size);
@@ -278,6 +315,10 @@ impl Ledger {
     }
 
     /// Append a record, update the Merkle store, and write a fresh signed checkpoint.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if the store can't be read or written, or the key can't sign.
     pub fn append(&self, record: &[u8]) -> Result<AppendResult, String> {
         let key = self.load_or_create_key()?;
         let n = self.size();
@@ -325,11 +366,20 @@ impl Ledger {
         })
     }
 
+    /// The current signed checkpoint.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if there is no checkpoint yet or it can't be read.
     pub fn signed_checkpoint(&self) -> Result<String, String> {
         std::fs::read_to_string(self.checkpoint_path()).map_err(|e| e.to_string())
     }
 
     /// An inclusion proof for record `n` against the current tree.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if `n` is out of range or the store can't be read.
     pub fn inclusion(&self, n: u64) -> Result<InclusionResult, String> {
         let size = self.size();
         if n >= size {
@@ -347,17 +397,30 @@ impl Ledger {
     }
 
     /// A consistency proof that the size-`new` tree extends the size-`old` tree.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if the sizes are out of order or out of range, or the store can't
+    /// be read.
     pub fn consistency(&self, old: u64, new: u64) -> Result<TreeProof, String> {
         prove_tree(new, old, &self.reader()).map_err(|e| e.to_string())
     }
 
     /// The Merkle root over the first `size` records (the prefix tree).
+    ///
+    /// # Errors
+    ///
+    /// Returns a message if `size` is beyond the log or the store can't be read.
     pub fn root(&self, size: u64) -> Result<Hash, String> {
         tree_hash(size, &self.reader()).map_err(|e| e.to_string())
     }
 
     /// Recompute the whole log and check it against its signed checkpoint. Catches
     /// tampering of either a stored leaf (entry) or a stored hash.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message describing the first mismatch, or why the log couldn't be read.
     pub fn verify_log(&self) -> Result<String, String> {
         let size = self.size();
         let body = verify_note(&self.signed_checkpoint()?, ORIGIN, &self.public_key()?)
@@ -398,6 +461,7 @@ pub struct DirTileReader {
 }
 
 impl DirTileReader {
+    /// A reader for the tiles under `base` (the directory holding `tile/`).
     pub fn new(base: impl Into<PathBuf>) -> Self {
         Self { base: base.into() }
     }
@@ -477,6 +541,11 @@ impl TileReader for DirTileReader {
 /// authenticates every tile against the checkpoint's signed root before use — so a
 /// tampered or substituted tile is rejected, and trust still reduces to the checkpoint
 /// signature alone.
+///
+/// # Errors
+///
+/// Returns a message if the checkpoint doesn't verify, a tile is missing or doesn't match
+/// the signed root, or the record isn't included.
 pub fn verify_inclusion_from_tiles(
     record: &[u8],
     index: u64,
@@ -501,6 +570,11 @@ pub fn verify_inclusion_from_tiles(
 /// Offline inclusion verification — no ledger directory, no live service. Given a
 /// record, its index + inclusion proof, and a signed checkpoint, confirm the record
 /// is included under the checkpoint's signed root. The foundation of the M2 proof bundle.
+///
+/// # Errors
+///
+/// Returns a message if the checkpoint doesn't verify or the proof doesn't place the record
+/// under its root.
 pub fn verify_inclusion(
     record: &[u8],
     index: u64,
@@ -528,6 +602,11 @@ pub fn verify_inclusion(
 /// earlier checkpoint can confirm a later one is the same append-only log. A changed leaf
 /// gives a different root the proof can't bridge; a shorter tree claiming to extend a longer
 /// one is rejected; two different roots at the *same* size is a caught equivocation.
+///
+/// # Errors
+///
+/// Returns a message if either checkpoint doesn't verify, the log shrank, the two roots
+/// equivocate, or the proof doesn't bridge them.
 pub fn verify_consistency(
     old_checkpoint: &str,
     new_checkpoint: &str,
@@ -603,6 +682,12 @@ fn parse_proof(value: &serde_json::Value) -> Vec<Hash> {
 /// `witnesses` are pinned C2SP tlog-cosignature keys (name, public key); when `quorum > 0`
 /// the bundle's `cosignatures` must include valid cosignatures from at least `quorum`
 /// distinct pinned witnesses over this checkpoint, or the bundle is rejected (M8).
+///
+/// # Errors
+///
+/// Returns a message for anything that fails: a malformed bundle, an artifact that doesn't
+/// hash to the record, a bad inclusion proof or checkpoint, a tampered anchor, or a missed
+/// witness quorum.
 pub fn verify_bundle(
     json: &str,
     roots_pem: &[String],

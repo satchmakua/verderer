@@ -36,9 +36,17 @@ def _text(node: object) -> str:
 
 
 def extract_blocks(html: str) -> dict[str, str]:
-    """Map a structural path -> its (noise-suppressed) text. Paths are positional and stable
-    for an edit that doesn't change the structure: ``h2[0]``, ``table[0].row[2].col[1]``,
-    ``li[3]``."""
+    """Map each structural block of a page to its (noise-suppressed) text.
+
+    Paths are positional and stable for an edit that doesn't change the structure:
+    ``h2[0]``, ``table[0].row[2].col[1]``, ``li[3]``.
+
+    Args:
+        html: The page's HTML.
+
+    Returns:
+        Each block's path mapped to its text.
+    """
     soup = BeautifulSoup(html, "html.parser")
     # Strip the same page chrome L0 strips (nav/header/footer/aside/form/…) so a rotating
     # nav/footer block isn't localized as a spurious ContentEdit — the layers must agree.
@@ -77,6 +85,22 @@ def structure_watch(
     from_hash: str | None,
     to_hash: str,
 ) -> list[DiffRecord]:
+    """Localize a content edit to the headings, list items or table cells it touched.
+
+    A one-cell edit comes back as `table[0].row[1].col[1]` from -> to. Declines (returns
+    nothing) when too many blocks changed, so the coarse fallback summarizes instead.
+
+    Args:
+        prev_body: The earlier response body.
+        curr_body: The current response body.
+        target_id: The target the bodies belong to.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        from_hash: The earlier observation's hash, or None.
+        to_hash: The current observation's hash.
+
+    Returns:
+        One `ContentEdit` per changed, added or removed block, or nothing.
+    """
     prev = extract_blocks(prev_body.decode("utf-8", errors="replace"))
     curr = extract_blocks(curr_body.decode("utf-8", errors="replace"))
 
@@ -119,15 +143,29 @@ def table_numeric_watch(
     to_hash: str,
     already: frozenset[tuple[str, str]] = frozenset(),
 ) -> list[DiffRecord]:
-    """L2 for tables: a regulatory value in a table cell is named by its row and column, not
-    by a keyword beside it ("PFHxS | 10 ppt" under a "Final MCL" header), so the flat-text
-    numeric watch never sees it as regulatory. This reports a cell whose quantity moved as a
-    `NumericThresholdChange`, with the row label and column header as its context.
+    """Report regulatory values that moved in table cells (L2 for tables).
+
+    A regulatory value in a table cell is named by its row and column, not by a keyword beside
+    it ("PFHxS | 10 ppt" under a "Final MCL" header), so the flat-text numeric watch never sees
+    it as regulatory. This reports a cell whose quantity moved as a `NumericThresholdChange`,
+    with the row label and column header as its context.
 
     Positional paths lie when a row is inserted (every later row shifts), so a cell is only
     compared when its table kept the same number of rows and its row label and column header
-    (when the table has one) are unchanged. `already` holds (from, to) pairs the flat-text watch reported, so one change
-    is not logged twice.
+    (when the table has one) are unchanged.
+
+    Args:
+        prev_body: The earlier response body.
+        curr_body: The current response body.
+        target_id: The target the bodies belong to.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        from_hash: The earlier observation's hash, or None.
+        to_hash: The current observation's hash.
+        already: (from, to) pairs the flat-text watch already reported, so one change is not
+            logged twice.
+
+    Returns:
+        One `NumericThresholdChange` per cell whose quantity moved.
     """
     prev = extract_blocks(prev_body.decode("utf-8", errors="replace"))
     curr = extract_blocks(curr_body.decode("utf-8", errors="replace"))

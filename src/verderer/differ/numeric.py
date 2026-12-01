@@ -52,6 +52,14 @@ _WS = re.compile(r"\s+")
 
 @dataclass(frozen=True, slots=True)
 class Quantity:
+    """A regulatory quantity found in text, such as "10 ppb" after "maximum contaminant level".
+
+    Attributes:
+        context: The keyword phrase leading up to the number.
+        value: The number.
+        unit: Its unit as written, normalized.
+        raw: The quantity as written ("10 ppb").
+    """
     context: str  # the keyword phrase leading up to the number
     value: float
     unit: str
@@ -62,9 +70,14 @@ _UREG: Any = None
 
 
 def _registry() -> Any:
-    """A lazily-built pint registry with the parts-per units pint doesn't ship (they are
-    dimensionless ratios). Built once; pint is a core dep but imported lazily so the module
-    loads (and the same-unit fallback works) even if it is somehow absent."""
+    """Build, once, a pint registry with the parts-per units pint doesn't ship.
+
+    They are dimensionless ratios. pint is a core dependency but imported lazily, so the
+    module loads (and the same-unit fallback works) even if it is somehow absent.
+
+    Returns:
+        The shared registry.
+    """
     global _UREG
     if _UREG is None:
         import pint
@@ -81,8 +94,16 @@ def _registry() -> Any:
 
 
 def _base(value: float, unit: str) -> tuple[float, Any] | None:
-    """``(magnitude in base units, dimensionality)`` for ``value unit``, or ``None`` if pint
-    can't parse the unit — in which case the caller falls back to a same-unit comparison."""
+    """Convert a quantity to base units.
+
+    Args:
+        value: The number.
+        unit: Its unit.
+
+    Returns:
+        (magnitude in base units, dimensionality), or None if pint can't parse the unit —
+        in which case the caller falls back to a same-unit comparison.
+    """
     try:
         quantity = _registry().Quantity(value, unit).to_base_units()
         return float(quantity.magnitude), quantity.dimensionality
@@ -91,22 +112,40 @@ def _base(value: float, unit: str) -> tuple[float, Any] | None:
 
 
 def _dim_key(value: float, unit: str) -> str:
-    """The keying token for a quantity's *dimension*: pint's dimensionality when parseable,
-    else the raw unit. Keying a context's quantity on (context, dimension) means two quantities
-    are only ever compared *within one physical dimension* — so 10 ppb vs 0.010 ppm (both
-    dimensionless) compare and cross-unit-normalise, while 10 ppb vs 5 mg/L (a different
-    dimension under the same lead-in phrase) stay distinct and are both tracked, and a unit
-    pint *misparses* to a surprise dimension (e.g. `pct` -> [mass]) can never cross-fire against
-    its correct-dimension sibling (`percent` -> dimensionless)."""
+    """Name a quantity's physical dimension, for keying.
+
+    Keying a context's quantity on (context, dimension) means two quantities are only ever
+    compared *within one physical dimension* — so 10 ppb vs 0.010 ppm (both dimensionless)
+    compare and cross-unit-normalise, while 10 ppb vs 5 mg/L (a different dimension under the
+    same lead-in phrase) stay distinct and are both tracked, and a unit pint *misparses* to a
+    surprise dimension (e.g. `pct` -> [mass]) can never cross-fire against its
+    correct-dimension sibling (`percent` -> dimensionless).
+
+    Args:
+        value: The number.
+        unit: Its unit.
+
+    Returns:
+        pint's dimensionality when parseable, else the raw unit.
+    """
     base = _base(value, unit)
     return str(base[1]) if base is not None else unit.lower()
 
 
 def _values_differ(previous: Quantity, current: Quantity) -> bool:
-    """Whether two same-(context, dimension) quantities represent a *real* change. By keying,
-    they share a dimensionality, so cross-unit-equal (10 ppb == 0.010 ppm) is not a change and a
-    cross-unit move is; when pint can't parse the unit they also share the raw unit, so a strict
-    value comparison is correct."""
+    """Report whether two same-(context, dimension) quantities represent a *real* change.
+
+    By keying, they share a dimensionality, so cross-unit-equal (10 ppb == 0.010 ppm) is not a
+    change and a cross-unit move is; when pint can't parse the unit they also share the raw
+    unit, so a strict value comparison is correct.
+
+    Args:
+        previous: The earlier quantity.
+        current: The current quantity.
+
+    Returns:
+        True for a real change.
+    """
     prev_base = _base(previous.value, previous.unit)
     curr_base = _base(current.value, current.unit)
     if prev_base is not None and curr_base is not None:
@@ -130,7 +169,14 @@ def _context_before(text: str, number_start: int) -> str | None:
 
 
 def extract(text: str) -> dict[str, Quantity]:
-    """Map a context key -> the regulatory Quantity found there (last occurrence wins)."""
+    """Find the regulatory quantities in a text, keyed by context and dimension.
+
+    Args:
+        text: Normalized text.
+
+    Returns:
+        Each context key mapped to the quantity found there; the last occurrence wins.
+    """
     found: dict[str, Quantity] = {}
     for match in _QTY.finditer(text):
         unit = match.group("unit")
@@ -157,10 +203,19 @@ _SPELLED_UNITS = {"million": "ppm", "billion": "ppb", "trillion": "ppt"}
 
 
 def quantities_in(text: str) -> list[Quantity]:
-    """Every quantity with a plausible unit in a short passage, in order - no regulatory
-    keyword required. For text whose *position* already says it is a regulatory value (a cell
-    under a "limit" column), where the keyword `extract` looks for sits in the header instead
-    of beside the number. Spelled-out parts-per units count ("4.0 parts per trillion")."""
+    """Find every quantity with a plausible unit in a short passage, in order.
+
+    No regulatory keyword is required. This is for text whose *position* already says it is a
+    regulatory value (a cell under a "limit" column), where the keyword `extract` looks for
+    sits in the header instead of beside the number. Spelled-out parts-per units count
+    ("4.0 parts per trillion").
+
+    Args:
+        text: The passage.
+
+    Returns:
+        The quantities, in the order written.
+    """
     text = _SPELLED_OUT.sub(lambda m: _SPELLED_UNITS[m.group(1).lower()], text)
     found: list[Quantity] = []
     for match in _QTY.finditer(text):
@@ -176,11 +231,28 @@ def quantities_in(text: str) -> list[Quantity]:
 
 
 def same_dimension(previous: Quantity, current: Quantity) -> bool:
+    """Report whether two quantities share a physical dimension.
+
+    Args:
+        previous: The earlier quantity.
+        current: The current quantity.
+
+    Returns:
+        True when they can be compared.
+    """
     return _dim_key(previous.value, previous.unit) == _dim_key(current.value, current.unit)
 
 
 def values_differ(previous: Quantity, current: Quantity) -> bool:
-    """Public face of the cross-unit comparison, for two quantities of one dimension."""
+    """Report whether two quantities of one dimension really differ: the public face of the comparison.
+
+    Args:
+        previous: The earlier quantity.
+        current: The current quantity.
+
+    Returns:
+        True for a real change, cross-unit equality excepted.
+    """
     return _values_differ(previous, current)
 
 
@@ -193,6 +265,19 @@ def numeric_watch(
     from_hash: str | None,
     to_hash: str,
 ) -> list[DiffRecord]:
+    """Report regulatory numbers that changed (L2), such as a limit moving from 10 to 15 ppb.
+
+    Args:
+        prev_text: The earlier normalized text.
+        curr_text: The current normalized text.
+        target_id: The target the texts belong to.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        from_hash: The earlier observation's hash, or None.
+        to_hash: The current observation's hash.
+
+    Returns:
+        One High-severity `NumericThresholdChange` per quantity that moved.
+    """
     before = extract(prev_text)
     after = extract(curr_text)
     diffs: list[DiffRecord] = []
@@ -216,11 +301,20 @@ def numeric_watch(
 
 
 def relative_change(previous_raw: str, current_raw: str) -> float | None:
-    """The fractional change between two quantities as written ("0.010 mg/L" -> "0.015 mg/L"
-    is ``0.5``), or ``None`` when it can't be stated honestly: unparseable text, a zero
-    baseline, or two units that share no dimension. Cross-unit pairs are compared in base
-    units, exactly as the detector compares them. A presentation aid for readers — it never
-    feeds back into detection."""
+    """Compute the fractional change between two quantities as written, for readers.
+
+    "0.010 mg/L" -> "0.015 mg/L" is ``0.5``. Cross-unit pairs are compared in base units,
+    exactly as the detector compares them. A presentation aid for readers — it never feeds
+    back into detection.
+
+    Args:
+        previous_raw: The earlier quantity as written.
+        current_raw: The current quantity as written.
+
+    Returns:
+        The fractional change, or None when it can't be stated honestly: unparseable text,
+        a zero baseline, or two units that share no dimension.
+    """
     prev_match, curr_match = _QTY.search(previous_raw), _QTY.search(current_raw)
     if prev_match is None or curr_match is None:
         return None

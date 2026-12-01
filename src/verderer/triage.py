@@ -1,4 +1,4 @@
-"""L5 — LLM-assisted change summaries (DESIGN §6.2, M6). **For reviewers only.**
+"""L5 — LLM-assisted change summaries (DESIGN §6.2, M6): for reviewers only.
 
 A plain-language draft of *what changed and whether it plausibly alters meaning*, to help
 a human reviewer triage an L3-surfaced rewrite faster. It is a drafting aid and **never an
@@ -33,16 +33,39 @@ _SYSTEM = (
 
 
 class Summarizer(Protocol):
-    def __call__(self, before: str, after: str, *, context: str = "") -> str: ...
+    """The summarizing port: drafts a plain-language reading of a change. Injectable."""
+    def __call__(self, before: str, after: str, *, context: str = "") -> str:
+        """Draft a summary of a change.
+
+        Args:
+            before: The passage before.
+            after: The passage after.
+            context: What the page is, for the summarizer.
+
+        Returns:
+            The summary.
+        """
+        ...
 
 
 def claude_summarizer(
     model: str = "claude-sonnet-5-5", *, effort: str = "low", client: Any = None
 ) -> Summarizer:
-    """The default :class:`Summarizer`: a single Claude Messages call (optional `triage`
-    extra — `anthropic`). `client` is injectable for testing; by default a live
-    `anthropic.Anthropic()` is constructed lazily (resolves credentials from the env or an
-    `ant auth login` profile). A live call is billable and hits the network."""
+    """Build the default :class:`Summarizer`: a single Claude Messages call.
+
+    Needs the optional `triage` extra (`anthropic`). A live call is billable and hits the
+    network.
+
+    Args:
+        model: The Claude model.
+        effort: The effort level to request.
+        client: An Anthropic client; injectable for testing. By default a live
+            `anthropic.Anthropic()` is built lazily (it resolves credentials from the
+            environment or an `ant auth login` profile).
+
+    Returns:
+        The summarizer.
+    """
 
     def summarize(before: str, after: str, *, context: str = "") -> str:
         api = client
@@ -69,8 +92,15 @@ def claude_summarizer(
 
 
 def _latest_reworded_event(verderer: Verderer, target_id: str) -> dict[str, Any] | None:
-    """The most recent L3 rewrite (a `ContentEdit` carrying before/after passages) for a
-    target — the thing a reviewer most wants explained."""
+    """Find a target's most recent L3 rewrite: the thing a reviewer most wants explained.
+
+    Args:
+        verderer: The watchdog.
+        target_id: The target.
+
+    Returns:
+        The latest `ContentEdit` carrying before/after passages, or None.
+    """
     latest: dict[str, Any] | None = None
     for row in verderer.timeline():
         if (
@@ -88,11 +118,19 @@ def _review_dir(verderer: Verderer) -> Path:
 
 
 def summarize_event(verderer: Verderer, target_id: str, summarizer: Summarizer) -> dict[str, Any] | None:
-    """Draft a reviewer summary for the latest L3 rewrite of `target_id` and persist it to
-    the review sidecar. Returns the review record, or None if there is nothing to explain.
+    """Draft a reviewer summary for a target's latest L3 rewrite and save it to the review sidecar.
 
-    The sidecar lives outside the ledger by design: re-running re-drafts it, and nothing
-    here is ever attested."""
+    The sidecar lives outside the ledger by design: re-running re-drafts it, and nothing here
+    is ever attested.
+
+    Args:
+        verderer: The watchdog.
+        target_id: The target.
+        summarizer: The summarizer.
+
+    Returns:
+        The review record, or None if there is nothing to explain.
+    """
     event = _latest_reworded_event(verderer, target_id)
     if event is None:
         return None

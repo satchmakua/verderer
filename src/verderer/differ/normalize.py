@@ -32,6 +32,14 @@ _MIXED_TOKEN = re.compile(r"\b(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{24,}\b")
 
 
 def normalize_html(html: str) -> str:
+    """Reduce HTML to its visible text (L0), scripts and styles dropped, whitespace collapsed.
+
+    Args:
+        html: The page's HTML.
+
+    Returns:
+        The visible text on one line.
+    """
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup(_STRIP_TAGS):
         tag.decompose()
@@ -39,12 +47,29 @@ def normalize_html(html: str) -> str:
 
 
 def normalize_bytes(body: bytes) -> str:
+    """Decode a response body and reduce it to its visible text.
+
+    Args:
+        body: The response body; invalid UTF-8 is replaced.
+
+    Returns:
+        The visible text.
+    """
     return normalize_html(body.decode("utf-8", errors="replace"))
 
 
 def suppress_noise(text: str) -> str:
-    """Redact per-render volatility (timestamps, nonces, session/trace ids) so a re-render
-    that changed nothing meaningful doesn't produce a diff. Best-effort and diff-only."""
+    """Redact per-render volatility (timestamps, nonces, session/trace ids) before diffing.
+
+    A re-render that changed nothing meaningful then doesn't produce a diff. Best-effort and
+    diff-only.
+
+    Args:
+        text: Normalized text.
+
+    Returns:
+        The text with the volatile tokens replaced by placeholders.
+    """
     text = _ISO_TIMESTAMP.sub("<ts>", text)
     text = _HEX_TOKEN.sub("<token>", text)
     text = _MIXED_TOKEN.sub("<token>", text)
@@ -52,6 +77,14 @@ def suppress_noise(text: str) -> str:
 
 
 def normalize_for_diff(body: bytes) -> str:
-    """Normalise **and** noise-suppress — what the differ compares. The attested bytes are
-    never touched by this; only the interpretation is."""
+    """Normalise **and** noise-suppress a body: what the differ compares.
+
+    The attested bytes are never touched by this; only the interpretation is.
+
+    Args:
+        body: The response body.
+
+    Returns:
+        The text the differ compares.
+    """
     return suppress_noise(normalize_bytes(body))

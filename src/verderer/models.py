@@ -18,7 +18,24 @@ Severity = Literal["Info", "Low", "Medium", "High"]
 
 @dataclass(frozen=True, slots=True)
 class Observation:
-    """One faithful fetch. Hashes reference blobs in the store; bytes are never inline."""
+    """One faithful fetch. Hashes reference blobs in the store; bytes are never inline.
+
+    Attributes:
+        target_id: The target observed.
+        url: The final URL fetched.
+        collector_type: The collector that fetched it.
+        collector_version: That collector's version.
+        fetched_at: When it was fetched, RFC 3339 UTC, by the collector's clock.
+        http_status: The response's HTTP status.
+        raw_bytes_hash: The multihash of the response body.
+        response_headers_hash: The multihash of the canonically serialised headers.
+        schema: The record's schema, "verderer.observation/v1".
+        rendered_dom_hash: For the render collector, the post-JS DOM's multihash.
+        captured_requests_hash: For the render collector, the multihash of the manifest of
+            the page's own data calls.
+        tls_cert_chain_hash: The multihash of the server's TLS certificate chain, when kept.
+        warc_record_hash: The multihash of the stored WARC (M11), when archived.
+    """
 
     target_id: str
     url: str
@@ -35,15 +52,41 @@ class Observation:
     warc_record_hash: str | None = None
 
     def to_record(self) -> dict[str, Any]:
+        """Convert the observation to the record a ledger leaf holds.
+
+        Returns:
+            The observation's fields.
+        """
         return asdict(self)
 
     @classmethod
     def from_record(cls, rec: dict[str, Any]) -> Observation:
+        """Rebuild an observation from a ledger record, ignoring fields this version doesn't know.
+
+        Args:
+            rec: The record.
+
+        Returns:
+            The observation.
+        """
         names = {f.name for f in fields(cls)}
         return cls(**{k: v for k, v in rec.items() if k in names})
 
 
 class DiffType(StrEnum):
+    """The kinds of change the differ reports (DESIGN §6.1).
+
+    Attributes:
+        Deletion: The resource stopped being served.
+        TermSubstitution: A watched term appeared, disappeared or changed count.
+        NumericThresholdChange: A regulatory number changed.
+        SchemaChange: A dataset's columns or variables changed.
+        DistributionalShift: A dataset column's summary statistics moved.
+        MetadataChange: The final URL or a refusal changed.
+        ContentEdit: Content changed in a way the other layers don't name.
+        Reappearance: The resource is served again.
+        CosmeticOnly: Only presentation changed.
+    """
     Deletion = "Deletion"
     TermSubstitution = "TermSubstitution"
     NumericThresholdChange = "NumericThresholdChange"
@@ -57,7 +100,21 @@ class DiffType(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class DiffRecord:
-    """The differ's classified, severity-scored interpretation of a change."""
+    """The differ's classified, severity-scored interpretation of a change.
+
+    Stored beside the attested record, never inside a ledger leaf as if it were attested.
+
+    Attributes:
+        target_id: The target that changed.
+        from_observation_hash: The earlier observation's hash, or None.
+        to_observation_hash: The current observation's hash.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        diff_type: What kind of change it is.
+        severity: "Info", "Low", "Medium" or "High".
+        layer: The differ layer that found it, such as "L2-numeric".
+        evidence: What the layer saw, for a reviewer.
+        schema: The record's schema, "verderer.diff/v1".
+    """
 
     target_id: str
     from_observation_hash: str | None
@@ -70,6 +127,11 @@ class DiffRecord:
     schema: str = "verderer.diff/v1"
 
     def to_record(self) -> dict[str, Any]:
+        """Convert the diff to its stored record, with the type as a plain string.
+
+        Returns:
+            The diff's fields.
+        """
         rec = asdict(self)
         rec["diff_type"] = str(self.diff_type)  # plain str for stable JSON
         return rec

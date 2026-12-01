@@ -1,7 +1,9 @@
-"""Export the public record to a directory the Astro site (and feed readers) consume:
-`record.json`, a global `feed.xml`, per-target `feeds/<id>.xml`, and — since M2c — the
-signed `checkpoint` plus the C2SP `tile/` files, so the published site doubles as a
-static tile server a verifier can fetch from and recompute inclusion proofs against.
+"""Export the public record to a directory the Astro site (and feed readers) consume.
+
+That is `record.json`, a global `feed.xml`, per-target `feeds/<id>.xml`, and — since
+M2c — the signed `checkpoint` plus the C2SP `tile/` files, so the published site doubles
+as a static tile server a verifier can fetch from and recompute inclusion proofs
+against.
 """
 
 from __future__ import annotations
@@ -17,6 +19,20 @@ from .record import build_record
 
 
 def export_site(verderer: Verderer, out_dir: Path, *, base_url: str = "https://verderer.example") -> dict[str, Any]:
+    """Export the public record for the site, the feeds and verifiers.
+
+    Writes `record.json`, the feeds, the signed checkpoint, the tile files, the WARCs and the
+    consistency chain into `out_dir`.
+
+    Args:
+        verderer: The watchdog.
+        out_dir: The folder to write into.
+        base_url: The site's address, for links in the feeds.
+
+    Returns:
+        A summary: `out`, and the counts of `targets`, `events`, `tiles` and `warcs`, plus the
+        `consistency` chain's state.
+    """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     record = build_record(verderer)

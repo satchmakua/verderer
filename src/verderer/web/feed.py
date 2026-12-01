@@ -1,6 +1,7 @@
-"""RSS 2.0 alert feeds over the record's changes (DESIGN §7). Built with stdlib ElementTree so
-the XML is well-formed and escaped, with no extra dependency. A journalist subscribes to
-the global feed or a per-target feed.
+"""RSS 2.0 alert feeds over the record's changes (DESIGN §7).
+
+Built with stdlib ElementTree so the XML is well-formed and escaped, with no extra
+dependency. A journalist subscribes to the global feed or a per-target feed.
 
 An item is one *change* — everything the differ found in one observed transition — because
 that is the unit a reader acts on: a list that shifted is one item saying what was removed, not
@@ -27,7 +28,14 @@ _MAX_ITEMS = 200
 
 
 def _rfc822(iso: str | None) -> str:
-    """RSS pubDate is RFC 822. Convert our RFC3339 UTC timestamps."""
+    """Convert an RFC 3339 UTC timestamp to the RFC 822 form RSS pubDate uses.
+
+    Args:
+        iso: The timestamp.
+
+    Returns:
+        The RFC 822 date, or "" when there is none.
+    """
     if not iso:
         return format_datetime(dt.datetime.now(dt.UTC))
     try:
@@ -62,9 +70,19 @@ def render_rss(
     site_url: str | None = None,
     titles: Mapping[str, str] | None = None,
 ) -> str:
-    """Render ``changes`` (the record's change views, newest first) as an RSS channel.
-    ``site_url`` is the site root the permalinks hang off (defaults to the channel ``link``);
-    ``titles`` maps a target id to its human title."""
+    """Render changes as an RSS channel.
+
+    Args:
+        changes: The record's change views, newest first.
+        title: The channel's title.
+        link: The channel's link.
+        description: The channel's description.
+        site_url: The site root the permalinks hang off; defaults to `link`.
+        titles: Each target id mapped to its human title.
+
+    Returns:
+        The RSS document.
+    """
     root = (site_url or link).rstrip("/")
     names = titles or {}
     by_id = {change.get("id"): change for change in changes}
@@ -102,9 +120,22 @@ def render_digest_rss(
     site_url: str | None = None,
     titles: Mapping[str, str] | None = None,
 ) -> str:
-    """The weekly digest as an RSS channel: one item per **completed** week (so an item, once
-    published, does not change under a reader), quiet weeks included - a week in which nothing
-    changed is still an answer, and it shows the watchdog was running."""
+    """Render the weekly digest as an RSS channel.
+
+    One item per **completed** week (so an item, once published, does not change under a
+    reader), quiet weeks included - a week in which nothing changed is still an answer, and it
+    shows the watchdog was running.
+
+    Args:
+        weeks: The weekly digest views.
+        changes: The record's change views.
+        link: The channel's link.
+        site_url: The site root the permalinks hang off; defaults to `link`.
+        titles: Each target id mapped to its human title.
+
+    Returns:
+        The RSS document.
+    """
     from .digest import span_text
 
     root = (site_url or link).rstrip("/")

@@ -11,3 +11,6 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 ledger-core = { path = "../ledger-core" }
 wasm-bindgen = "0.2"
+
+[lints]
+workspace = true

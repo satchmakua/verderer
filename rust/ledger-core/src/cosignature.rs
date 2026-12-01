@@ -1,4 +1,4 @@
-//! C2SP tlog-cosignature (https://c2sp.org/tlog-cosignature) over Ed25519 — M8.
+//! C2SP tlog-cosignature (<https://c2sp.org/tlog-cosignature>) over Ed25519 — M8.
 //!
 //! An independent **witness** observes a log's checkpoint and co-signs it, so a verifier
 //! can require a *quorum* of witness cosignatures and stop trusting the log operator alone
@@ -53,6 +53,11 @@ pub fn cosign_line(note_body: &str, name: &str, key: &SigningKey, timestamp: u64
 
 /// Verify one cosignature line against `note_body` and a pinned witness key. On success
 /// returns the cosignature's timestamp (Unix seconds).
+///
+/// # Errors
+///
+/// Returns a message if the line is malformed, names another witness or key, or its
+/// signature doesn't verify.
 pub fn verify_cosign_line(
     note_body: &str,
     line: &str,

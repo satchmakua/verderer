@@ -20,7 +20,7 @@ import io
 import math
 import zipfile
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 
@@ -30,6 +30,14 @@ RecordFn = Callable[[DiffType, Severity, dict[str, Any]], DiffRecord]
 
 
 def parse_table(body: bytes) -> pd.DataFrame:
+    """Parse a tabular dataset: JSON when it starts like JSON, else CSV or TSV.
+
+    Args:
+        body: The dataset's bytes.
+
+    Returns:
+        The table; empty for an empty body. A tab in the first line means TSV.
+    """
     text = body.decode("utf-8", errors="replace").lstrip()
     if not text:
         return pd.DataFrame()
@@ -57,9 +65,19 @@ _INDEX_NAMES = frozenset({"", "unnamed: 0", "index", "id", "row", "row_id", "row
 
 
 def _is_index_like(series: pd.Series, name: object) -> bool:
-    """Whether a column is a positional row index (row numbers), not data — so truncating
-    the table shifts its min/max/mean as a pure artifact, not a distributional signal (M12).
-    Detected by an index-y name, or by being a contiguous integer run 0..n-1 / 1..n."""
+    """Report whether a column is a positional row index (row numbers), not data.
+
+    Truncating a table shifts an index column's min/max/mean as a pure artifact, not a
+    distributional signal (M12), so such a column is skipped. Detected by an index-y name, or
+    by being a contiguous integer run 0..n-1 / 1..n.
+
+    Args:
+        series: The column's values.
+        name: The column's name.
+
+    Returns:
+        True for a row-index column.
+    """
     if str(name).strip().lower() in _INDEX_NAMES:
         return True
     numeric = pd.to_numeric(series, errors="coerce")
@@ -68,11 +86,20 @@ def _is_index_like(series: pd.Series, name: object) -> bool:
     start = numeric.iloc[0]
     if start not in (0, 1):
         return False
-    return numeric.tolist() == [float(v) for v in range(int(start), int(start) + len(numeric))]
+    return cast(bool, numeric.tolist() == [float(v) for v in range(int(start), int(start) + len(numeric))])
 
 
 def distribution_changed(before: dict[str, float], after: dict[str, float]) -> bool:
     # A re-baselining/scaling moves mean/min/max; truncation is caught separately by count.
+    """Report whether a column's summary statistics moved.
+
+    Args:
+        before: The column's earlier `mean`, `min` and `max`.
+        after: The same statistics now.
+
+    Returns:
+        True when any of the three differs beyond floating-point noise.
+    """
     return any(
         not math.isclose(before[k], after[k], rel_tol=1e-9, abs_tol=1e-12) for k in ("mean", "min", "max")
     )
@@ -94,6 +121,14 @@ def detect_format(body: bytes) -> str:
     # Match on the *full* magic signature, not a 2-3 byte prefix: a CSV whose first column
     # is literally named "PK…" or "CDF…" (common in DB exports / scientific tables) must
     # not be mistaken for a zip/NetCDF and then fail to parse.
+    """Tell a dataset's format from its first bytes (magic numbers), not its name.
+
+    Args:
+        body: The dataset's bytes.
+
+    Returns:
+        "netcdf", "hdf5", "xlsx", "zip", "json" or "csv".
+    """
     head = body[:8]
     if head[:3] == b"CDF" and head[3:4] in (b"\x01", b"\x02", b"\x05"):  # NetCDF classic
         return "netcdf"
@@ -232,6 +267,23 @@ def dataset_diff(
     from_hash: str | None,
     to_hash: str,
 ) -> list[DiffRecord]:
+    """Compare two versions of a dataset (L4): schema changes and distributional shifts.
+
+    Routes on the detected format: CSV/JSON tables are compared column by column, an `.xlsx`
+    sheet by sheet, a `.zip` member by member (recursing into changed members), and
+    NetCDF/HDF through `netcdf_diff`. Best-effort labels, stored beside the attested record.
+
+    Args:
+        prev_body: The earlier version's bytes.
+        curr_body: The current version's bytes.
+        target_id: The target the versions belong to.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        from_hash: The earlier observation's hash, or None.
+        to_hash: The current observation's hash.
+
+    Returns:
+        The diff records; empty when nothing changed that this layer can see.
+    """
     def record(diff_type: DiffType, severity: Severity, evidence: dict[str, Any]) -> DiffRecord:
         return DiffRecord(
             target_id=target_id,

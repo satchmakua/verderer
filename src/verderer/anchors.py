@@ -1,5 +1,7 @@
-"""External anchoring (DESIGN §6.3, M2b): bind a signed checkpoint to a time via an
-RFC 3161 timestamp token, verifiable offline by the Rust `verderer-verify`.
+"""External anchoring (DESIGN §6.3, M2b): bind a signed checkpoint to a time.
+
+The binding is an RFC 3161 timestamp token, verifiable offline by the Rust
+`verderer-verify`.
 
 **Honesty (M2b-1).** This ships a *self-hosted* dev TSA — an RFC 3161 responder backed
 by openssl, whose key Verderer generates and holds in the gitignored data dir. It proves
@@ -18,7 +20,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 # Independent, unauthenticated third-party TSAs (M2b-2). The DigiCert + FreeTSA roots
 # ship pinned in the Rust verifier, so their anchors verify with no `--root`.
@@ -30,6 +32,7 @@ KNOWN_TSAS: dict[str, str] = {
 
 
 class AnchorError(RuntimeError):
+    """Raised when a timestamp can't be obtained or a TSA can't be set up."""
     pass
 
 
@@ -47,29 +50,58 @@ def _run_openssl(openssl: str, *args: str) -> None:
 
 
 class Anchorer(Protocol):
+    """A source of RFC 3161 timestamp tokens: the anchoring port.
+
+    Attributes:
+        name: The anchorer's name, recorded with each anchor ("dev", "digicert", ...).
+    """
     name: str
 
     def anchor(self, digest: bytes) -> bytes:
-        """Return a raw RFC 3161 TimeStampToken (DER) committing to `digest`."""
+        """Get a timestamp token committing to `digest`.
+
+        Args:
+            digest: The SHA-256 to timestamp, from `anchored_hash`.
+
+        Returns:
+            A raw RFC 3161 TimeStampToken, DER-encoded.
+        """
         ...
 
     def root_pem(self) -> str:
-        """The TSA root certificate to pin when verifying tokens from this anchorer."""
+        """Return the TSA root certificate to pin when verifying this anchorer's tokens.
+
+        Returns:
+            The root in PEM form, or "" when the verifier already pins it.
+        """
         ...
 
 
 def anchored_hash(checkpoint: str) -> bytes:
-    """The bytes an anchor commits to: SHA-256 of the signed-checkpoint text."""
+    """Compute the bytes an anchor commits to.
+
+    Args:
+        checkpoint: The signed-checkpoint text.
+
+    Returns:
+        Its SHA-256 digest.
+    """
     return hashlib.sha256(checkpoint.encode("utf-8")).digest()
 
 
-def build_ots_anchor(ots_bytes: bytes, headers: dict[int, bytes]) -> dict:
+def build_ots_anchor(ots_bytes: bytes, headers: dict[int, bytes]) -> dict[str, Any]:
     """Assemble an OpenTimestamps `anchors` entry (M13b) for a proof bundle.
 
-    `ots_bytes` is a `.ots` proof over the checkpoint's SHA-256; `headers` maps each attested
-    Bitcoin block height to its raw 80-byte header, so the anchor verifies **offline** (the
-    verifier never needs to reach a Bitcoin node). The differ/interpretation boundary is
-    untouched — this is a time anchor over already-attested bytes, not a heuristic.
+    The headers let the anchor verify **offline**: the verifier never needs to reach a
+    Bitcoin node. The differ/interpretation boundary is untouched — this is a time anchor
+    over already-attested bytes, not a heuristic.
+
+    Args:
+        ots_bytes: A `.ots` proof over the checkpoint's SHA-256.
+        headers: Each attested Bitcoin block height mapped to its raw 80-byte header.
+
+    Returns:
+        The anchor entry, with the proof and headers hex-encoded.
     """
     import base64
 
@@ -83,9 +115,16 @@ def build_ots_anchor(ots_bytes: bytes, headers: dict[int, bytes]) -> dict:
 def verify_ots_offline(checkpoint: str, ots_bytes: bytes, headers: dict[int, bytes]) -> tuple[bool, str]:
     """Verify an OTS anchor over `checkpoint` offline via the Rust `verderer-verify ots`.
 
-    Returns (verified, message). `verified` is True only when a Bitcoin-confirmed bound is
-    proven; a real-but-unbounded proof (pending, or a block whose header isn't carried) is
-    (False, "UNVERIFIED ...") — not tamper. A corrupt/mismatched proof is (False, "INVALID ...").
+    Args:
+        checkpoint: The signed-checkpoint text the proof commits to.
+        ots_bytes: The `.ots` proof.
+        headers: Each attested Bitcoin block height mapped to its raw 80-byte header.
+
+    Returns:
+        (verified, message). `verified` is True only when a Bitcoin-confirmed bound is
+        proven; a real-but-unbounded proof (pending, or a block whose header isn't carried)
+        is (False, "UNVERIFIED ...") — not tamper. A corrupt or mismatched proof is
+        (False, "INVALID ...").
     """
     import base64
     import json
@@ -109,8 +148,17 @@ def verify_ots_offline(checkpoint: str, ots_bytes: bytes, headers: dict[int, byt
 
 
 class OpensslTsaAnchorer:
-    """A self-hosted RFC 3161 TSA backed by openssl. Keys live under `tsa_dir` (keep it
-    out of version control — `verderer-data/` is gitignored). NOT an independent anchor."""
+    """A self-hosted RFC 3161 TSA backed by openssl. NOT an independent anchor.
+
+    Its keys live under `tsa_dir`; keep that out of version control (`verderer-data/` is
+    gitignored). The TSA's root and signing keys are generated on first use.
+
+    Args:
+        tsa_dir: Where the TSA's keys, certificates and working files live.
+
+    Attributes:
+        name: The anchorer's name, "dev".
+    """
 
     name = "dev-tsa"
 
@@ -153,6 +201,14 @@ class OpensslTsaAnchorer:
         )
 
     def anchor(self, digest: bytes) -> bytes:
+        """Timestamp `digest` with the self-hosted TSA.
+
+        Args:
+            digest: The SHA-256 to timestamp.
+
+        Returns:
+            The RFC 3161 TimeStampToken, DER-encoded.
+        """
         self._run("ts", "-query", "-digest", digest.hex(), "-sha256", "-cert", "-out", self._p("req.tsq"))
         self._run(
             "ts", "-reply", "-config", self._p("tsa.cnf"), "-queryfile", self._p("req.tsq"),
@@ -161,14 +217,29 @@ class OpensslTsaAnchorer:
         return (self.dir / "token.der").read_bytes()
 
     def root_pem(self) -> str:
+        """Return the self-hosted TSA's root certificate, to pin when verifying.
+
+        Returns:
+            The root in PEM form.
+        """
         return (self.dir / "root.pem").read_text(encoding="utf-8")
 
 
 class HttpTsaAnchorer:
-    """Submit to a real, independent RFC 3161 TSA over HTTP (M2b-2) — the anchor that
-    gives a *trustworthy* time bound. Best-effort: needs network. Polite by construction
-    (identifiable UA, bounded timeout). The DigiCert/FreeTSA roots ship pinned in the
-    verifier, so these anchors verify with no `--root`."""
+    """Submit to a real, independent RFC 3161 TSA over HTTP (M2b-2).
+
+    This is the anchor that gives a *trustworthy* time bound. Best-effort: needs network.
+    Polite by construction (identifiable UA, bounded timeout). The DigiCert/FreeTSA roots
+    ship pinned in the verifier, so these anchors verify with no `--root`.
+
+    Args:
+        name: A known TSA's name from `KNOWN_TSAS`, or a name for a custom one.
+        url: The TSA's address; defaults to the known TSA's.
+        timeout: Seconds before the request times out.
+
+    Raises:
+        AnchorError: If the name isn't a known TSA and no `url` is given.
+    """
 
     def __init__(self, name: str, url: str | None = None, timeout: float = 30.0) -> None:
         resolved = url or KNOWN_TSAS.get(name)
@@ -180,6 +251,14 @@ class HttpTsaAnchorer:
         self.openssl = _openssl()
 
     def anchor(self, digest: bytes) -> bytes:
+        """Get a timestamp token for `digest` from the TSA over HTTP.
+
+        Args:
+            digest: The SHA-256 to timestamp.
+
+        Returns:
+            The RFC 3161 TimeStampToken, DER-encoded, extracted from the TSA's reply.
+        """
         import httpx
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -206,4 +285,9 @@ class HttpTsaAnchorer:
             return token.read_bytes()
 
     def root_pem(self) -> str:
+        """Return nothing to pin: the verifier already ships the DigiCert and FreeTSA roots.
+
+        Returns:
+            "".
+        """
         return ""  # the verifier ships DigiCert/FreeTSA roots pinned; nothing to stash
