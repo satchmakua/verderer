@@ -63,9 +63,9 @@ criteria = "[history][removed] Core climate reference; 404 at curation (2026-07-
 id = "epa-ejscreen"
 title = "EPA EJScreen environmental-justice screening tool"
 url = "https://ejscreen.epa.gov/mapper/"
-collector = "render"
-interval = "1d"
-criteria = "[history][removed] EJ screening tool; DNS dead at curation (2026-07-17) after the documented 2025 takedown - reappearance watch."
+collector = "static"
+interval = "7d"
+criteria = "[history][removed] EJ screening tool, taken down in 2025. The host has not resolved since before the watch began (2026-07-17), so there is no response to record; checked weekly in case it returns. EPA's own page for the tool is watched separately."
 
 # --- USGCRP / National Climate Assessment (verified removed) ---
 
@@ -74,16 +74,16 @@ id = "usgcrp"
 title = "U.S. Global Change Research Program (globalchange.gov)"
 url = "https://www.globalchange.gov/"
 collector = "static"
-interval = "6h"
-criteria = "[mandate][removed] Host of the congressionally mandated NCA; DNS dead at curation (2026-07-17) - the flagship deletion watch."
+interval = "7d"
+criteria = "[mandate][removed] Home of the program that produces the congressionally mandated National Climate Assessment. The host has not resolved since before the watch began (2026-07-17), so there is no response to record; checked weekly in case it returns."
 
 [[target]]
 id = "nca5"
 title = "Fifth National Climate Assessment (nca2023.globalchange.gov)"
 url = "https://nca2023.globalchange.gov/"
 collector = "static"
-interval = "12h"
-criteria = "[mandate][removed][traffic] The NCA5 report itself; DNS dead at curation (2026-07-17) - attesting the assessment's continued absence."
+interval = "7d"
+criteria = "[mandate][removed][traffic] The original site of the Fifth National Climate Assessment. The host has not resolved since before the watch began (2026-07-17), so there is no response to record; checked weekly in case it returns. The report's surviving federal copy is watched separately."
 
 # --- NOAA: climate data + communication ---
 
@@ -186,3 +186,21 @@ url = "https://science.nasa.gov/climate-change/"
 collector = "static"
 interval = "1d"
 criteria = "[history][traffic] NASA's public climate portal, moved from climate.nasa.gov in 2025 (200 at curation, 2026-11-17)."
+
+# --- Added 2026-11-30: where content from the dead hosts above still answers ---
+
+[[target]]
+id = "nca5-noaa-repository"
+title = "Fifth National Climate Assessment (NOAA repository copy)"
+url = "https://repository.library.noaa.gov/view/noaa/61592"
+collector = "static"
+interval = "1d"
+criteria = "[mandate][history][traffic] The report's record in NOAA's Institutional Repository - the federal copy still being served after its own site went offline (200 at curation, 2026-11-30). If this goes too, that is the event to catch."
+
+[[target]]
+id = "epa-ejscreen-page"
+title = "EPA EJScreen (EPA's page for the tool)"
+url = "https://www.epa.gov/ejscreen"
+collector = "static"
+interval = "1d"
+criteria = "[history][removed] EPA's page for the EJScreen tool; 404 at curation (2026-11-30). Unlike the tool's own host this server answers, so the absence is a recorded response - and a return would be one too."

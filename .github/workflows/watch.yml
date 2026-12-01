@@ -1,8 +1,16 @@
 # M15 — continuous cloud operation. Every 6h this workflow IS the watchdog: it restores the
 # append-only ledger, re-observes the curated set through the polite layer, appends any diffs,
 # has independent authorities timestamp the new log head, rebuilds + deploys the public record,
-# sends alerts, persists the new ledger state, and mirrors the checkpoint. Public repo -> Actions minutes are free. The signing key lives ONLY in the
-# encrypted secret VERDERER_SIGNING_KEY (set in the repository settings); it never touches the repo.
+# sends alerts, persists the new ledger state, and mirrors the checkpoint. Public repo -> Actions
+# minutes are free. The signing key lives ONLY in the encrypted secret VERDERER_SIGNING_KEY (set in
+# the repository settings); it never touches the repo.
+#
+# Whoever holds that key IS the log operator, so this workflow is written to keep it away from
+# code it does not control:
+#   - every action is pinned to a full commit SHA (a tag can be moved; a commit cannot);
+#   - the private key is on disk only while the observe step runs, and is cut down to its public
+#     half before any package install, site build, or later step can read it;
+#   - the checkout leaves no push token in .git/config for an install script to find.
 name: watch
 
 on:
@@ -23,7 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the code + curated data
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false # pushes below pass the token explicitly
 
       - name: Restore the ledger's append-only state (prior runs)
         env:
@@ -36,37 +46,46 @@ jobs:
             echo "first run: starting a fresh ledger"
           fi
 
-      - name: Provision the signing key (encrypted secret -> never the repo)
-        env:
-          VERDERER_SIGNING_KEY: ${{ secrets.VERDERER_SIGNING_KEY }}
-        run: |
-          test -n "$VERDERER_SIGNING_KEY" || { echo "::error::VERDERER_SIGNING_KEY secret is not set - see docs/deployment.md"; exit 1; }
-          mkdir -p verderer-data/ledger
-          printf '%s' "$VERDERER_SIGNING_KEY" > verderer-data/ledger/key.json
-
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust
       - name: Build the trust kernel
         run: cargo build --release --manifest-path rust/Cargo.toml
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Install verderer
         run: pip install -e .
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22' # Astro 6 requires Node >= 22.12
 
       - name: Observe the due set (through the polite M9 layer)
+        # The only step that signs, so the only step that ever sees the private key. On the way
+        # out - pass or fail - key.json is cut down to its public half, which is all the later
+        # steps need (they read the signed checkpoint; they never sign).
+        env:
+          VERDERER_SIGNING_KEY: ${{ secrets.VERDERER_SIGNING_KEY }}
         run: |
           export PATH="$PWD/rust/target/release:$PATH"
-          # A render target (EJScreen) needs a browser we don't install here; it degrades to a
-          # recorded error and retry, which is correct — that target is DNS-dead anyway.
+          test -n "$VERDERER_SIGNING_KEY" || { echo "::error::VERDERER_SIGNING_KEY secret is not set - see docs/deployment.md"; exit 1; }
+          mkdir -p verderer-data/ledger
+          trap 'python scripts/public_key_only.py verderer-data/ledger/key.json' EXIT
+          printf '%s' "$VERDERER_SIGNING_KEY" > verderer-data/ledger/key.json
           python -m verderer --data-dir verderer-data run --once --no-notify
+
+      - name: Confirm the private key is off disk
+        if: always()
+        run: |
+          python scripts/public_key_only.py verderer-data/ledger/key.json
+          if grep -rqs private_hex verderer-data/ledger/key.json; then
+            echo "::error::the private signing key is still on disk"; exit 1
+          fi
 
       - name: Timestamp the log head with independent authorities
         # An RFC 3161 token from each authority binds this checkpoint to a time Verderer does

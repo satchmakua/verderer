@@ -46,6 +46,10 @@ from .pipeline import ObserveResult, Verderer
 # both `RETRY_MAX` and the target's own cadence (never wait longer than a normal cycle).
 RETRY_BASE_SECONDS = 300.0
 RETRY_MAX_SECONDS = 3600.0
+# After this many failures in a row a source is not having a transient problem - it is down.
+# Retrying it within the hour for ever is noise for the host and dead weight in every run, so
+# from here it is tried on its own cadence instead: still checked, so a return is still caught.
+PERSISTENT_FAILURES = 12
 
 # The notify seam: given the pipeline, deliver any new diff events and return the deliveries.
 # Injected so the scheduler is testable without webhooks/SMTP; the CLI wires the real M5c path.
@@ -221,6 +225,10 @@ class Scheduler:
             # `2 ** n` overflows float (~1025 failures) and an uncaught OverflowError killed
             # the whole loop. The delay is capped regardless, so a bounded exponent is
             # behaviourally identical — it just never overflows.
+            if entry.consecutive_failures >= PERSISTENT_FAILURES:
+                # Down, not flaky: back to the source's own cadence.
+                entry.next_due = now + target_interval + self._jitter(target_interval, self.jitter_fraction)
+                return
             exp = min(entry.consecutive_failures - 1, 30)
             delay = min(
                 RETRY_BASE_SECONDS * (2**exp),

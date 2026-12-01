@@ -26,7 +26,11 @@ const authorities = record.anchoredBy.map((name) => AUTHORITY_NAMES[name] ?? nam
 const meaningful = changes.filter((c) => c.category !== 'churn');
 const notable = meaningful.filter((c) => c.category === 'notable');
 const recent = meaningful.slice(0, 8);
-const sources = sortedSources();
+const allSources = sortedSources();
+// Sources that have never answered are listed apart: there is no record of them to read,
+// only the fact that they are still being tried.
+const sources = allSources.filter((t) => t.state.code !== 'unreachable');
+const silent = allSources.filter((t) => t.state.code === 'unreachable');
 const states = STATE_ORDER.filter((code) => summary.states[code]).map((code) => ({
   code,
   count: summary.states[code],
@@ -142,6 +146,20 @@ const states = STATE_ORDER.filter((code) => summary.states[code]).map((code) => 
     <div class="grid cols-3">
       {sources.map((target) => <SourceCard target={target} />)}
     </div>
+    {silent.length > 0 && (
+      <>
+        <h3 class="subhead">Already gone when the watch began</h3>
+        <p class="section-note">
+          {silent.length === 1 ? 'This address has' : `These ${silent.length} addresses have`} not answered
+          once since Verderer started, so there is no response to record or prove. They are still tried, less
+          often, so a return would be caught. The archive date is the last copy an outside archive holds —
+          roughly when each went away.
+        </p>
+        <div class="grid cols-3">
+          {silent.map((target) => <SourceCard target={target} />)}
+        </div>
+      </>
+    )}
   </section>
 
   <section>

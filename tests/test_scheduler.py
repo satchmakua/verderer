@@ -328,7 +328,31 @@ def test_retry_backoff_never_overflows_on_a_long_dead_target(tmp_path: Path, led
     entry = sched.entries["t"]
     assert entry.consecutive_failures == 2_001
     assert math.isfinite(entry.next_due)
-    assert entry.next_due - clock.now() <= 3_600.0  # capped at RETRY_MAX
+    # Long past transient: it waits its own cadence, not another hourly retry.
+    assert entry.next_due - clock.now() == 100_000.0
+
+
+def test_a_source_that_keeps_failing_falls_back_to_its_own_cadence(tmp_path: Path, ledger_built: None) -> None:
+    # A flaky fetch is retried within the hour; a source that is simply down is not hammered
+    # for ever - after PERSISTENT_FAILURES in a row it is tried on its normal cadence, and it
+    # recovers the moment it answers.
+    from verderer.scheduler import PERSISTENT_FAILURES
+
+    clock = FakeWallClock()
+    week = 7 * 86_400.0
+    fetcher = FlakyFetcher(fail_times=PERSISTENT_FAILURES)
+    verderer = _verderer(tmp_path, {"t": _target("t", interval=week)}, fetcher)
+    sched = _scheduler(verderer, clock)
+    waits = []
+    for _ in range(PERSISTENT_FAILURES):
+        before = clock.now()
+        assert sched.run_due().errored
+        waits.append(sched.entries["t"].next_due - before)
+        clock.advance(waits[-1])
+    assert max(waits[:-1]) <= 3_600.0  # still "retry soon" while it might be transient
+    assert waits[-1] == week  # then: down, checked weekly
+    assert sched.run_due().observed == ["t"]  # the first check that gets an answer is recorded
+    assert sched.entries["t"].consecutive_failures == 0
 
 
 def test_corrupt_schedule_state_starts_fresh(tmp_path: Path) -> None:

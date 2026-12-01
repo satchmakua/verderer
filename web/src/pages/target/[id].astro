@@ -15,6 +15,7 @@ import {
   shortHash,
   targets,
 } from '../../lib/record';
+import { lastArchived } from '../../lib/archives';
 import { hasBundle } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -32,6 +33,8 @@ const LOG_LIMIT = 300;
 const bundle = hasBundle(target.id);
 const tone = { blocked: 'warn', error: 'warn', gone: 'bad', failing: 'bad', unreachable: '', excluded: '', pending: '' }[state.code];
 const tags = target.tags.map((tag) => ({ tag, meaning: record.criteriaTags[tag] ?? '' }));
+// When the source is not being served, point at the last copy an outside archive holds.
+const archived = state.code === 'live' ? null : lastArchived(target);
 ---
 
 <Base title={`Verderer — ${target.title}`} description={`${target.title}: ${state.detail}`}>
@@ -53,6 +56,13 @@ const tags = target.tags.map((tag) => ({ tag, meaning: record.criteriaTags[tag] 
         <p class="small muted">
           A check that gets no response leaves nothing to sign, so this status comes from the watchdog’s own
           report of its attempts{monitor?.last_error ? <> — last error: <code>{monitor.last_error}</code></> : ''}.
+        </p>
+      )}
+      {archived && (
+        <p class="small">
+          The last copy of this address held by {archived.archive} is from <strong>{fmtDate(archived.iso)}</strong>
+          {' '}— <a href={archived.url} rel="noopener">open that copy</a>. It is the archive’s capture, not
+          one Verderer recorded, so there is no proof to offer for it.
         </p>
       )}
     </div>
