@@ -163,11 +163,16 @@ jobs:
           if git -C state-repo ls-files | grep -q 'key\.json$'; then
             echo "::error::key.json must never reach the state branch"; exit 1
           fi
-          git -C state-repo -c user.name=verderer-bot -c user.email=bot@verderer.invalid \
-            commit -q -m "ledger state @ ${{ github.run_id }}" \
-            && git -C state-repo push --quiet "$REPO_URL" HEAD:state \
-            && echo "persisted ledger at size $(wc -l < state-repo/verderer-data/ledger/entries.b64)" \
-            || echo "no ledger change to persist"
+          # "Nothing new" and "the push failed" must never look alike. A failed push has to stop
+          # the run here, before the site is published: a checkpoint that went public while its
+          # ledger was lost would be contradicted by the next run - the log would have forked.
+          if git -C state-repo diff --cached --quiet; then
+            echo "no ledger change to persist"
+          else
+            git -C state-repo -c user.name=verderer-bot -c user.email=bot@verderer.invalid commit -q -m "ledger state @ ${{ github.run_id }}"
+            git -C state-repo push --quiet "$REPO_URL" HEAD:state
+            echo "persisted ledger at size $(wc -l < state-repo/verderer-data/ledger/entries.b64)"
+          fi
 
       - name: Deploy the public record to GitHub Pages
         run: |
