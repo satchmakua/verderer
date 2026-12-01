@@ -1,4 +1,4 @@
-//! C2SP signed notes (https://c2sp.org/signed-note) over Ed25519.
+//! C2SP signed notes (<https://c2sp.org/signed-note>) over Ed25519.
 //!
 //! A signed note is `text` (ending in a newline) + a blank line + one or more
 //! signature lines `"\u{2014} " + name + " " + base64(keyID || signature)`. The
@@ -13,10 +13,14 @@ use sha2::{Digest, Sha256};
 const B64: base64::engine::general_purpose::GeneralPurpose =
     base64::engine::general_purpose::STANDARD;
 
+/// Why a signed note failed to verify.
 #[derive(Debug, PartialEq, Eq)]
 pub enum NoteError {
+    /// The note isn't a well-formed C2SP signed note.
     Malformed,
+    /// No signature line carries the expected key.
     NoSignature,
+    /// The expected key's signature doesn't verify.
     BadSignature,
 }
 
@@ -55,6 +59,11 @@ pub fn sign_note(text: &str, name: &str, key: &SigningKey) -> String {
 
 /// Verify a signed note against the expected key name and public key. On success
 /// returns the note text (including its final newline) — the bytes that were signed.
+///
+/// # Errors
+///
+/// Returns the [`NoteError`] that applies: malformed, unsigned by the key, or a bad
+/// signature.
 pub fn verify_note(note: &str, name: &str, public: &VerifyingKey) -> Result<String, NoteError> {
     let sep = note.find("\n\n").ok_or(NoteError::Malformed)?;
     let text = &note[..=sep]; // text including its trailing newline

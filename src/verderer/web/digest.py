@@ -1,6 +1,7 @@
-"""The weekly digest (DESIGN §6.5, §7): the record's changes grouped by ISO week, so a reader
-who does not follow the feed day by day can ask one question — "what changed this week?" —
-and get one page, or one feed item, that answers it.
+"""The weekly digest (DESIGN §6.5, §7): the record's changes grouped by ISO week.
+
+A reader who does not follow the feed day by day can ask one question — "what changed
+this week?" — and get one page, or one feed item, that answers it.
 
 A week is Monday through Sunday, UTC. Weeks run from the first recorded response to the week
 the record was generated in, quiet ones included: "nothing changed" is an answer too, and a
@@ -27,12 +28,27 @@ def _moment(iso: object) -> dt.datetime | None:
 
 
 def week_id(day: dt.date) -> str:
+    """Name the ISO week a day falls in.
+
+    Args:
+        day: The day.
+
+    Returns:
+        The week, such as "2026-W48".
+    """
     year, week, _ = day.isocalendar()
     return f"{year}-W{week:02d}"
 
 
 def week_start(day: dt.date) -> dt.date:
-    """The Monday of ``day``'s ISO week."""
+    """Find the Monday of a day's ISO week.
+
+    Args:
+        day: The day.
+
+    Returns:
+        That Monday.
+    """
     return day - dt.timedelta(days=day.isoweekday() - 1)
 
 
@@ -41,6 +57,16 @@ def _plural(count: int, noun: str) -> str:
 
 
 def summarise(changes: int, notable: int, sources: int) -> str:
+    """Sum up a week in a few words.
+
+    Args:
+        changes: How many changes the week had.
+        notable: How many of them were high severity.
+        sources: How many sources changed.
+
+    Returns:
+        "No changes", or the counts, such as "3 changes across 2 sources, 1 high severity".
+    """
     if changes == 0:
         return "No changes"
     text = f"{_plural(changes, 'change')} across {_plural(sources, 'source')}"
@@ -53,8 +79,16 @@ def build_weeks(
     *,
     generated_at: str,
 ) -> list[dict[str, Any]]:
-    """The weekly digest views, newest week first. ``changes`` are the record's change views
-    (any order); ``targets`` its target views (for the recorded responses per week)."""
+    """Build the weekly digest views, newest week first.
+
+    Args:
+        changes: The record's change views, in any order.
+        targets: The record's target views, for the recorded responses per week.
+        generated_at: When the record was generated, RFC 3339 UTC; the current week runs to it.
+
+    Returns:
+        One view per ISO week since the record began.
+    """
     fetched = [
         moment
         for target in targets
@@ -118,7 +152,16 @@ def build_weeks(
 
 
 def span_text(week: Mapping[str, Any]) -> str:
-    """``Nov 9 - 15, 2026`` (or across a month / year boundary, both ends in full)."""
+    """Write a week's span for display, such as ``Nov 9 - 15, 2026``.
+
+    Across a month or year boundary, both ends are written in full.
+
+    Args:
+        week: The week's view.
+
+    Returns:
+        The span.
+    """
     start, end = dt.date.fromisoformat(week["start"]), dt.date.fromisoformat(week["end"])
     if start.year != end.year:
         return f"{start:%b} {start.day}, {start.year} - {end:%b} {end.day}, {end.year}"

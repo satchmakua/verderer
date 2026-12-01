@@ -8,9 +8,16 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:wasm": "cd ../rust && cargo build -p ledger-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target web --no-typescript --out-dir ../web/public/wasm target/wasm32-unknown-unknown/release/ledger_wasm.wasm",
-    "export": "python -m verderer export --out public && node -e \"require('fs').copyFileSync('public/record.json','src/data/record.json')\""
+    "export": "python -m verderer export --out public && node -e \"require('fs').copyFileSync('public/record.json','src/data/record.json')\"",
+    "lint": "eslint ."
   },
   "dependencies": {
     "astro": "^6"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.6.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

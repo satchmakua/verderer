@@ -1,6 +1,7 @@
-"""Push alerts (DESIGN §7): tell subscribers about changes by target, diff-type, and
-severity — over a webhook, email, or an issue on a GitHub repository. RSS already ships (see
-`web/feed.py`); this is the push side.
+"""Push alerts (DESIGN §7): tell subscribers about changes by target, diff type and severity.
+
+Alerts go out over a webhook, email, or an issue on a GitHub repository. RSS already ships
+(see `web/feed.py`); this is the push side.
 
 The unit of an alert is a **change** (`alerts`): everything one comparison between two
 recorded versions found, read as one headline — the same grouping the site and the feeds
@@ -36,6 +37,19 @@ SEVERITY_ORDER = {"Info": 0, "Low": 1, "Medium": 2, "High": 3}
 
 @dataclass(frozen=True, slots=True)
 class Subscription:
+    """One subscriber's filter and destination, from `subscriptions.toml`.
+
+    Attributes:
+        name: The subscription's name.
+        channel: "webhook", "email" or "github-issue".
+        dest: A URL, an email address, or "owner/repo"; "" while an `env:` destination is
+            unset.
+        min_severity: The least severe change it wants.
+        targets: The targets it wants; empty for all.
+        diff_types: The diff types it wants; empty for all.
+        since: An ISO date or time: only changes detected at or after it.
+        source: How the destination was written, when it came from `env:NAME`.
+    """
     name: str
     channel: str  # "webhook" | "email" | "github-issue"
     dest: str  # URL, email address, or "owner/repo"; "" while an `env:` destination is unset
@@ -47,6 +61,7 @@ class Subscription:
 
     @property
     def active(self) -> bool:
+        """Whether the subscription has a destination to deliver to."""
         return bool(self.dest)
 
     @property
@@ -56,9 +71,19 @@ class Subscription:
 
 
 def load_subscriptions(path: Path, env: Mapping[str, str] | None = None) -> list[Subscription]:
-    """Read the subscriptions. A destination written `env:NAME` is taken from the environment
-    (so a webhook URL or an address never has to be committed); if that variable is unset or
-    empty the subscription loads inactive and is skipped by `dispatch`."""
+    """Read the subscriptions.
+
+    A destination written `env:NAME` is taken from the environment (so a webhook URL or an
+    address never has to be committed); if that variable is unset or empty the subscription
+    loads inactive and is skipped by `dispatch`.
+
+    Args:
+        path: The subscriptions file.
+        env: The environment to read `env:` destinations from; defaults to `os.environ`.
+
+    Returns:
+        The subscriptions, in file order.
+    """
     environ = os.environ if env is None else env
     data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     subs: list[Subscription] = []
@@ -81,7 +106,14 @@ def load_subscriptions(path: Path, env: Mapping[str, str] | None = None) -> list
 
 
 def events(verderer: Verderer) -> list[dict[str, Any]]:
-    """The classified diff events from the ledger, oldest-first (delivery order)."""
+    """List the classified diff events from the ledger.
+
+    Args:
+        verderer: The watchdog.
+
+    Returns:
+        The events, oldest first (delivery order).
+    """
     out: list[dict[str, Any]] = []
     for entry in verderer.log.entries():
         record = entry.record
@@ -104,10 +136,20 @@ def events(verderer: Verderer) -> list[dict[str, Any]]:
 
 
 def alerts(verderer: Verderer, *, site_url: str = "") -> list[dict[str, Any]]:
-    """One alert per change, oldest-first (delivery order): the reader-facing grouping of the
-    ledger's findings, minus error-page churn. An alert's `id` is its change id (the leaf hash
-    of the change's first finding), so it is as permanent as the ledger. Interpretation, like
-    the classification it summarises — never attested."""
+    """List one alert per change, oldest first (delivery order).
+
+    An alert is the reader-facing grouping of the ledger's findings, minus error-page churn.
+    Its `id` is its change id (the leaf hash of the change's first finding), so it is as
+    permanent as the ledger. Interpretation, like the classification it summarises — never
+    attested.
+
+    Args:
+        verderer: The watchdog.
+        site_url: The public site's address, for links in the alerts.
+
+    Returns:
+        The alerts.
+    """
     from .web.record import build_record  # local: the record view imports the scheduler
 
     record = build_record(verderer)
@@ -138,6 +180,15 @@ def alerts(verderer: Verderer, *, site_url: str = "") -> list[dict[str, Any]]:
 
 
 def matches(sub: Subscription, event: dict[str, Any]) -> bool:
+    """Report whether an event passes a subscription's filters.
+
+    Args:
+        sub: The subscription.
+        event: An alert or a classified event.
+
+    Returns:
+        True when its severity, target, diff types and time all pass.
+    """
     if SEVERITY_ORDER.get(event.get("severity", ""), 0) < SEVERITY_ORDER.get(sub.min_severity, 0):
         return False
     if sub.targets and event.get("target_id") not in sub.targets:
@@ -156,12 +207,26 @@ def _is_change(event: Mapping[str, Any]) -> bool:
 
 
 def alert_line(event: Mapping[str, Any]) -> str:
-    """A change alert as one line of plain text (what a chat webhook or a subject shows)."""
+    """Render a change alert as one line of plain text (what a chat webhook or a subject shows).
+
+    Args:
+        event: The alert.
+
+    Returns:
+        The line.
+    """
     return f"[{event['severity']}] {event.get('title') or event['target_id']}: {event['headline']}"
 
 
 def alert_text(event: Mapping[str, Any]) -> str:
-    """A change alert as a short plain-text message: headline, what moved, where to read it."""
+    """Render a change alert as a short plain-text message: headline, what moved, where to read it.
+
+    Args:
+        event: The alert.
+
+    Returns:
+        The message.
+    """
     lines = [alert_line(event), ""]
     lines += [f"- {point}" for point in event.get("points", [])]
     if event.get("reverts"):
@@ -178,15 +243,37 @@ def alert_text(event: Mapping[str, Any]) -> str:
 
 
 class Notifier(Protocol):
+    """A delivery channel: the sending port. Injectable, so the whole path tests offline.
+
+    Attributes:
+        channel: The channel it delivers to, as subscriptions name it.
+    """
     channel: str
 
-    def send(self, sub: Subscription, event: dict[str, Any]) -> None: ...
+    def send(self, sub: Subscription, event: dict[str, Any]) -> None:
+        """Deliver one event to one subscription.
+
+        Args:
+            sub: The subscription.
+            event: The alert or event.
+        """
+        ...
 
 
 def alert_payload(sub: Subscription, event: dict[str, Any]) -> dict[str, Any]:
-    """The webhook body: the classified event as logged, plus a plain-language reading
-    (``explain`` — interpretation, like the classification itself) so a receiver can show a
-    sentence without re-deriving one from the typed evidence."""
+    """Build the webhook body for an event.
+
+    The body is the classified event as logged, plus a plain-language reading (``explain`` —
+    interpretation, like the classification itself) so a receiver can show a sentence without
+    re-deriving one from the typed evidence.
+
+    Args:
+        sub: The subscription it goes to.
+        event: The alert or event.
+
+    Returns:
+        The JSON body.
+    """
     if _is_change(event):
         # A change alert. `text` and `content` carry the same short message, so the payload
         # can be posted as-is to a Slack-, Mattermost- or Discord-style incoming webhook.
@@ -202,6 +289,15 @@ def alert_payload(sub: Subscription, event: dict[str, Any]) -> dict[str, Any]:
 
 
 class HttpWebhookNotifier:
+    """Posts alerts as JSON to a webhook.
+
+    Args:
+        poster: Called as `poster(url, payload)` instead of posting; injectable for tests.
+        timeout: Seconds before a post times out.
+
+    Attributes:
+        channel: The channel, "webhook".
+    """
     channel = "webhook"
 
     def __init__(self, poster: Any = None, timeout: float = 10.0) -> None:
@@ -209,6 +305,12 @@ class HttpWebhookNotifier:
         self.timeout = timeout
 
     def send(self, sub: Subscription, event: dict[str, Any]) -> None:
+        """Post one event to the subscription's webhook.
+
+        Args:
+            sub: The subscription.
+            event: The alert or event.
+        """
         payload = alert_payload(sub, event)
         if self._poster is not None:
             self._poster(sub.dest, payload)
@@ -224,6 +326,16 @@ class HttpWebhookNotifier:
 
 
 def build_email(sub: Subscription, event: dict[str, Any], *, from_addr: str) -> EmailMessage:
+    """Build the email for one event.
+
+    Args:
+        sub: The subscription it goes to.
+        event: The alert or event.
+        from_addr: The sender's address.
+
+    Returns:
+        The message, with a subject that names the change and a plain-text body.
+    """
     if _is_change(event):
         message = EmailMessage()
         message["Subject"] = f"[Verderer] {alert_line(event)}"
@@ -254,6 +366,22 @@ def build_email(sub: Subscription, event: dict[str, Any], *, from_addr: str) -> 
 
 
 class SmtpEmailNotifier:
+    """Sends alerts as email over SMTP.
+
+    With a username, the connection is upgraded to TLS before logging in, so credentials only
+    ever travel encrypted.
+
+    Args:
+        host: The SMTP server.
+        port: Its port.
+        from_addr: The sender's address.
+        sender: Called with each message instead of sending it; injectable for tests.
+        username: The relay's username, for a hosted relay.
+        password: The relay's password.
+
+    Attributes:
+        channel: The channel, "email".
+    """
     channel = "email"
 
     def __init__(
@@ -274,6 +402,12 @@ class SmtpEmailNotifier:
         self._password = password
 
     def send(self, sub: Subscription, event: dict[str, Any]) -> None:
+        """Email one event to the subscription's address.
+
+        Args:
+            sub: The subscription.
+            event: The alert or event.
+        """
         msg = build_email(sub, event, from_addr=self.from_addr)
         if self._sender is not None:
             self._sender(msg)
@@ -287,9 +421,19 @@ class SmtpEmailNotifier:
 
 
 class GithubIssueNotifier:
-    """Open an issue on a GitHub repository (`dest` = ``owner/repo``) for a change. Anyone
-    watching that repository is then notified by GitHub itself, so this needs no address list
-    and no secret beyond a token that may open issues there."""
+    """Open an issue on a GitHub repository (`dest` = ``owner/repo``) for a change.
+
+    Anyone watching that repository is then notified by GitHub itself, so this needs no
+    address list and no secret beyond a token that may open issues there.
+
+    Args:
+        token: A GitHub token allowed to open issues on the repository.
+        poster: Called as `poster(url, payload)` instead of posting; injectable for tests.
+        timeout: Seconds before the request times out.
+
+    Attributes:
+        channel: The channel, "github-issue".
+    """
 
     channel = "github-issue"
 
@@ -299,6 +443,16 @@ class GithubIssueNotifier:
         self.timeout = timeout
 
     def send(self, sub: Subscription, event: dict[str, Any]) -> None:
+        """Open an issue for one change alert.
+
+        Args:
+            sub: The subscription; its `dest` is the repository.
+            event: The change alert.
+
+        Raises:
+            ValueError: If the event isn't a change alert or the destination isn't owner/repo.
+            RuntimeError: If no GitHub token is available.
+        """
         if not _is_change(event):
             raise ValueError("the github-issue channel delivers change alerts only")
         owner, _, repo = sub.dest.partition("/")
@@ -328,9 +482,20 @@ class GithubIssueNotifier:
 def default_notifiers(
     *, smtp_host: str, smtp_port: int, email_from: str, env: Mapping[str, str] | None = None
 ) -> dict[str, Notifier]:
-    """The production senders. SMTP credentials and the GitHub token come from the
-    environment (`VERDERER_SMTP_USER` / `VERDERER_SMTP_PASSWORD`, `GITHUB_TOKEN`), never
-    from a tracked file."""
+    """Build the production senders.
+
+    SMTP credentials and the GitHub token come from the environment (`VERDERER_SMTP_USER` /
+    `VERDERER_SMTP_PASSWORD`, `GITHUB_TOKEN`), never from a tracked file.
+
+    Args:
+        smtp_host: The SMTP server.
+        smtp_port: Its port.
+        email_from: The sender's address.
+        env: The environment to read credentials from; defaults to `os.environ`.
+
+    Returns:
+        A sender for each channel.
+    """
     environ = os.environ if env is None else env
     return {
         "webhook": HttpWebhookNotifier(),
@@ -347,10 +512,26 @@ def default_notifiers(
 
 @dataclass
 class DispatchState:
+    """Which (subscription, alert) pairs have already been delivered.
+
+    Attributes:
+        delivered: The delivery keys sent so far.
+    """
     delivered: set[str] = field(default_factory=set)
 
 
 def load_state(data_dir: Path) -> DispatchState:
+    """Read the delivery state, starting fresh when it is missing or corrupt.
+
+    A corrupt state file must never crash the caller — least of all the `verderer run` loop,
+    which loads it every tick. The worst case of starting fresh is a few resent alerts.
+
+    Args:
+        data_dir: The data directory holding `notify-state.json`.
+
+    Returns:
+        The state.
+    """
     path = Path(data_dir) / "notify-state.json"
     if not path.exists():
         return DispatchState()
@@ -367,6 +548,12 @@ def load_state(data_dir: Path) -> DispatchState:
 
 
 def save_state(data_dir: Path, state: DispatchState) -> None:
+    """Write the delivery state atomically (write, then rename).
+
+    Args:
+        data_dir: The data directory to write `notify-state.json` in.
+        state: The state.
+    """
     path = Path(data_dir) / "notify-state.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     # Write-then-rename so an interrupted write can never leave a half-written file that
@@ -382,8 +569,20 @@ def dispatch(
     notifiers: dict[str, Notifier],
     state: DispatchState,
 ) -> list[dict[str, Any]]:
-    """Send each new matching event to its subscription. Only successful sends are marked
-    delivered, so a failed webhook/email is retried on the next run."""
+    """Send each new matching event to its subscription.
+
+    Only successful sends are marked delivered, so a failed webhook or email is retried on
+    the next run. Inactive subscriptions are skipped.
+
+    Args:
+        event_list: The alerts or events, oldest first.
+        subscriptions: The subscriptions.
+        notifiers: A sender for each channel.
+        state: The delivery state; updated in place.
+
+    Returns:
+        One entry per send attempted, with an `error` for each that failed.
+    """
     deliveries: list[dict[str, Any]] = []
     for event in event_list:
         for sub in subscriptions:

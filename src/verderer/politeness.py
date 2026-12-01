@@ -1,7 +1,8 @@
-"""Polite collection layer (DESIGN §2 hard constraint, §7): make every real fetch
-robots-aware, rate-limited, backed-off, and conditional — so Verderer never becomes a load
-problem for a source, and re-observing an unchanged page costs the server (and the ledger)
-nothing.
+"""Polite collection layer (DESIGN §2 hard constraint, §7): fetch gently, and only what changed.
+
+Every real fetch is robots-aware, rate-limited, backed-off, and conditional — so Verderer
+never becomes a load problem for a source, and re-observing an unchanged page costs the
+server (and the ledger) nothing.
 
 M0–M8 fetched courteously *by construction* (identifiable UA, bounded timeout, no
 auth-walled/CAPTCHA access) but only *half*-met the stated constraint: no robots.txt, no
@@ -60,8 +61,10 @@ _R = TypeVar("_R", bound=_HasStatus)
 
 
 class NotModified(Exception):
-    """The conditional GET returned ``304`` — the resource is byte-identical to the last
-    observation, so nothing new is fetched or logged."""
+    """The conditional GET returned ``304``: the resource is byte-identical to the last observation.
+
+    So nothing new is fetched or logged.
+    """
 
 
 class CollectionSkipped(Exception):
@@ -76,62 +79,138 @@ class TransientFetchError(Exception):
 
 
 class Clock(Protocol):
-    """The scheduler's view of time — injectable so rate-limiting/backoff run on a fake
-    clock in tests (no real sleeping) and a real one in production."""
+    """The scheduler's view of time, injectable.
 
-    def monotonic(self) -> float: ...
+    Rate-limiting and backoff run on a fake clock in tests (no real sleeping) and a real one in
+    production.
+    """
 
-    def sleep(self, seconds: float) -> None: ...
+    def monotonic(self) -> float:
+        """Read the monotonic clock.
+
+        Returns:
+            Seconds on a clock that never goes backwards.
+        """
+        ...
+
+    def sleep(self, seconds: float) -> None:
+        """Wait.
+
+        Args:
+            seconds: How long.
+        """
+        ...
 
 
 class SystemClock:
     """The production clock: real monotonic time and real sleeping."""
 
     def monotonic(self) -> float:
+        """Read `time.monotonic()`.
+
+        Returns:
+            Seconds on a clock that never goes backwards.
+        """
         return time.monotonic()
 
     def sleep(self, seconds: float) -> None:
+        """Sleep for real; a non-positive wait returns at once.
+
+        Args:
+            seconds: How long.
+        """
         if seconds > 0:
             time.sleep(seconds)
 
 
 class ConditionalFetcher(Protocol):
-    """The network seam the polite fetcher wraps: like :class:`~verderer.collectors.base.Fetcher`
-    but able to carry conditional-GET request headers. ``httpx_fetcher`` satisfies it."""
+    """The network seam the polite fetcher wraps.
 
-    def __call__(self, url: str, *, timeout: float = ..., headers: Mapping[str, str] | None = ...) -> FetchResult: ...
+    Like :class:`~verderer.collectors.base.Fetcher` but able to carry conditional-GET request
+    headers. ``httpx_fetcher`` satisfies it.
+    """
+
+    def __call__(self, url: str, *, timeout: float = ..., headers: Mapping[str, str] | None = ...) -> FetchResult:
+        """Fetch a URL, sending any conditional-GET headers.
+
+        Args:
+            url: The address to fetch.
+            timeout: Seconds before the request times out.
+            headers: Conditional-GET validators to send.
+
+        Returns:
+            What came back; a ``304`` has an empty body.
+        """
+        ...
 
 
 class RobotsFetcher(Protocol):
-    """Fetches a host's ``robots.txt`` and returns its text, or ``None`` when there is no
-    usable policy to honor (missing / unreachable → fail-open; see :func:`httpx_robots_fetcher`)."""
+    """Fetches a host's ``robots.txt``.
 
-    def __call__(self, robots_url: str) -> str | None: ...
+    Missing or unreachable means fail-open; see :func:`httpx_robots_fetcher`.
+    """
+
+    def __call__(self, robots_url: str) -> str | None:
+        """Fetch one ``robots.txt``.
+
+        Args:
+            robots_url: The ``robots.txt`` address.
+
+        Returns:
+            Its text, or None when there is no usable policy to honor.
+        """
+        ...
 
 
 class RenderFetcher(Protocol):
-    """A headless-render seam (:class:`~verderer.collectors.base.RenderEngine`) the polite
-    wrapper guards with robots + rate-limit + backoff (no conditional GET — a render always
-    yields the current DOM)."""
+    """A headless-render seam (:class:`~verderer.collectors.base.RenderEngine`) the polite wrapper guards.
 
-    def __call__(self, url: str, *, timeout: float = ...) -> RenderResult: ...
+    It gets robots, rate-limiting and backoff, but no conditional GET — a render always yields
+    the current DOM.
+    """
+
+    def __call__(self, url: str, *, timeout: float = ...) -> RenderResult:
+        """Render a page.
+
+        Args:
+            url: The page to render.
+            timeout: Seconds to wait for the page to load.
+
+        Returns:
+            The rendered DOM and the page's data calls.
+        """
+        ...
 
 
 def _full_jitter(delay: float) -> float:
-    """AWS "full jitter": a uniform sample in ``[0, delay]``. Injected as a constant in
-    tests so backoff is deterministic."""
+    """Sample AWS "full jitter": a uniform value in ``[0, delay]``.
+
+    Tests inject a constant instead, so backoff is deterministic.
+
+    Args:
+        delay: The backoff ceiling.
+
+    Returns:
+        The delay to wait.
+    """
     return random.uniform(0.0, delay)
 
 
 def httpx_robots_fetcher(robots_url: str, *, timeout: float = 15.0) -> str | None:
-    """Default :class:`RobotsFetcher`: fetch ``robots.txt`` over HTTP with our identifiable
-    UA. A ``200`` returns the policy text; anything else (404/410/5xx) or a network error
-    returns ``None`` — *fail-open*.
+    """Fetch ``robots.txt`` over HTTP with an identifiable UA: the default :class:`RobotsFetcher`.
 
     Fail-open is a deliberate, documented choice for this tool: the curated targets are a
     small, hand-vetted set of public-domain U.S. federal resources, and a flaky robots
     endpoint must not silently halt the watchdog. A *present* robots policy is honored
     strictly; only an absent/unreachable one is treated as "no rule to apply".
+
+    Args:
+        robots_url: The ``robots.txt`` address.
+        timeout: Seconds before the request times out.
+
+    Returns:
+        The policy text for a ``200``; None for anything else (404/410/5xx) or a network
+        error — *fail-open*.
     """
     import httpx  # lazy: offline tests inject a fake robots fetcher and never import httpx
 
@@ -145,6 +224,14 @@ def httpx_robots_fetcher(robots_url: str, *, timeout: float = 15.0) -> str | Non
 
 @dataclass(frozen=True, slots=True)
 class RetryConfig:
+    """How transient failures are retried.
+
+    Attributes:
+        max_retries: Retries after the first attempt.
+        base_delay: Seconds before the first retry; doubles each time.
+        max_delay: The longest any single backoff can be.
+        retry_statuses: HTTP statuses worth retrying (429 and the transient 5xx).
+    """
     max_retries: int = 4
     base_delay: float = 1.0
     max_delay: float = 60.0
@@ -161,8 +248,18 @@ def _robots_url(url: str) -> str:
 
 
 def _header(headers: Mapping[str, str], name: str) -> str | None:
-    """Case-insensitive header lookup (HTTP header names are case-insensitive; httpx and
-    canned test headers differ in casing)."""
+    """Look a header up case-insensitively.
+
+    httpx and canned test headers differ in casing, and HTTP header names are
+    case-insensitive.
+
+    Args:
+        headers: The headers.
+        name: The header's name.
+
+    Returns:
+        Its value, or None when it is absent.
+    """
     lname = name.lower()
     for key, value in headers.items():
         if key.lower() == lname:
@@ -177,12 +274,22 @@ class _RobotsEntry:
 
 
 class PolitenessPolicy:
-    """Courtesy gate around a collector's network seam. One instance is shared by a host's
-    collectors so robots, rate-limit state, and conditional-GET validators are coordinated.
+    """Courtesy gate around a collector's network seam.
 
-    Injectables: ``clock`` (rate-limit/backoff timing), ``robots_fetcher`` (robots.txt
-    text), ``jitter`` (backoff randomness). ``state_path`` persists conditional-GET
-    validators across observe calls / process restarts so ``304`` works at all.
+    One instance is shared by a host's collectors so robots, rate-limit state, and
+    conditional-GET validators are coordinated.
+
+    Args:
+        clock: The clock for rate-limit and backoff timing; the system clock by default.
+        robots_fetcher: Fetches robots.txt text.
+        jitter: Backoff randomness.
+        user_agent: The user agent robots.txt rules are matched against.
+        min_interval: The fewest seconds between requests to one host.
+        retry: How transient failures are retried.
+        robots_ttl: Seconds a host's robots.txt is cached.
+        respect_robots: Honor robots.txt (always on in production).
+        state_path: Where conditional-GET validators persist across observe calls and process
+            restarts, so ``304`` works at all.
     """
 
     def __init__(
@@ -232,11 +339,27 @@ class PolitenessPolicy:
         return parser
 
     def can_fetch(self, url: str) -> bool:
+        """Report whether robots.txt allows fetching a URL.
+
+        Args:
+            url: The address.
+
+        Returns:
+            True when allowed, or when robots are not being respected.
+        """
         if not self.respect_robots:
             return True
         return self._robots_for(url).can_fetch(self.user_agent, url)
 
     def crawl_delay(self, url: str) -> float | None:
+        """Read the host's ``Crawl-delay`` for this user agent.
+
+        Args:
+            url: An address on the host.
+
+        Returns:
+            The delay in seconds, or None when robots.txt sets none.
+        """
         if not self.respect_robots:
             return None
         raw = self._robots_for(url).crawl_delay(self.user_agent)
@@ -245,8 +368,14 @@ class PolitenessPolicy:
     # -- rate limiting -----------------------------------------------------------------
 
     def _space(self, host: str, interval: float) -> None:
-        """Wait, if needed, so consecutive requests to ``host`` are ≥ ``interval`` apart,
-        then record this request's time. Uses the injected clock (a no-op wait offline)."""
+        """Wait, if needed, so consecutive requests to a host are at least `interval` apart.
+
+        Then record this request's time. Uses the injected clock (a no-op wait offline).
+
+        Args:
+            host: The host.
+            interval: The fewest seconds between its requests.
+        """
         now = self.clock.monotonic()
         last = self._last_fetch_at.get(host)
         if last is not None:
@@ -287,6 +416,14 @@ class PolitenessPolicy:
         os.replace(tmp, self.state_path)
 
     def conditional_headers(self, url: str) -> dict[str, str]:
+        """Build the conditional-GET headers for a URL from its stored validators.
+
+        Args:
+            url: The address.
+
+        Returns:
+            ``If-None-Match`` and ``If-Modified-Since`` as stored; empty when there are none.
+        """
         validators = self._validators.get(url)
         if not validators:
             return {}
@@ -306,13 +443,17 @@ class PolitenessPolicy:
             self._save_validators()
 
     def forget(self, url: str) -> None:
-        """Drop any stored conditional-GET validator for ``url``, forcing the next fetch to
-        be unconditional (a full ``200``). The pipeline calls this before the *first*
-        observation of a target so a validator that has desynced from the ledger — a crash
-        between saving the validator and appending the leaf, a ledger rebuild that leaves
-        this cache behind, or two targets pointed at one URL — can never let a ``304``
-        silently suppress a target's *baseline* attestation. A ``304`` may only ever
-        suppress a leaf relative to a genuine prior observation of that same target."""
+        """Drop any stored conditional-GET validator for a URL, forcing the next fetch to be unconditional.
+
+        The pipeline calls this before the *first* observation of a target so a validator that has
+        desynced from the ledger — a crash between saving the validator and appending the leaf, a
+        ledger rebuild that leaves this cache behind, or two targets pointed at one URL — can never
+        let a ``304`` silently suppress a target's *baseline* attestation. A ``304`` may only ever
+        suppress a leaf relative to a genuine prior observation of that same target.
+
+        Args:
+            url: The address.
+        """
         if self._validators.pop(url, None) is not None:
             self._save_validators()
 
@@ -321,9 +462,20 @@ class PolitenessPolicy:
     def fetch(self, url: str, inner: ConditionalFetcher, *, timeout: float = 30.0) -> FetchResult:
         """Robots-check, rate-limit, conditional-GET, and backoff-retry a static fetch.
 
-        Returns the ``FetchResult`` on success. Raises :class:`CollectionSkipped` (robots
-        disallow), :class:`NotModified` (``304``), or :class:`TransientFetchError`
-        (transient error survived every retry).
+        A transient error that survives every retry raises :class:`TransientFetchError` from the
+        retry driver.
+
+        Args:
+            url: The address.
+            inner: The fetch seam to wrap.
+            timeout: Seconds before each attempt times out.
+
+        Returns:
+            The fetch's result.
+
+        Raises:
+            CollectionSkipped: If robots.txt disallows the URL.
+            NotModified: If the conditional GET returned ``304``.
         """
         if not self.can_fetch(url):
             raise CollectionSkipped(f"robots.txt disallows {url} for {self.user_agent!r}")
@@ -338,9 +490,22 @@ class PolitenessPolicy:
         return result
 
     def render(self, url: str, inner: RenderFetcher, *, timeout: float = 30.0) -> RenderResult:
-        """Robots-check, rate-limit, and backoff-retry a headless render. No conditional
-        GET (a render always produces the current DOM). Raises :class:`CollectionSkipped`
-        or :class:`TransientFetchError`."""
+        """Robots-check, rate-limit, and backoff-retry a headless render.
+
+        No conditional GET (a render always produces the current DOM). A transient error that
+        survives every retry raises :class:`TransientFetchError` from the retry driver.
+
+        Args:
+            url: The page.
+            inner: The render seam to wrap.
+            timeout: Seconds to wait for the page to load.
+
+        Returns:
+            The render's result.
+
+        Raises:
+            CollectionSkipped: If robots.txt disallows the URL.
+        """
         if not self.can_fetch(url):
             raise CollectionSkipped(f"robots.txt disallows {url} for {self.user_agent!r}")
         host = _host(url)
@@ -348,9 +513,23 @@ class PolitenessPolicy:
         return self._attempt(host, interval, lambda: inner(url, timeout=timeout), url)
 
     def _attempt(self, host: str, interval: float, call: Callable[[], _R], url: str) -> _R:
-        """Shared retry driver: space each attempt against the host budget, retry a
-        transient status or a network exception with jittered backoff, give up after
-        ``max_retries``. ``call`` is a zero-arg thunk returning a result with a ``.status``."""
+        """Run a request through the shared retry driver.
+
+        Each attempt is spaced against the host's budget; a transient status or a network
+        exception is retried with jittered backoff, up to ``max_retries``.
+
+        Args:
+            host: The host.
+            interval: The fewest seconds between its requests.
+            call: A zero-argument thunk returning a result with a ``.status``.
+            url: The address, for the error message.
+
+        Returns:
+            The first result that isn't a transient failure.
+
+        Raises:
+            TransientFetchError: If the transient failure survived every retry.
+        """
         last_exc: Exception | None = None
         for attempt in range(self.retry.max_retries + 1):
             self._space(host, interval)
@@ -373,9 +552,17 @@ class PolitenessPolicy:
     # -- collector adapters ------------------------------------------------------------
 
     def fetcher(self, inner: ConditionalFetcher) -> Fetcher:
-        """Adapt this policy into a :class:`~verderer.collectors.base.Fetcher` the static
-        collector can use unchanged: it calls ``fetch(url)`` and gets a ``FetchResult`` or
-        one of the collection signals."""
+        """Adapt this policy into a :class:`~verderer.collectors.base.Fetcher` the static collector can use.
+
+        The adapter calls ``fetch(url)`` and gets a ``FetchResult`` or one of the collection
+        signals.
+
+        Args:
+            inner: The fetch seam to wrap.
+
+        Returns:
+            The polite fetcher.
+        """
 
         def polite(url: str, *, timeout: float = 30.0) -> FetchResult:
             return self.fetch(url, inner, timeout=timeout)
@@ -383,7 +570,14 @@ class PolitenessPolicy:
         return polite
 
     def engine(self, inner: RenderFetcher) -> RenderEngine:
-        """Adapt this policy into a :class:`~verderer.collectors.base.RenderEngine`."""
+        """Adapt this policy into a :class:`~verderer.collectors.base.RenderEngine`.
+
+        Args:
+            inner: The render seam to wrap.
+
+        Returns:
+            The polite render engine.
+        """
 
         def polite(url: str, *, timeout: float = 30.0) -> RenderResult:
             return self.render(url, inner, timeout=timeout)

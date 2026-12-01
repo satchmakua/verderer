@@ -20,6 +20,14 @@ from pathlib import Path
 
 
 def strip(path: Path) -> str:
+    """Rewrite a key file to its public half.
+
+    Args:
+        path: The `key.json` to cut down.
+
+    Returns:
+        What was done, in a few words; never any key material.
+    """
     if not path.exists():
         return "no key file"
     try:
@@ -34,6 +42,14 @@ def strip(path: Path) -> str:
 
 
 def main(argv: list[str]) -> int:
+    """Run the script.
+
+    Args:
+        argv: The full argument list, program name first.
+
+    Returns:
+        0 on success, 2 for a usage error.
+    """
     if len(argv) != 2:
         print("usage: public_key_only.py <path/to/key.json>", file=sys.stderr)
         return 2

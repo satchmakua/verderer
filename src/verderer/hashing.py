@@ -13,10 +13,25 @@ _SHA2_256_PREFIX = "1220"
 
 
 def multihash_sha256(data: bytes) -> str:
-    """Return the sha2-256 multihash of ``data`` as a lowercase hex string."""
+    """Compute the sha2-256 multihash of some bytes.
+
+    Args:
+        data: The bytes.
+
+    Returns:
+        The multihash as a lowercase hex string.
+    """
     return _SHA2_256_PREFIX + hashlib.sha256(data).hexdigest()
 
 
 def verify_multihash(data: bytes, mh: str) -> bool:
-    """True iff ``data`` hashes to the given multihash."""
+    """Check bytes against a multihash.
+
+    Args:
+        data: The bytes.
+        mh: The expected multihash, hex.
+
+    Returns:
+        True if and only if the bytes hash to it.
+    """
     return multihash_sha256(data) == mh

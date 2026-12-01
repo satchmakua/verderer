@@ -43,6 +43,7 @@ const MAX_OPS: usize = 10_000;
 /// Non-fatal discriminants (the ADR-0005 "present but not verified" cases). Everything else a
 /// `verify_ots` `Err` reports is tamper and must reject the bundle.
 pub const ERR_OTS_PENDING: &str = "ots: no Bitcoin attestation yet (pending calendar confirmation)";
+/// The proof has a Bitcoin attestation, but its block header isn't carried, so no bound is claimed.
 pub const ERR_OTS_NO_HEADER: &str =
     "ots: Bitcoin attestation present but its block header is not carried";
 
@@ -115,6 +116,11 @@ impl<'a> Cursor<'a> {
 ///
 /// `Err(ERR_OTS_PENDING | ERR_OTS_NO_HEADER)` are the non-fatal "no bound to claim" cases;
 /// any other `Err` is tamper evidence.
+///
+/// # Errors
+///
+/// Returns [`ERR_OTS_PENDING`] or [`ERR_OTS_NO_HEADER`] when there is no bound to claim, and
+/// any other message when the proof is malformed or doesn't commit to the digest.
 pub fn verify_ots(
     expected_digest: &[u8],
     ots: &[u8],

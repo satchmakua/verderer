@@ -1,12 +1,17 @@
-// The public record, typed, plus the presentation helpers every page shares.
-//
-// Three kinds of information travel in record.json and the site keeps them visibly apart:
-// attested leaves (observations, findings), interpretation (explain / state / changes — a
-// plain-language reading derived from the leaves), and the operator's own account of its
-// checks (monitor). Nothing here reshapes a hash or a signature.
+/**
+ * The public record, typed, plus the presentation helpers every page shares.
+ *
+ * Three kinds of information travel in record.json and the site keeps them visibly apart:
+ * attested leaves (observations, findings), interpretation (explain / state / changes — a
+ * plain-language reading derived from the leaves), and the operator's own account of its
+ * checks (monitor). Nothing here reshapes a hash or a signature.
+ *
+ * @packageDocumentation
+ */
 
 import raw from '../data/record.json';
 
+/** A finding in plain language: interpretation, never attested. */
 export type Explain = {
   kind: string;
   title: string;
@@ -14,6 +19,7 @@ export type Explain = {
   diff?: { before: string; removed: string; added: string; after: string };
 };
 
+/** One classified diff leaf: the differ's finding, with its evidence. */
 export type Finding = {
   id: string;
   target_id: string;
@@ -28,6 +34,7 @@ export type Finding = {
   change_id?: string;
 };
 
+/** One side of a change: the observation it starts or ends at, or null when unknown. */
 export type Endpoint = {
   observation_id?: string;
   observed_at?: string;
@@ -37,6 +44,7 @@ export type Endpoint = {
   warc?: string | null;
 } | null;
 
+/** One change: every finding one comparison between two recorded versions produced, read as one headline. */
 export type Change = {
   id: string;
   target_id: string;
@@ -55,6 +63,7 @@ export type Change = {
   reverts: string | null;
 };
 
+/** One attested observation of a source: what was received, when, and its hashes. */
 export type Observation = {
   id: string;
   content_hash: string;
@@ -65,6 +74,7 @@ export type Observation = {
   warc?: string | null;
 };
 
+/** The operator's own account of its recent checks of a source; null before any check. */
 export type Monitor = {
   last_checked: string | null;
   last_status: string;
@@ -74,6 +84,7 @@ export type Monitor = {
   next_due: string | null;
 } | null;
 
+/** The reader-facing state of a source, such as live, blocked or gone. */
 export type State = {
   code: string;
   label: string;
@@ -83,6 +94,7 @@ export type State = {
   since: string | null;
 };
 
+/** A watched source with its observations, findings and state. */
 export type Target = {
   id: string;
   title: string;
@@ -101,6 +113,7 @@ export type Target = {
   last_change_at: string | null;
 };
 
+/** Totals across the whole record, for the front page. */
 export type Summary = {
   targets: number;
   states: Record<string, number>;
@@ -114,6 +127,7 @@ export type Summary = {
   last_checked_at: string | null;
 };
 
+/** One ISO week of the weekly digest. */
 export type Week = {
   id: string; // ISO week, e.g. 2026-W46
   start: string; // the Monday, YYYY-MM-DD (UTC)
@@ -184,12 +198,15 @@ function fallbackChanges(events: Finding[]): Change[] {
   }));
 }
 
+/** Every finding in the record, in ledger order. */
 export const events: Finding[] = source.events ?? [];
+/** Every change in the record; built from the findings for an export made before changes existed. */
 export const changes: Change[] = source.changes ?? fallbackChanges(events);
 
-// The weekly digest, newest week first. A record exported before it existed has none.
+/** The weekly digest, newest week first. A record exported before it existed has none. */
 export const weeks: Week[] = source.weeks ?? [];
 
+/** Every watched source, normalised so an older export still renders. */
 export const targets: Target[] = (source.targets ?? []).map((t) => {
   const observations = (t.observations ?? []) as Observation[];
   const own = changes.filter((c) => c.target_id === t.id && c.category !== 'churn');
@@ -215,6 +232,7 @@ export const targets: Target[] = (source.targets ?? []).map((t) => {
 const observationTimes = targets.flatMap((t) => t.observations.map((o) => o.fetched_at)).sort();
 const meaningful = changes.filter((c) => c.category !== 'churn');
 
+/** Totals across the record; computed here for an export made before it carried them. */
 export const summary: Summary = source.summary ?? {
   targets: targets.length,
   states: targets.reduce<Record<string, number>>((acc, t) => ({ ...acc, [t.state.code]: (acc[t.state.code] ?? 0) + 1 }), {}),
@@ -228,6 +246,7 @@ export const summary: Summary = source.summary ?? {
   last_checked_at: null,
 };
 
+/** The record's own facts: schema, export time, log key, tree size, checkpoint and anchors. */
 export const record = {
   schema: source.schema ?? 'verderer.record/v1',
   // When this record was exported. An older export has no stamp; its newest observation is
@@ -249,17 +268,64 @@ const targetIndex = new Map(targets.map((t) => [t.id, t]));
 const changeIndex = new Map(changes.map((c) => [c.id, c]));
 const eventIndex = new Map(events.map((e) => [e.id, e]));
 
+/**
+ * Find a source by id.
+ *
+ * @param id - The source's id.
+ * @returns The source, or undefined.
+ */
 export const targetById = (id: string): Target | undefined => targetIndex.get(id);
+/**
+ * Find a change by id.
+ *
+ * @param id - The change's id, if any.
+ * @returns The change, or undefined.
+ */
 export const changeById = (id: string | null | undefined): Change | undefined => (id ? changeIndex.get(id) : undefined);
+/**
+ * Find a finding by id.
+ *
+ * @param id - The finding's id.
+ * @returns The finding, or undefined.
+ */
 export const eventById = (id: string): Finding | undefined => eventIndex.get(id);
+/**
+ * List a change's findings.
+ *
+ * @param change - The change.
+ * @returns Its findings, in order.
+ */
 export const findingsOf = (change: Change): Finding[] =>
   change.event_ids.map((id) => eventIndex.get(id)).filter((e): e is Finding => e !== undefined);
+/**
+ * Name a source for display.
+ *
+ * @param targetId - The source's id.
+ * @returns Its title, or the id when it isn't in the record.
+ */
 export const titleOf = (targetId: string): string => targetIndex.get(targetId)?.title ?? targetId;
+/**
+ * Find a digest week by id.
+ *
+ * @param id - The ISO week, such as 2026-W46.
+ * @returns The week, or undefined.
+ */
 export const weekById = (id: string): Week | undefined => weeks.find((w) => w.id === id);
+/**
+ * List a week's changes.
+ *
+ * @param week - The week.
+ * @returns Its changes, in order.
+ */
 export const changesOf = (week: Week): Change[] =>
   week.change_ids.map((id) => changeIndex.get(id)).filter((c): c is Change => c !== undefined);
 
-/** `Nov 9 – 15, 2026`, with both ends in full across a month or year boundary. */
+/**
+ * Write a week's span, such as `Nov 9 – 15, 2026`, with both ends in full across a month or year boundary.
+ *
+ * @param week - The week.
+ * @returns The span.
+ */
 export function weekSpan(week: Week): string {
   const start = new Date(`${week.start}T00:00:00Z`);
   const end = new Date(`${week.end}T00:00:00Z`);
@@ -271,7 +337,7 @@ export function weekSpan(week: Week): string {
   return `${md.format(start)} – ${sameMonth ? end.getUTCDate() : md.format(end)}, ${end.getUTCFullYear()}`;
 }
 
-// How each timestamp authority is named to a reader.
+/** How each timestamp authority is named to a reader. */
 export const AUTHORITY_NAMES: Record<string, string> = {
   digicert: 'DigiCert',
   freetsa: 'FreeTSA',
@@ -293,28 +359,58 @@ function parse(iso: string | null | undefined): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+/**
+ * Format a date for display, in UTC.
+ *
+ * @param iso - An ISO 8601 time.
+ * @returns `Nov 9, 2026`, or a dash when there is no valid date.
+ */
 export function fmtDate(iso: string | null | undefined): string {
   const date = parse(iso);
   return date ? DATE.format(date) : '—';
 }
 
+/**
+ * Format a date and time for display, in UTC.
+ *
+ * @param iso - An ISO 8601 time.
+ * @returns `Nov 9, 2026, 14:05 UTC`, or a dash when there is no valid date.
+ */
 export function fmtDateTime(iso: string | null | undefined): string {
   const date = parse(iso);
   return date ? `${DATE_TIME.format(date)} UTC` : '—';
 }
 
+/**
+ * Format a month for display, in UTC.
+ *
+ * @param iso - An ISO 8601 time.
+ * @returns `November 2026`, or `Undated`.
+ */
 export function fmtMonth(iso: string | null | undefined): string {
   const date = parse(iso);
   return date ? MONTH.format(date) : 'Undated';
 }
 
-/** A multihash (`1220…`) or leaf hash, shortened for display. The full value stays in `title`/copy. */
+/**
+ * Shorten a multihash (`1220…`) or leaf hash for display. The full value stays in `title`/copy.
+ *
+ * @param hash - The hash.
+ * @param length - How many hex digits to keep.
+ * @returns The shortened hash, or a dash when there is none.
+ */
 export function shortHash(hash: string | null | undefined, length = 10): string {
   if (!hash) return '—';
   const digest = hash.length === 68 && hash.startsWith('1220') ? hash.slice(4) : hash;
   return `${digest.slice(0, length)}…`;
 }
 
+/**
+ * Name a URL's host for display, without `www.`.
+ *
+ * @param url - The URL.
+ * @returns The host, or the URL itself when it can't be parsed.
+ */
 export function hostOf(url: string): string {
   try {
     return new URL(url).host.replace(/^www\./, '');
@@ -323,6 +419,12 @@ export function hostOf(url: string): string {
   }
 }
 
+/**
+ * Describe a re-observation interval in words.
+ *
+ * @param seconds - The interval, or null when unscheduled.
+ * @returns Such as `every 6 hours` or `daily`.
+ */
 export function cadence(seconds: number | null): string {
   if (!seconds) return 'not scheduled';
   const hours = seconds / 3600;
@@ -332,17 +434,31 @@ export function cadence(seconds: number | null): string {
   return days === 1 ? 'daily' : `every ${Number.isInteger(days) ? days : days.toFixed(1)} days`;
 }
 
+/**
+ * Count something in words.
+ *
+ * @param count - How many.
+ * @param noun - The noun, singular.
+ * @returns Such as `1 change` or `1,204 observations`.
+ */
 export function plural(count: number, noun: string): string {
   return `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`;
 }
 
+/**
+ * Map a severity to its CSS class.
+ *
+ * @param severity - High, Medium, Low or Info.
+ * @returns `high`, `med` or `low`.
+ */
 export function sevClass(severity: string): string {
   return severity === 'High' ? 'high' : severity === 'Medium' ? 'med' : 'low';
 }
 
-// The order sources are listed in: what needs a reader's attention first.
+/** The order sources are listed in: what needs a reader's attention first. */
 export const STATE_ORDER = ['failing', 'live', 'blocked', 'gone', 'error', 'unreachable', 'excluded', 'pending'];
 
+/** Each state's short name. */
 export const STATE_NAMES: Record<string, string> = {
   live: 'Live',
   blocked: 'Blocked',
@@ -354,6 +470,7 @@ export const STATE_NAMES: Record<string, string> = {
   pending: 'Awaiting first check',
 };
 
+/** Each state explained in a sentence. */
 export const STATE_HELP: Record<string, string> = {
   live: 'Answering normally. Its content is being recorded and compared.',
   blocked: 'The server refuses the collector. The refusal is recorded; the content is not being observed.',
@@ -365,7 +482,12 @@ export const STATE_HELP: Record<string, string> = {
   pending: 'No check has completed yet.',
 };
 
-/** What the last check found, in a few words — from the operator's own account of its checks. */
+/**
+ * Say what the last check found, in a few words — from the operator's own account of its checks.
+ *
+ * @param target - The source.
+ * @returns The note.
+ */
 export function lastCheckNote(target: Target): string {
   const m = target.monitor;
   if (!m || !m.last_checked) return 'No check recorded yet';
@@ -383,6 +505,11 @@ export function lastCheckNote(target: Target): string {
   }
 }
 
+/**
+ * List the sources in display order: by state, then most recently changed, then title.
+ *
+ * @returns The sources.
+ */
 export function sortedSources(): Target[] {
   const rank = (t: Target) => {
     const index = STATE_ORDER.indexOf(t.state.code);

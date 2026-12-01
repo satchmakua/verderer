@@ -1,6 +1,7 @@
-"""Build the public record from the ledger: per-target timelines of attested observations and
-classified diff events, each keyed by a permanent leaf hash — plus the reader-facing views
-derived from them (DESIGN §6.5).
+"""Build the public record from the ledger (DESIGN §6.5).
+
+It holds per-target timelines of attested observations and classified diff events, each
+keyed by a permanent leaf hash — plus the reader-facing views derived from them.
 
 Three kinds of information live in the record, and the boundary between them is kept explicit
 (the ``legend`` entry states it in the file itself):
@@ -96,8 +97,16 @@ def _monitor_view(entry: ScheduleEntry | None) -> dict[str, Any] | None:
 
 
 def _checkpoint_view(verderer: Verderer) -> dict[str, Any] | None:
-    """The signed checkpoint's body, parsed for display (origin / tree size / root). Parsed,
-    not trusted: the signature is what a verifier checks, against the published file."""
+    """Parse the signed checkpoint's body for display (origin / tree size / root).
+
+    Parsed, not trusted: the signature is what a verifier checks, against the published file.
+
+    Args:
+        verderer: The watchdog.
+
+    Returns:
+        The checkpoint's fields, or None before anything is logged.
+    """
     path = verderer.data_dir / "ledger" / "checkpoint"
     try:
         origin, size, root = path.read_text(encoding="utf-8").splitlines()[:3]
@@ -114,7 +123,15 @@ def _checkpoint_view(verderer: Verderer) -> dict[str, Any] | None:
 
 
 def build_record(verderer: Verderer, *, generated_at: str | None = None) -> dict[str, Any]:
-    """A JSON-serialisable snapshot of the public record for the UI + feeds."""
+    """Build a JSON-serialisable snapshot of the public record for the UI and the feeds.
+
+    Args:
+        verderer: The watchdog.
+        generated_at: When the record is generated, RFC 3339 UTC; defaults to now.
+
+    Returns:
+        The record: targets, observations, events, changes, weeks and the checkpoint.
+    """
     schedule = load_schedule_state(verderer.data_dir / "schedule-state.json")
     targets: dict[str, dict[str, Any]] = {}
     for target in verderer.targets.values():

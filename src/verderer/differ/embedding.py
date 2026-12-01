@@ -1,4 +1,4 @@
-"""L3 — embedding similarity triage (DESIGN §6.2, M6). **Triage, not truth.**
+"""L3 — embedding similarity triage (DESIGN §6.2, M6): triage, not truth.
 
 Layers L1/L2 are high-precision but narrow: they catch a *watched term* moving or a
 *regulatory number* changing. A passage can be rewritten to mean something materially
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from typing import Protocol
+from typing import Any, Protocol, cast
 
 from ..models import DiffRecord, DiffType, Severity
 
@@ -33,14 +33,31 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
 class Embedder(Protocol):
+    """The embedding port: turns passages into vectors. Injectable, so tests need no model."""
     def embed(self, texts: list[str]) -> list[Sequence[float]]:
-        """Return one embedding vector per input text (order-preserving)."""
+        """Embed each text.
+
+        Args:
+            texts: The passages to embed.
+
+        Returns:
+            One embedding vector per input text, in the same order.
+        """
         ...
 
 
 def sentence_transformer_embedder(model_name: str = "all-MiniLM-L6-v2") -> Embedder:
-    """The default :class:`Embedder`: a `sentence-transformers` model (optional `triage`
-    extra, lazily loaded so the dependency is needed only when actually triaging)."""
+    """Build the default :class:`Embedder`: a `sentence-transformers` model.
+
+    The model comes from the optional `triage` extra and is loaded lazily, so the dependency
+    is needed only when actually triaging.
+
+    Args:
+        model_name: The sentence-transformers model to load.
+
+    Returns:
+        The embedder.
+    """
 
     class _STEmbedder:
         def __init__(self) -> None:
@@ -67,7 +84,7 @@ def _cosine(a: Sequence[float], b: Sequence[float]) -> float:
     nb = sum(x * x for x in b) ** 0.5
     if na == 0.0 or nb == 0.0:
         return 0.0
-    return dot / (na * nb)
+    return cast(float, dot / (na * nb))
 
 
 def _best_match(vec: Sequence[float], prev_vecs: list[Sequence[float]]) -> tuple[float, int | None]:
@@ -91,7 +108,27 @@ def embedding_triage(
     rewrite_threshold: float = REWRITE_SIM,
     cosmetic_threshold: float = COSMETIC_SIM,
 ) -> list[DiffRecord]:
-    def record(diff_type: DiffType, severity: Severity, evidence: dict) -> DiffRecord:
+    """Rank reworded passages that L1/L2 didn't explain for human review (L3).
+
+    Each changed passage is scored against its closest earlier passage by cosine similarity.
+    A distant rewrite is reported as a `ContentEdit`; a near-identical one is cosmetic and
+    stays quiet.
+
+    Args:
+        prev_text: The earlier normalized text.
+        curr_text: The current normalized text.
+        embedder: The embedder to score with.
+        target_id: The target the texts belong to.
+        detected_at: When the change was detected, RFC 3339 UTC.
+        from_hash: The earlier observation's hash, or None.
+        to_hash: The current observation's hash.
+        rewrite_threshold: Similarity under which a passage counts as rewritten.
+        cosmetic_threshold: Similarity above which an edit is cosmetic.
+
+    Returns:
+        The diff records, one per rewritten passage.
+    """
+    def record(diff_type: DiffType, severity: Severity, evidence: dict[str, Any]) -> DiffRecord:
         return DiffRecord(
             target_id=target_id,
             from_observation_hash=from_hash,

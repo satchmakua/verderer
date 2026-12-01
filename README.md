@@ -150,7 +150,9 @@ neither the source nor Verderer. Runtime state lives in `./verderer-data/` (giti
 |---|---|
 | `python -m verderer observe <id>` | Observe one target now |
 | `pytest` | Run the tests |
-| `ruff check . && mypy src` | Lint + typecheck |
+| `ruff check . && pydoclint src/verderer scripts && mypy src` | Lint, docstrings (Google style, checked against each signature), strict typecheck |
+| `cd rust && cargo clippy --all-targets -- -D warnings` | Lint the trust kernel, docs included (`missing_docs`, `# Errors` sections) |
+| `npm --prefix web run lint` | Every site helper export has TSDoc and a declared return type |
 
 ---
 

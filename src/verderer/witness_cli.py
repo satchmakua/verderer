@@ -27,8 +27,17 @@ USER_AGENT = "VerdererWitness/0.0 (+https://github.com/satchmakua/Verderer) inde
 
 
 def _read(source: str) -> str:
-    """Fetch a checkpoint/proof from a URL or a local path — a witness reads the *published*
-    log, wherever it lives; it never reaches into the operator's ledger."""
+    """Fetch a checkpoint or proof from a URL or a local path.
+
+    A witness reads the *published* log, wherever it lives; it never reaches into the
+    operator's ledger.
+
+    Args:
+        source: A URL or a file path.
+
+    Returns:
+        The text.
+    """
     if source.startswith(("http://", "https://")):
         import httpx  # lazy: a file-based witness needs no HTTP client
 
@@ -39,6 +48,14 @@ def _read(source: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the `verderer-witness` command line: judge one published checkpoint and cosign it if it holds.
+
+    Args:
+        argv: The arguments, without the program name; defaults to `sys.argv[1:]`.
+
+    Returns:
+        0 when it cosigned, 1 when it refused or couldn't fetch what it needed.
+    """
     parser = argparse.ArgumentParser(
         prog="verderer-witness",
         description="An independent witness: verify a Verderer checkpoint extends what you last saw, then cosign it.",

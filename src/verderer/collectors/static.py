@@ -24,9 +24,20 @@ def _utc_now() -> str:
 
 
 def httpx_fetcher(url: str, *, timeout: float = 30.0, headers: Mapping[str, str] | None = None) -> FetchResult:
-    """Plain-HTTP GET with our identifiable UA. ``headers`` carries optional conditional-GET
-    validators (``If-None-Match`` / ``If-Modified-Since``) supplied by the politeness layer;
-    a ``304`` response is returned faithfully (an empty body) for that layer to interpret."""
+    """Plain-HTTP GET with an identifiable user agent: the default :class:`Fetcher`.
+
+    A ``304`` response is returned faithfully (an empty body) for the politeness layer to
+    interpret.
+
+    Args:
+        url: The address to fetch.
+        timeout: Seconds before the request times out.
+        headers: Optional conditional-GET validators (``If-None-Match`` /
+            ``If-Modified-Since``) supplied by the politeness layer.
+
+    Returns:
+        The final URL, status, headers and body.
+    """
     import httpx  # imported lazily so offline tests never need the dependency
 
     request_headers = {"User-Agent": USER_AGENT, **(dict(headers) if headers else {})}
@@ -41,6 +52,15 @@ def httpx_fetcher(url: str, *, timeout: float = 30.0, headers: Mapping[str, str]
 
 
 class StaticCollector:
+    """Attests a page's bytes exactly as the server sent them.
+
+    Args:
+        fetcher: The fetch seam; plain httpx by default.
+
+    Attributes:
+        type: The collector's type, "static".
+        version: The collector's version.
+    """
     type = "static"
     version = "0.1.0"
 
@@ -48,6 +68,14 @@ class StaticCollector:
         self._fetch = fetcher
 
     def collect(self, target: Target) -> Collected:
+        """Fetch a target and attest the response's body and headers.
+
+        Args:
+            target: The target to fetch.
+
+        Returns:
+            The observation, the response body, and a ``response`` capture for the WARC.
+        """
         result = self._fetch(target.url)
         headers_canon = json.dumps(dict(sorted(result.headers.items())), separators=(",", ":")).encode()
         fetched_at = _utc_now()

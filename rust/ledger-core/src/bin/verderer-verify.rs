@@ -1,14 +1,19 @@
 //! `verderer-verify` — the independent verifier.
 //!
-//!   verderer-verify log         --dir D    recompute the whole log vs. its signed checkpoint
-//!   verderer-verify inclusion              (JSON bundle on stdin) verify a record offline
-//!   verderer-verify tiles       --tiles D  (JSON on stdin) reconstruct the proof from tile files
-//!   verderer-verify consistency            (JSON on stdin) prove one checkpoint extends another (M13)
+//! ```text
+//! verderer-verify log         --dir D    recompute the whole log vs. its signed checkpoint
+//! verderer-verify inclusion              (JSON bundle on stdin) verify a record offline
+//! verderer-verify tiles       --tiles D  (JSON on stdin) reconstruct the proof from tile files
+//! verderer-verify consistency            (JSON on stdin) prove one checkpoint extends another (M13)
+//! ```
 //!
 //! The `inclusion` mode takes no directory and contacts no service: it is the offline,
 //! transferable check at the heart of Verderer's value (DESIGN §6.4). stdin JSON:
-//!   {"record_b64": "...", "index": N, "proof": ["<hex>", ...],
-//!    "checkpoint": "<signed note>", "pubkey_hex": "<hex>"}
+//!
+//! ```text
+//! {"record_b64": "...", "index": N, "proof": ["<hex>", ...],
+//!  "checkpoint": "<signed note>", "pubkey_hex": "<hex>"}
+//! ```
 //!
 //! The `tiles` mode (M2c) takes the same JSON **without** `proof`: the inclusion proof
 //! is reconstructed from fetched C2SP tile files alone, each tile authenticated against
