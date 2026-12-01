@@ -216,6 +216,40 @@ on the authorities' word rather than the operator's. An authority is only asked 
 checkpoint has changed, and a timestamp service being down never fails the run — that run's
 proofs simply carry fewer anchors (or none) and say so.
 
+### Keeping the signing key and the ledger safe
+
+Nobody without write access can push to the repository, protected or not; the things worth
+defending against are a stolen login or token, a mistake, and third-party code that runs inside
+the workflow. The workflow covers the last one itself:
+
+- every action is pinned to a full commit SHA, so a re-pointed tag cannot change what runs;
+- the private key is written to disk only for the observe step and cut down to its public half
+  (`scripts/public_key_only.py`) before any package install or site build - later steps only
+  read the signed checkpoint, they never sign;
+- the checkout leaves no push token behind in `.git/config`.
+
+The rest is repository settings, which only the owner can change:
+
+- **`state` branch:** a ruleset that blocks force-pushes and deletion. The ledger is append-only
+  and each run fast-forwards this branch, so the rule costs nothing and stops history being
+  rewritten or wiped with a stolen token.
+- **`main` branch:** block force-pushes and deletion, and require the `check` status to pass
+  before merging. Whatever is on `main` is what the next scheduled run executes with the key.
+- **Actions:** allow only actions pinned to a full commit SHA.
+- Two-factor authentication on the owning account matters more than all of the above.
+
+If the key ever did leak, earlier history stays provable: every checkpoint is timestamped by
+outside authorities and mirrored to independent archives, so a rewritten log would contradict
+copies the holder of the key cannot alter. Rotate the key, publish the new public half, and say so.
+
+### Sources that stop answering
+
+A fetch that fails is retried within the hour, since most failures are transient. After 12
+failures in a row the source is treated as down rather than flaky and is tried on its own
+`interval` instead, so a dead host is not requested four times a day for ever - but a return is
+still caught. A host that was already gone when its watch began has no response to record; the
+site lists those apart, with the date an outside archive last captured them.
+
 ### Alerts
 
 `data/subscriptions.toml` defines three channels, each **off until its destination is set** —

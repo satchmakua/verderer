@@ -1,6 +1,7 @@
 ---
 // One watched source at a glance: its state, what last changed, and when it was last checked.
 import type { Target } from '../lib/record';
+import { lastArchived } from '../lib/archives';
 import { fmtDate, hostOf, lastCheckNote, plural } from '../lib/record';
 import When from './When.astro';
 
@@ -10,6 +11,8 @@ interface Props {
 const { target } = Astro.props;
 const state = target.state;
 const latest = target.observations[target.observations.length - 1];
+// For a source Verderer has never recorded, the last copy an outside archive holds.
+const archived = state.code === 'unreachable' ? lastArchived(target) : null;
 
 // The one line that says what this source's history amounts to.
 function story(): string {
@@ -25,7 +28,7 @@ function story(): string {
     case 'failing':
       return `Stopped answering after ${fmtDate(latest?.fetched_at)}`;
     case 'unreachable':
-      return 'Has never answered';
+      return 'Has not answered since the watch began';
     case 'excluded':
       return 'Not fetched, at the request of the site';
     default:
@@ -47,6 +50,7 @@ function story(): string {
   <div class="lines">
     <span>{story()}</span>
     {state.final_url && <span class="muted">Redirects to {hostOf(state.final_url)}</span>}
+    {archived && <span class="muted">Last archived elsewhere {fmtDate(archived.iso)}</span>}
     <span class="muted">
       {target.monitor?.last_checked ? (
         <>Checked <When iso={target.monitor.last_checked} rel="always" /> — {lastCheckNote(target)}</>
