@@ -10,10 +10,10 @@ record, with downloadable proof bundles, WARCs and offline verification in your 
 ![The Verderer home page: sources watched, changes detected and signed log entries](docs/img/home.png)
 
 Verderer keeps watch on a curated set of important US government environmental pages
-and datasets (22 right now). Every few hours it fetches each one, records what it saw
-in a signed, tamper-evident log, and flags the changes that matter: a definition
-swapped, a threshold edited, a dataset that quietly shifted. Byte-level noise gets
-ignored.
+and datasets (22 right now). About twice a day it re-checks the set (each source on its
+own schedule, from twice a day to weekly), records what it saw in a signed,
+tamper-evident log, and flags the changes that matter: a definition swapped, a
+threshold edited, a dataset that quietly shifted. Byte-level noise gets ignored.
 
 The part I care most about is the **proof bundle**. You can download one for any source
 and verify it **offline**, without trusting the government or me. There's already a
