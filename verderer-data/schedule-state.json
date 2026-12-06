@@ -84,10 +84,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796417471.520733,
-      "last_run": 1796417471.520733,
+      "last_ok": 1796542388.433123,
+      "last_run": 1796542388.433123,
       "last_status": "unchanged",
-      "next_due": 1796505531.3457098,
+      "next_due": 1796625337.67692,
       "target_id": "noaa-co2-trends"
     },
     {
@@ -138,10 +138,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796417474.6627126,
-      "last_run": 1796417474.6627126,
-      "last_status": "unchanged",
-      "next_due": 1796507834.3681953,
+      "last_ok": 1796542388.766742,
+      "last_run": 1796542388.766742,
+      "last_status": "observed",
+      "next_due": 1796621053.086364,
       "target_id": "epa-ghg-inventory"
     },
     {
@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796417475.6648672,
-      "last_run": 1796417475.6648672,
+      "last_ok": 1796542388.9833472,
+      "last_run": 1796542388.9833472,
       "last_status": "observed",
-      "next_due": 1796505965.1899605,
+      "next_due": 1796628035.4605722,
       "target_id": "nasa-climate"
     },
     {
