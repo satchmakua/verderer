@@ -3,64 +3,64 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695196.6065037,
-      "last_run": 1796695196.6065037,
+      "last_ok": 1796754440.6735835,
+      "last_run": 1796754440.6735835,
       "last_status": "observed",
-      "next_due": 1796740399.2803402,
+      "next_due": 1796796612.3795552,
       "target_id": "epa-ghgrp"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796631098.125567,
-      "last_run": 1796631098.125567,
+      "last_ok": 1796754440.8814068,
+      "last_run": 1796754440.8814068,
       "last_status": "unchanged",
-      "next_due": 1796714253.31786,
+      "next_due": 1796845881.0062037,
       "target_id": "epa-ghgrp-data"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695197.7210534,
-      "last_run": 1796695197.7210534,
+      "last_ok": 1796754442.1853325,
+      "last_run": 1796754442.1853325,
       "last_status": "observed",
-      "next_due": 1796740256.9564593,
+      "next_due": 1796793717.7110763,
       "target_id": "epa-drinking-water-mcl"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796631100.5373373,
-      "last_run": 1796631100.5373373,
+      "last_ok": 1796754443.1117506,
+      "last_run": 1796754443.1117506,
       "last_status": "observed",
-      "next_due": 1796718847.7667127,
+      "next_due": 1796842783.8699174,
       "target_id": "epa-glyphosate"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695198.1277006,
-      "last_run": 1796695198.1277006,
+      "last_ok": 1796754443.870327,
+      "last_run": 1796754443.870327,
       "last_status": "unchanged",
-      "next_due": 1796740876.1497805,
+      "next_due": 1796795250.2203143,
       "target_id": "epa-climate-indicators"
     },
     {
-      "consecutive_failures": 448,
+      "consecutive_failures": 449,
       "last_error": "TransientFetchError: https://ejscreen.epa.gov/mapper/: [Errno -2] Name or service not known",
       "last_ok": null,
-      "last_run": 1796090586.4267538,
+      "last_run": 1796754445.1874828,
       "last_status": "error",
-      "next_due": 1796734275.626091,
+      "next_due": 1797321055.387564,
       "target_id": "epa-ejscreen"
     },
     {
-      "consecutive_failures": 448,
+      "consecutive_failures": 449,
       "last_error": "TransientFetchError: https://www.globalchange.gov/: [Errno -5] No address associated with hostname",
       "last_ok": null,
-      "last_run": 1796090590.7246408,
+      "last_run": 1796754456.0197697,
       "last_status": "error",
-      "next_due": 1796753368.7684216,
+      "next_due": 1797399684.5555532,
       "target_id": "usgcrp"
     },
     {
@@ -75,19 +75,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695207.5437117,
-      "last_run": 1796695207.5437117,
+      "last_ok": 1796754461.7987711,
+      "last_run": 1796754461.7987711,
       "last_status": "observed",
-      "next_due": 1796738095.9887576,
+      "next_due": 1796793495.9701746,
       "target_id": "noaa-climate-gov"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796631101.6448383,
-      "last_run": 1796631101.6448383,
+      "last_ok": 1796754462.309432,
+      "last_run": 1796754462.309432,
       "last_status": "unchanged",
-      "next_due": 1796721939.6560338,
+      "next_due": 1796844413.0861287,
       "target_id": "noaa-co2-trends"
     },
     {
@@ -111,37 +111,37 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695210.3430724,
-      "last_run": 1796695210.3430724,
+      "last_ok": 1796754462.6165254,
+      "last_run": 1796754462.6165254,
       "last_status": "observed",
-      "next_due": 1796734545.435041,
+      "next_due": 1796793359.4808736,
       "target_id": "epa-pfas-drinking-water"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695210.5196645,
-      "last_run": 1796695210.5196645,
+      "last_ok": 1796754462.7232568,
+      "last_run": 1796754462.7232568,
       "last_status": "observed",
-      "next_due": 1796735541.3995502,
+      "next_due": 1796795667.9592853,
       "target_id": "epa-naaqs-table"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796695211.6233544,
-      "last_run": 1796695211.6233544,
+      "last_ok": 1796754463.7282119,
+      "last_run": 1796754463.7282119,
       "last_status": "observed",
-      "next_due": 1796740287.0523174,
+      "next_due": 1796796670.1679425,
       "target_id": "epa-endangerment-finding"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796631102.2608702,
-      "last_run": 1796631102.2608702,
+      "last_ok": 1796754464.7415102,
+      "last_run": 1796754464.7415102,
       "last_status": "observed",
-      "next_due": 1796712279.5232947,
+      "next_due": 1796841438.4945598,
       "target_id": "epa-ghg-inventory"
     },
     {
@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1796631103.2485864,
-      "last_run": 1796631103.2485864,
+      "last_ok": 1796754465.7199793,
+      "last_run": 1796754465.7199793,
       "last_status": "observed",
-      "next_due": 1796717625.2089055,
+      "next_due": 1796848731.189208,
       "target_id": "nasa-climate"
     },
     {
