@@ -21,10 +21,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797410061.5683541,
-      "last_run": 1797410061.5683541,
+      "last_ok": 1797486766.8374503,
+      "last_run": 1797486766.8374503,
       "last_status": "unchanged",
-      "next_due": 1797456599.3442783,
+      "next_due": 1797530140.2984622,
       "target_id": "epa-drinking-water-mcl"
     },
     {
@@ -111,10 +111,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797410074.5606554,
-      "last_run": 1797410074.5606554,
+      "last_ok": 1797486767.260658,
+      "last_run": 1797486767.260658,
       "last_status": "unchanged",
-      "next_due": 1797455842.165971,
+      "next_due": 1797526670.3553596,
       "target_id": "epa-pfas-drinking-water"
     },
     {
