@@ -21,19 +21,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797486766.8374503,
-      "last_run": 1797486766.8374503,
-      "last_status": "unchanged",
-      "next_due": 1797530140.2984622,
+      "last_ok": 1797545161.2967675,
+      "last_run": 1797545161.2967675,
+      "last_status": "observed",
+      "next_due": 1797589807.8897061,
       "target_id": "epa-drinking-water-mcl"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455055.243795,
-      "last_run": 1797455055.243795,
-      "last_status": "unchanged",
-      "next_due": 1797533470.2965345,
+      "last_ok": 1797545162.024462,
+      "last_run": 1797545162.024462,
+      "last_status": "observed",
+      "next_due": 1797630662.4078603,
       "target_id": "epa-glyphosate"
     },
     {
@@ -93,28 +93,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455058.5515623,
-      "last_run": 1797455058.5515623,
+      "last_ok": 1797545162.6703124,
+      "last_run": 1797545162.6703124,
       "last_status": "observed",
-      "next_due": 1797543878.687428,
+      "next_due": 1797629592.3609447,
       "target_id": "usda-climate-hubs"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455059.0851755,
-      "last_run": 1797455059.0851755,
+      "last_ok": 1797545163.3000238,
+      "last_run": 1797545163.3000238,
       "last_status": "observed",
-      "next_due": 1797542271.816145,
+      "next_due": 1797639203.1103077,
       "target_id": "fema-nri"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797486767.260658,
-      "last_run": 1797486767.260658,
+      "last_ok": 1797545165.0871053,
+      "last_run": 1797545165.0871053,
       "last_status": "unchanged",
-      "next_due": 1797526670.3553596,
+      "next_due": 1797585525.79198,
       "target_id": "epa-pfas-drinking-water"
     },
     {
@@ -147,28 +147,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455061.258913,
-      "last_run": 1797455061.258913,
+      "last_ok": 1797545165.1628325,
+      "last_run": 1797545165.1628325,
       "last_status": "unchanged",
-      "next_due": 1797541263.448022,
+      "next_due": 1797638260.542774,
       "target_id": "epa-environmental-justice"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455062.1355872,
-      "last_run": 1797455062.1355872,
+      "last_ok": 1797545167.110711,
+      "last_run": 1797545167.110711,
       "last_status": "unchanged",
-      "next_due": 1797534991.4114091,
+      "next_due": 1797623425.0578198,
       "target_id": "noaa-billion-dollar-disasters"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797455062.4472466,
-      "last_run": 1797455062.4472466,
+      "last_ok": 1797545167.8551378,
+      "last_run": 1797545167.8551378,
       "last_status": "unchanged",
-      "next_due": 1797540130.6853378,
+      "next_due": 1797623285.264694,
       "target_id": "cdc-environmental-justice-index"
     },
     {
