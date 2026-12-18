@@ -21,10 +21,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797545161.2967675,
-      "last_run": 1797545161.2967675,
-      "last_status": "observed",
-      "next_due": 1797589807.8897061,
+      "last_ok": 1797597988.8386667,
+      "last_run": 1797597988.8386667,
+      "last_status": "unchanged",
+      "next_due": 1797643193.3531728,
       "target_id": "epa-drinking-water-mcl"
     },
     {
@@ -111,10 +111,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797545165.0871053,
-      "last_run": 1797545165.0871053,
-      "last_status": "unchanged",
-      "next_due": 1797585525.79198,
+      "last_ok": 1797597988.9687486,
+      "last_run": 1797597988.9687486,
+      "last_status": "observed",
+      "next_due": 1797644828.385983,
       "target_id": "epa-pfas-drinking-water"
     },
     {
@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797512701.4910302,
-      "last_run": 1797512701.4910302,
+      "last_ok": 1797597990.0521944,
+      "last_run": 1797597990.0521944,
       "last_status": "observed",
-      "next_due": 1797591376.9870818,
+      "next_due": 1797685458.0622914,
       "target_id": "nasa-climate"
     },
     {
