@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797597990.0521944,
-      "last_run": 1797597990.0521944,
+      "last_ok": 1797699945.204665,
+      "last_run": 1797699945.204665,
       "last_status": "observed",
-      "next_due": 1797685458.0622914,
+      "next_due": 1797790748.8769345,
       "target_id": "nasa-climate"
     },
     {
