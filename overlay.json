@@ -1,0 +1,2883 @@
+{
+  "schema": "verderer.overlay/v1",
+  "generated_at": "2026-12-19T12:09:22Z",
+  "sources": [
+    "wayback"
+  ],
+  "errors": [
+    {
+      "source": "wayback",
+      "url": "https://repository.library.noaa.gov/view/noaa/61592",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "source": "wayback",
+      "url": "https://www.epa.gov/ejscreen",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "source": "wayback",
+      "url": "https://www.noaa.gov/climate",
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "source": "wayback",
+      "url": "https://www.fema.gov/emergency-managers/practitioners/resilience-analysis-and-planning-tool",
+      "error": "[Errno 111] Connection refused"
+    }
+  ],
+  "attested_count": 20,
+  "resource_count": 27,
+  "resources": [
+    {
+      "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+      "target_id": "noaa-co2-trends",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "noaa-co2-trends",
+        "index": 6,
+        "observations": 1,
+        "content_hash": "12208d62bf32ae6cfe4287a84891b32da3404d7d2b5805150c42d7c947ac661ef4d2",
+        "fetched_at": "2026-07-20T14:54:13Z",
+        "bundle": "bundles/6.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20251017193135",
+              "archive_url": "http://web.archive.org/web/20251017193135/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20251023021116",
+              "archive_url": "http://web.archive.org/web/20251023021116/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20251028155643",
+              "archive_url": "http://web.archive.org/web/20251028155643/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20251204052737",
+              "archive_url": "http://web.archive.org/web/20251204052737/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20251213212105",
+              "archive_url": "http://web.archive.org/web/20251213212105/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260105202907",
+              "archive_url": "http://web.archive.org/web/20260105202907/https://www.gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260125020206",
+              "archive_url": "http://web.archive.org/web/20260125020206/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260211222715",
+              "archive_url": "http://web.archive.org/web/20260211222715/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20260411103456",
+              "archive_url": "http://web.archive.org/web/20260411103456/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260414150037",
+              "archive_url": "http://web.archive.org/web/20260414150037/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260422214929",
+              "archive_url": "http://web.archive.org/web/20260422214929/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260423100538",
+              "archive_url": "http://web.archive.org/web/20260423100538/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20260425133009",
+              "archive_url": "http://web.archive.org/web/20260425133009/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260516113553",
+              "archive_url": "http://web.archive.org/web/20260516113553/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260522182955",
+              "archive_url": "http://web.archive.org/web/20260522182955/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260528202415",
+              "archive_url": "http://web.archive.org/web/20260528202415/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260611044728",
+              "archive_url": "http://web.archive.org/web/20260611044728/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261103160019",
+              "archive_url": "http://web.archive.org/web/20261103160019/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261115231355",
+              "archive_url": "http://web.archive.org/web/20261115231355/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210130026",
+              "archive_url": "http://web.archive.org/web/20261210130026/https://gml.noaa.gov/ccgg/trends/data.html",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://repository.library.noaa.gov/view/noaa/61592",
+      "target_id": "nca5-noaa-repository",
+      "attested": true,
+      "lookup_failed": [
+        "wayback"
+      ],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "nca5-noaa-repository",
+        "index": 1075,
+        "observations": 2,
+        "content_hash": "1220e6bab7bc6779b23990321da60e8cfa488013a5d1478b6aa97e4148736448bead",
+        "fetched_at": "2026-12-18T05:23:54Z",
+        "bundle": "bundles/1075.json"
+      },
+      "external": []
+    },
+    {
+      "url": "https://science.nasa.gov/climate-change/",
+      "target_id": "nasa-climate",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "nasa-climate",
+        "index": 1077,
+        "observations": 25,
+        "content_hash": "1220f3120127fa1dffaa53ec952d317da3704cb873e045e35c8dc605859a1af55866",
+        "fetched_at": "2026-12-18T12:46:30Z",
+        "bundle": "bundles/1077.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261214115215",
+              "archive_url": "http://web.archive.org/web/20261214115215/https://science.nasa.gov/climate-change",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261214115215",
+              "archive_url": "http://web.archive.org/web/20261214115215/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261214130941",
+              "archive_url": "http://web.archive.org/web/20261214130941/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261214220727",
+              "archive_url": "http://web.archive.org/web/20261214220727/https://science.nasa.gov/climate-change",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261214220747",
+              "archive_url": "http://web.archive.org/web/20261214220747/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215003646",
+              "archive_url": "http://web.archive.org/web/20261215003646/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215020028",
+              "archive_url": "http://web.archive.org/web/20261215020028/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215021644",
+              "archive_url": "http://web.archive.org/web/20261215021644/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215081442",
+              "archive_url": "http://web.archive.org/web/20261215081442/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215162026",
+              "archive_url": "http://web.archive.org/web/20261215162026/https://science.nasa.gov/climate-change",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261215162156",
+              "archive_url": "http://web.archive.org/web/20261215162156/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216044150",
+              "archive_url": "http://web.archive.org/web/20261216044150/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216050336",
+              "archive_url": "http://web.archive.org/web/20261216050336/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216152733",
+              "archive_url": "http://web.archive.org/web/20261216152733/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217014031",
+              "archive_url": "http://web.archive.org/web/20261217014031/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217035325",
+              "archive_url": "http://web.archive.org/web/20261217035325/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217042336",
+              "archive_url": "http://web.archive.org/web/20261217042336/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217121042",
+              "archive_url": "http://web.archive.org/web/20261217121042/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217180440",
+              "archive_url": "http://web.archive.org/web/20261217180440/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261218054131",
+              "archive_url": "http://web.archive.org/web/20261218054131/https://science.nasa.gov/climate-change/",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+      "target_id": "cdc-environmental-justice-index",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "cdc-environmental-justice-index",
+        "index": 642,
+        "observations": 1,
+        "content_hash": "12203a4d4b6177bf0c348d9516bf72823009bd195903a91c5504d3767170fe524eff",
+        "fetched_at": "2026-11-18T04:42:29Z",
+        "bundle": "bundles/642.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261119015831",
+              "archive_url": "http://web.archive.org/web/20261119015831/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261119020845",
+              "archive_url": "http://web.archive.org/web/20261119020845/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261120070217",
+              "archive_url": "http://web.archive.org/web/20261120070217/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261120073055",
+              "archive_url": "http://web.archive.org/web/20261120073055/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261121013159",
+              "archive_url": "http://web.archive.org/web/20261121013159/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261121014912",
+              "archive_url": "http://web.archive.org/web/20261121014912/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261124011310",
+              "archive_url": "http://web.archive.org/web/20261124011310/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261124013742",
+              "archive_url": "http://web.archive.org/web/20261124013742/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261126014125",
+              "archive_url": "http://web.archive.org/web/20261126014125/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261126014430",
+              "archive_url": "http://web.archive.org/web/20261126014430/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261128013227",
+              "archive_url": "http://web.archive.org/web/20261128013227/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261128015001",
+              "archive_url": "http://web.archive.org/web/20261128015001/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261129005046",
+              "archive_url": "http://web.archive.org/web/20261129005046/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129010537",
+              "archive_url": "http://web.archive.org/web/20261129010537/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201014836",
+              "archive_url": "http://web.archive.org/web/20261201014836/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261201021512",
+              "archive_url": "http://web.archive.org/web/20261201021512/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201104944",
+              "archive_url": "http://web.archive.org/web/20261201104944/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261203015813",
+              "archive_url": "http://web.archive.org/web/20261203015813/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205010308",
+              "archive_url": "http://web.archive.org/web/20261205010308/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217021222",
+              "archive_url": "http://web.archive.org/web/20261217021222/https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.climate.gov/",
+      "target_id": "noaa-climate-gov",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "noaa-climate-gov",
+        "index": 67,
+        "observations": 1,
+        "content_hash": "1220aaa3489920bf668b0f0376de46da82cff37ebb5f542e0d16090ee5c46feaf73f",
+        "fetched_at": "2026-08-03T03:55:50Z",
+        "bundle": "bundles/67.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261210022633",
+              "archive_url": "http://web.archive.org/web/20261210022633/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261210022633",
+              "archive_url": "http://web.archive.org/web/20261210022633/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261211043941",
+              "archive_url": "http://web.archive.org/web/20261211043941/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261211043941",
+              "archive_url": "http://web.archive.org/web/20261211043941/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261211214711",
+              "archive_url": "http://web.archive.org/web/20261211214711/http://www.climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261211214711",
+              "archive_url": "http://web.archive.org/web/20261211214711/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261211214712",
+              "archive_url": "http://web.archive.org/web/20261211214712/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261212015934",
+              "archive_url": "http://web.archive.org/web/20261212015934/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "302"
+            },
+            {
+              "timestamp": "20261213125431",
+              "archive_url": "http://web.archive.org/web/20261213125431/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261213125431",
+              "archive_url": "http://web.archive.org/web/20261213125431/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261213165941",
+              "archive_url": "http://web.archive.org/web/20261213165941/http://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261213165941",
+              "archive_url": "http://web.archive.org/web/20261213165941/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "302"
+            },
+            {
+              "timestamp": "20261214220712",
+              "archive_url": "http://web.archive.org/web/20261214220712/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261214220712",
+              "archive_url": "http://web.archive.org/web/20261214220712/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261215020456",
+              "archive_url": "http://web.archive.org/web/20261215020456/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "302"
+            },
+            {
+              "timestamp": "20261215161940",
+              "archive_url": "http://web.archive.org/web/20261215161940/http://www.climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261215161940",
+              "archive_url": "http://web.archive.org/web/20261215161940/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261216161111",
+              "archive_url": "http://web.archive.org/web/20261216161111/https://climate.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261216161111",
+              "archive_url": "http://web.archive.org/web/20261216161111/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20261217015614",
+              "archive_url": "http://web.archive.org/web/20261217015614/https://www.climate.gov/",
+              "mime": "text/html",
+              "status": "302"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.climatehubs.usda.gov/",
+      "target_id": "usda-climate-hubs",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "usda-climate-hubs",
+        "index": 1082,
+        "observations": 131,
+        "content_hash": "1220eb27e586266f691d90ee5f315f7f531922a977c1b5f685b15cc7415d09ad25c6",
+        "fetched_at": "2026-12-18T21:59:23Z",
+        "bundle": "bundles/1082.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261205015018",
+              "archive_url": "http://web.archive.org/web/20261205015018/https://climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "302"
+            },
+            {
+              "timestamp": "20261207001129",
+              "archive_url": "http://web.archive.org/web/20261207001129/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207173658",
+              "archive_url": "http://web.archive.org/web/20261207173658/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208014234",
+              "archive_url": "http://web.archive.org/web/20261208014234/https://www.climatehubs.usda.gov/",
+              "mime": "unk",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208202304",
+              "archive_url": "http://web.archive.org/web/20261208202304/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261209005346",
+              "archive_url": "http://web.archive.org/web/20261209005346/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261209014906",
+              "archive_url": "http://web.archive.org/web/20261209014906/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210015835",
+              "archive_url": "http://web.archive.org/web/20261210015835/https://www.climatehubs.usda.gov/",
+              "mime": "unk",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210022634",
+              "archive_url": "http://web.archive.org/web/20261210022634/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261211043942",
+              "archive_url": "http://web.archive.org/web/20261211043942/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261211214712",
+              "archive_url": "http://web.archive.org/web/20261211214712/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212015053",
+              "archive_url": "http://web.archive.org/web/20261212015053/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212015338",
+              "archive_url": "http://web.archive.org/web/20261212015338/https://climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "302"
+            },
+            {
+              "timestamp": "20261213125432",
+              "archive_url": "http://web.archive.org/web/20261213125432/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261213180130",
+              "archive_url": "http://web.archive.org/web/20261213180130/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261214220713",
+              "archive_url": "http://web.archive.org/web/20261214220713/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215015034",
+              "archive_url": "http://web.archive.org/web/20261215015034/https://www.climatehubs.usda.gov/",
+              "mime": "unk",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215161941",
+              "archive_url": "http://web.archive.org/web/20261215161941/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216161112",
+              "archive_url": "http://web.archive.org/web/20261216161112/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217013942",
+              "archive_url": "http://web.archive.org/web/20261217013942/https://www.climatehubs.usda.gov/",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+      "target_id": "epa-endangerment-finding",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-endangerment-finding",
+        "index": 1074,
+        "observations": 13,
+        "content_hash": "12201e25f382011374cf6d049f535feb8f5a3253feef48735b916c1f79633e7910a3",
+        "fetched_at": "2026-12-18T05:23:54Z",
+        "bundle": "bundles/1074.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20260716004112",
+              "archive_url": "http://web.archive.org/web/20260716004112/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260731173355",
+              "archive_url": "http://web.archive.org/web/20260731173355/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260815222950",
+              "archive_url": "http://web.archive.org/web/20260815222950/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260819091602",
+              "archive_url": "http://web.archive.org/web/20260819091602/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260831155212",
+              "archive_url": "http://web.archive.org/web/20260831155212/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260902080026",
+              "archive_url": "http://web.archive.org/web/20260902080026/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260907045553",
+              "archive_url": "http://web.archive.org/web/20260907045553/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260915072440",
+              "archive_url": "http://web.archive.org/web/20260915072440/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260915141908",
+              "archive_url": "http://web.archive.org/web/20260915141908/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20260928031533",
+              "archive_url": "http://web.archive.org/web/20260928031533/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261002021423",
+              "archive_url": "http://web.archive.org/web/20261002021423/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261008183037",
+              "archive_url": "http://web.archive.org/web/20261008183037/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261010201758",
+              "archive_url": "http://web.archive.org/web/20261010201758/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261011033931",
+              "archive_url": "http://web.archive.org/web/20261011033931/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261012220600",
+              "archive_url": "http://web.archive.org/web/20261012220600/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261015133701",
+              "archive_url": "http://web.archive.org/web/20261015133701/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261021100255",
+              "archive_url": "http://web.archive.org/web/20261021100255/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261029064256",
+              "archive_url": "http://web.archive.org/web/20261029064256/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104203815",
+              "archive_url": "http://web.archive.org/web/20261104203815/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261113145826",
+              "archive_url": "http://web.archive.org/web/20261113145826/https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/climate-indicators",
+      "target_id": "epa-climate-indicators",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-climate-indicators",
+        "index": 4,
+        "observations": 1,
+        "content_hash": "1220199b876d0191032a3361571d3ee1dcf9ff966d7e67f0d3dee13de3bc01fd6e75",
+        "fetched_at": "2026-07-20T14:51:49Z",
+        "bundle": "bundles/4.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261128025006",
+              "archive_url": "http://web.archive.org/web/20261128025006/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129052623",
+              "archive_url": "http://web.archive.org/web/20261129052623/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129054555",
+              "archive_url": "http://web.archive.org/web/20261129054555/https://www.epa.gov/climate-indicators",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261130230838",
+              "archive_url": "http://web.archive.org/web/20261130230838/https://www.epa.gov/climate-indicators",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261130231045",
+              "archive_url": "http://web.archive.org/web/20261130231045/https://www.epa.gov/climate-indicators",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261201014914",
+              "archive_url": "http://web.archive.org/web/20261201014914/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261201015342",
+              "archive_url": "http://web.archive.org/web/20261201015342/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261202222300",
+              "archive_url": "http://web.archive.org/web/20261202222300/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261205022433",
+              "archive_url": "http://web.archive.org/web/20261205022433/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261205193623",
+              "archive_url": "http://web.archive.org/web/20261205193623/http://www.epa.gov/climate-indicators",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261207223427",
+              "archive_url": "http://web.archive.org/web/20261207223427/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261208021233",
+              "archive_url": "http://web.archive.org/web/20261208021233/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261210003456",
+              "archive_url": "http://web.archive.org/web/20261210003456/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261210015335",
+              "archive_url": "http://web.archive.org/web/20261210015335/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261212015103",
+              "archive_url": "http://web.archive.org/web/20261212015103/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261212022903",
+              "archive_url": "http://web.archive.org/web/20261212022903/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261214005558",
+              "archive_url": "http://web.archive.org/web/20261214005558/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261215015058",
+              "archive_url": "http://web.archive.org/web/20261215015058/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261216224004",
+              "archive_url": "http://web.archive.org/web/20261216224004/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261217013929",
+              "archive_url": "http://web.archive.org/web/20261217013929/https://www.epa.gov/climate-indicators",
+              "mime": "warc/revisit",
+              "status": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+      "target_id": "epa-naaqs-table",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-naaqs-table",
+        "index": 1073,
+        "observations": 14,
+        "content_hash": "1220840f2cd2ebf0350f775acbb01a201f26efc2893a5a68247085a3061f257e41cd",
+        "fetched_at": "2026-12-18T05:23:52Z",
+        "bundle": "bundles/1073.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261016182344",
+              "archive_url": "http://web.archive.org/web/20261016182344/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261026204443",
+              "archive_url": "http://web.archive.org/web/20261026204443/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104061525",
+              "archive_url": "http://web.archive.org/web/20261104061525/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104181154",
+              "archive_url": "http://web.archive.org/web/20261104181154/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261108102521",
+              "archive_url": "http://web.archive.org/web/20261108102521/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261113003324",
+              "archive_url": "http://web.archive.org/web/20261113003324/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261114030930",
+              "archive_url": "http://web.archive.org/web/20261114030930/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261115052443",
+              "archive_url": "http://web.archive.org/web/20261115052443/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261117114522",
+              "archive_url": "http://web.archive.org/web/20261117114522/http://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261118014341",
+              "archive_url": "http://web.archive.org/web/20261118014341/https://www.epa.gov./criteria-air-pollutants/naaqs-table",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261118162015",
+              "archive_url": "http://web.archive.org/web/20261118162015/https://www.epa.gov/criteria-air-pollutants/naaqs-table/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261120122759",
+              "archive_url": "http://web.archive.org/web/20261120122759/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261124085519",
+              "archive_url": "http://web.archive.org/web/20261124085519/http://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261129032744",
+              "archive_url": "http://web.archive.org/web/20261129032744/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261129050236",
+              "archive_url": "http://web.archive.org/web/20261129050236/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261129180214",
+              "archive_url": "http://web.archive.org/web/20261129180214/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207110450",
+              "archive_url": "http://web.archive.org/web/20261207110450/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215074523",
+              "archive_url": "http://web.archive.org/web/20261215074523/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216093304",
+              "archive_url": "http://web.archive.org/web/20261216093304/https://www.epa.gov/criteria-air-pollutants/naaqs-table",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ejscreen",
+      "target_id": "epa-ejscreen-page",
+      "attested": true,
+      "lookup_failed": [
+        "wayback"
+      ],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-ejscreen-page",
+        "index": 841,
+        "observations": 1,
+        "content_hash": "1220199b876d0191032a3361571d3ee1dcf9ff966d7e67f0d3dee13de3bc01fd6e75",
+        "fetched_at": "2026-12-01T02:03:39Z",
+        "bundle": "bundles/841.json"
+      },
+      "external": []
+    },
+    {
+      "url": "https://www.epa.gov/environmentaljustice",
+      "target_id": "epa-environmental-justice",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-environmental-justice",
+        "index": 640,
+        "observations": 1,
+        "content_hash": "1220199b876d0191032a3361571d3ee1dcf9ff966d7e67f0d3dee13de3bc01fd6e75",
+        "fetched_at": "2026-11-18T04:42:28Z",
+        "bundle": "bundles/640.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261129031941",
+              "archive_url": "http://web.archive.org/web/20261129031941/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129033442",
+              "archive_url": "http://web.archive.org/web/20261129033442/https://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261129043502",
+              "archive_url": "http://web.archive.org/web/20261129043502/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129045703",
+              "archive_url": "http://web.archive.org/web/20261129045703/https://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261129070703",
+              "archive_url": "http://web.archive.org/web/20261129070703/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129073414",
+              "archive_url": "http://web.archive.org/web/20261129073414/http://www.epa.gov/environmentaljustice/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261129073415",
+              "archive_url": "http://web.archive.org/web/20261129073415/https://www.epa.gov/environmentaljustice/",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261129184430",
+              "archive_url": "http://web.archive.org/web/20261129184430/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129190209",
+              "archive_url": "http://web.archive.org/web/20261129190209/http://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261129190210",
+              "archive_url": "http://web.archive.org/web/20261129190210/https://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261129194920",
+              "archive_url": "http://web.archive.org/web/20261129194920/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261129200526",
+              "archive_url": "http://web.archive.org/web/20261129200526/http://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261201021737",
+              "archive_url": "http://web.archive.org/web/20261201021737/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261201023703",
+              "archive_url": "http://web.archive.org/web/20261201023703/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261201105048",
+              "archive_url": "http://web.archive.org/web/20261201105048/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261210022259",
+              "archive_url": "http://web.archive.org/web/20261210022259/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261210151206",
+              "archive_url": "http://web.archive.org/web/20261210151206/https://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261215015422",
+              "archive_url": "http://web.archive.org/web/20261215015422/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261215114016",
+              "archive_url": "http://web.archive.org/web/20261215114016/https://www.epa.gov/environmentaljustice",
+              "mime": "text/html",
+              "status": "404"
+            },
+            {
+              "timestamp": "20261217022208",
+              "archive_url": "http://web.archive.org/web/20261217022208/https://www.epa.gov/environmentaljustice",
+              "mime": "warc/revisit",
+              "status": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+      "target_id": "epa-ghg-inventory",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-ghg-inventory",
+        "index": 1083,
+        "observations": 14,
+        "content_hash": "12201785c55549ea58e424f1f77771d62e2b6de8055e0bb213bdf8708ae55f88d928",
+        "fetched_at": "2026-12-18T21:59:25Z",
+        "bundle": "bundles/1083.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261130053102",
+              "archive_url": "http://web.archive.org/web/20261130053102/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261130115715",
+              "archive_url": "http://web.archive.org/web/20261130115715/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261130150236",
+              "archive_url": "http://web.archive.org/web/20261130150236/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261130180223",
+              "archive_url": "http://web.archive.org/web/20261130180223/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261130212658",
+              "archive_url": "http://web.archive.org/web/20261130212658/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201005150",
+              "archive_url": "http://web.archive.org/web/20261201005150/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201021742",
+              "archive_url": "http://web.archive.org/web/20261201021742/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201022739",
+              "archive_url": "http://web.archive.org/web/20261201022739/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201073034",
+              "archive_url": "http://web.archive.org/web/20261201073034/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201105130",
+              "archive_url": "http://web.archive.org/web/20261201105130/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203021805",
+              "archive_url": "http://web.archive.org/web/20261203021805/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205013926",
+              "archive_url": "http://web.archive.org/web/20261205013926/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208014857",
+              "archive_url": "http://web.archive.org/web/20261208014857/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208024246",
+              "archive_url": "http://web.archive.org/web/20261208024246/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208142314",
+              "archive_url": "http://web.archive.org/web/20261208142314/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208231939",
+              "archive_url": "http://web.archive.org/web/20261208231939/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261209120950",
+              "archive_url": "http://web.archive.org/web/20261209120950/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261212021151",
+              "archive_url": "http://web.archive.org/web/20261212021151/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217021408",
+              "archive_url": "http://web.archive.org/web/20261217021408/https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ghgreporting",
+      "target_id": "epa-ghgrp",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-ghgrp",
+        "index": 1071,
+        "observations": 49,
+        "content_hash": "1220f20e2bc287976fec60a8a8de239cc6a5263580424ad9a1cc5e9f88291ee27b79",
+        "fetched_at": "2026-12-18T05:23:49Z",
+        "bundle": "bundles/1071.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261202105919",
+              "archive_url": "http://web.archive.org/web/20261202105919/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261202164120",
+              "archive_url": "http://web.archive.org/web/20261202164120/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203030534",
+              "archive_url": "http://web.archive.org/web/20261203030534/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203115847",
+              "archive_url": "http://web.archive.org/web/20261203115847/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203204136",
+              "archive_url": "http://web.archive.org/web/20261203204136/https://epa.gov/ghgreporting/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261205024450",
+              "archive_url": "http://web.archive.org/web/20261205024450/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205190950",
+              "archive_url": "http://web.archive.org/web/20261205190950/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261206074029",
+              "archive_url": "http://web.archive.org/web/20261206074029/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207022507",
+              "archive_url": "http://web.archive.org/web/20261207022507/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208021311",
+              "archive_url": "http://web.archive.org/web/20261208021311/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208125724",
+              "archive_url": "http://web.archive.org/web/20261208125724/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210022214",
+              "archive_url": "http://web.archive.org/web/20261210022214/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210034428",
+              "archive_url": "http://web.archive.org/web/20261210034428/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212020332",
+              "archive_url": "http://web.archive.org/web/20261212020332/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212085207",
+              "archive_url": "http://web.archive.org/web/20261212085207/https://www.epa.gov/ghgreporting",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261215015107",
+              "archive_url": "http://web.archive.org/web/20261215015107/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215055837",
+              "archive_url": "http://web.archive.org/web/20261215055837/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216054836",
+              "archive_url": "http://web.archive.org/web/20261216054836/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217023912",
+              "archive_url": "http://web.archive.org/web/20261217023912/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217082146",
+              "archive_url": "http://web.archive.org/web/20261217082146/https://www.epa.gov/ghgreporting",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "target_id": "epa-drinking-water-mcl",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-drinking-water-mcl",
+        "index": 1067,
+        "observations": 42,
+        "content_hash": "122031c45a26b2cc7798862b6a9c5a765852ddd4a8b0b36471c058843d90823432c3",
+        "fetched_at": "2026-12-17T22:06:01Z",
+        "bundle": "bundles/1067.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261130180237",
+              "archive_url": "http://web.archive.org/web/20261130180237/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261130212701",
+              "archive_url": "http://web.archive.org/web/20261130212701/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201005203",
+              "archive_url": "http://web.archive.org/web/20261201005203/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201015006",
+              "archive_url": "http://web.archive.org/web/20261201015006/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201020146",
+              "archive_url": "http://web.archive.org/web/20261201020146/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201102332",
+              "archive_url": "http://web.archive.org/web/20261201102332/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201105108",
+              "archive_url": "http://web.archive.org/web/20261201105108/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261202230751",
+              "archive_url": "http://web.archive.org/web/20261202230751/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203023705",
+              "archive_url": "http://web.archive.org/web/20261203023705/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203090046",
+              "archive_url": "http://web.archive.org/web/20261203090046/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203223640",
+              "archive_url": "http://web.archive.org/web/20261203223640/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205021039",
+              "archive_url": "http://web.archive.org/web/20261205021039/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205022457",
+              "archive_url": "http://web.archive.org/web/20261205022457/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205043635",
+              "archive_url": "http://web.archive.org/web/20261205043635/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208022051",
+              "archive_url": "http://web.archive.org/web/20261208022051/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208140352",
+              "archive_url": "http://web.archive.org/web/20261208140352/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261214161650",
+              "archive_url": "http://web.archive.org/web/20261214161650/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261214171613",
+              "archive_url": "http://web.archive.org/web/20261214171613/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217014227",
+              "archive_url": "http://web.archive.org/web/20261217014227/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217215612",
+              "archive_url": "http://web.archive.org/web/20261217215612/https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+      "target_id": "epa-glyphosate",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-glyphosate",
+        "index": 1068,
+        "observations": 36,
+        "content_hash": "1220cee5f6f3bb3075bddc60dbe61d8fe70d30fdd3319d3598c2bcd5e1d5a782cee2",
+        "fetched_at": "2026-12-17T22:06:02Z",
+        "bundle": "bundles/1068.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261103231051",
+              "archive_url": "http://web.archive.org/web/20261103231051/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104061717",
+              "archive_url": "http://web.archive.org/web/20261104061717/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104145604",
+              "archive_url": "http://web.archive.org/web/20261104145604/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104163838",
+              "archive_url": "http://web.archive.org/web/20261104163838/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261104211431",
+              "archive_url": "http://web.archive.org/web/20261104211431/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261105163556",
+              "archive_url": "http://web.archive.org/web/20261105163556/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261105223042",
+              "archive_url": "http://web.archive.org/web/20261105223042/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261107004045",
+              "archive_url": "http://web.archive.org/web/20261107004045/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261110034814",
+              "archive_url": "http://web.archive.org/web/20261110034814/https://www.epa.gov./ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261113143739",
+              "archive_url": "http://web.archive.org/web/20261113143739/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261114130625",
+              "archive_url": "http://web.archive.org/web/20261114130625/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261114165006",
+              "archive_url": "http://web.archive.org/web/20261114165006/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261117141256",
+              "archive_url": "http://web.archive.org/web/20261117141256/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261118152452",
+              "archive_url": "http://web.archive.org/web/20261118152452/http://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261128224453",
+              "archive_url": "http://web.archive.org/web/20261128224453/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261206234048",
+              "archive_url": "http://web.archive.org/web/20261206234048/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208160905",
+              "archive_url": "http://web.archive.org/web/20261208160905/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215090010",
+              "archive_url": "http://web.archive.org/web/20261215090010/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217154651",
+              "archive_url": "http://web.archive.org/web/20261217154651/https://www.epa.gov/ingredients-used-pesticide-products/glyphosate",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+      "target_id": "epa-pfas-drinking-water",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-pfas-drinking-water",
+        "index": 1076,
+        "observations": 14,
+        "content_hash": "1220c5b04e9fe7cd3d601bc3ead768a7b49af685dc5fddbd524db7143ca7db1830c0",
+        "fetched_at": "2026-12-18T12:46:29Z",
+        "bundle": "bundles/1076.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261201105225",
+              "archive_url": "http://web.archive.org/web/20261201105225/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261202051558",
+              "archive_url": "http://web.archive.org/web/20261202051558/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203020145",
+              "archive_url": "http://web.archive.org/web/20261203020145/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261203025335",
+              "archive_url": "http://web.archive.org/web/20261203025335/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205013836",
+              "archive_url": "http://web.archive.org/web/20261205013836/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205205958",
+              "archive_url": "http://web.archive.org/web/20261205205958/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261206065159",
+              "archive_url": "http://web.archive.org/web/20261206065159/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207152321",
+              "archive_url": "http://web.archive.org/web/20261207152321/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208014810",
+              "archive_url": "http://web.archive.org/web/20261208014810/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208032345",
+              "archive_url": "http://web.archive.org/web/20261208032345/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210015638",
+              "archive_url": "http://web.archive.org/web/20261210015638/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210221409",
+              "archive_url": "http://web.archive.org/web/20261210221409/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212022840",
+              "archive_url": "http://web.archive.org/web/20261212022840/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212050923",
+              "archive_url": "http://web.archive.org/web/20261212050923/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261215015043",
+              "archive_url": "http://web.archive.org/web/20261215015043/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261215083114",
+              "archive_url": "http://web.archive.org/web/20261215083114/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261216030251",
+              "archive_url": "http://web.archive.org/web/20261216030251/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217021933",
+              "archive_url": "http://web.archive.org/web/20261217021933/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217024415",
+              "archive_url": "http://web.archive.org/web/20261217024415/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217141612",
+              "archive_url": "http://web.archive.org/web/20261217141612/https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+      "target_id": "epa-ghgrp-data",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "epa-ghgrp-data",
+        "index": 1,
+        "observations": 1,
+        "content_hash": "1220895349c8008b7962dba68659c8187cec6b340d68be84ccb3f0e7fb6037bf8345",
+        "fetched_at": "2026-07-20T14:51:47Z",
+        "bundle": "bundles/1.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20250522170456",
+              "archive_url": "http://web.archive.org/web/20250522170456/https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+              "mime": "application/zip",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250530144714",
+              "archive_url": "http://web.archive.org/web/20250530144714/http://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261209041726",
+              "archive_url": "http://web.archive.org/web/20261209041726/https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+              "mime": "application/zip",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.fema.gov/emergency-managers/practitioners/resilience-analysis-and-planning-tool",
+      "target_id": "fema-nri",
+      "attested": true,
+      "lookup_failed": [
+        "wayback"
+      ],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "fema-nri",
+        "index": 1084,
+        "observations": 127,
+        "content_hash": "12207e3619f0b77f13fe65f10d470cfe5c64117b5dacfb00bd72f2ccc061281caa38",
+        "fetched_at": "2026-12-19T05:12:45Z",
+        "bundle": "bundles/1084.json"
+      },
+      "external": []
+    },
+    {
+      "url": "https://www.ncei.noaa.gov/access/billions/",
+      "target_id": "noaa-billion-dollar-disasters",
+      "attested": true,
+      "lookup_failed": [],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "noaa-billion-dollar-disasters",
+        "index": 641,
+        "observations": 1,
+        "content_hash": "12203aa14f49ab9de1525740ad3337ec1486f83f45ef38152012759b354548f1f4e4",
+        "fetched_at": "2026-11-18T04:42:29Z",
+        "bundle": "bundles/641.json"
+      },
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261130235327",
+              "archive_url": "http://web.archive.org/web/20261130235327/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261201015244",
+              "archive_url": "http://web.archive.org/web/20261201015244/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "503"
+            },
+            {
+              "timestamp": "20261201020827",
+              "archive_url": "http://web.archive.org/web/20261201020827/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261201141014",
+              "archive_url": "http://web.archive.org/web/20261201141014/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "503"
+            },
+            {
+              "timestamp": "20261202210349",
+              "archive_url": "http://web.archive.org/web/20261202210349/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20261205015514",
+              "archive_url": "http://web.archive.org/web/20261205015514/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261205185656",
+              "archive_url": "http://web.archive.org/web/20261205185656/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261206194900",
+              "archive_url": "http://web.archive.org/web/20261206194900/https://www.ncei.noaa.gov/access/billions",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261206194901",
+              "archive_url": "http://web.archive.org/web/20261206194901/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207073423",
+              "archive_url": "http://web.archive.org/web/20261207073423/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207212753",
+              "archive_url": "http://web.archive.org/web/20261207212753/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261207225816",
+              "archive_url": "http://web.archive.org/web/20261207225816/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208091253",
+              "archive_url": "http://web.archive.org/web/20261208091253/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261208140055",
+              "archive_url": "http://web.archive.org/web/20261208140055/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261209045636",
+              "archive_url": "http://web.archive.org/web/20261209045636/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261210210125",
+              "archive_url": "http://web.archive.org/web/20261210210125/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212010628",
+              "archive_url": "http://web.archive.org/web/20261212010628/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212014453",
+              "archive_url": "http://web.archive.org/web/20261212014453/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261212171428",
+              "archive_url": "http://web.archive.org/web/20261212171428/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20261217014924",
+              "archive_url": "http://web.archive.org/web/20261217014924/https://www.ncei.noaa.gov/access/billions/",
+              "mime": "text/html",
+              "status": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.noaa.gov/climate",
+      "target_id": "noaa-climate-gov",
+      "attested": true,
+      "lookup_failed": [
+        "wayback"
+      ],
+      "badge": "verderer-attested",
+      "verderer": {
+        "target_id": "noaa-climate-gov",
+        "index": 1085,
+        "observations": 218,
+        "content_hash": "122022384f48b82e5af7ba8487f46e2310708509c9fb43b101a138994bb986f07d5f",
+        "fetched_at": "2026-12-19T12:07:59Z",
+        "bundle": "bundles/1085.json"
+      },
+      "external": []
+    },
+    {
+      "url": "http://globalchange.gov/",
+      "target_id": "usgcrp",
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20250629002236",
+              "archive_url": "http://web.archive.org/web/20250629002236/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250629002237",
+              "archive_url": "http://web.archive.org/web/20250629002237/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629002530",
+              "archive_url": "http://web.archive.org/web/20250629002530/https://www.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629054319",
+              "archive_url": "http://web.archive.org/web/20250629054319/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250629090835",
+              "archive_url": "http://web.archive.org/web/20250629090835/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629121222",
+              "archive_url": "http://web.archive.org/web/20250629121222/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20250629170754",
+              "archive_url": "http://web.archive.org/web/20250629170754/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250629170856",
+              "archive_url": "http://web.archive.org/web/20250629170856/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630022533",
+              "archive_url": "http://web.archive.org/web/20250630022533/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20250630022616",
+              "archive_url": "http://web.archive.org/web/20250630022616/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630022813",
+              "archive_url": "http://web.archive.org/web/20250630022813/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630023818",
+              "archive_url": "http://web.archive.org/web/20250630023818/https://www.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630025808",
+              "archive_url": "http://web.archive.org/web/20250630025808/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630025838",
+              "archive_url": "http://web.archive.org/web/20250630025838/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250630030037",
+              "archive_url": "http://web.archive.org/web/20250630030037/https://www.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630030510",
+              "archive_url": "http://web.archive.org/web/20250630030510/http://www.globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250630032809",
+              "archive_url": "http://web.archive.org/web/20250630032809/https://globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630043543",
+              "archive_url": "http://web.archive.org/web/20250630043543/https://www.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630050915",
+              "archive_url": "http://web.archive.org/web/20250630050915/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "403"
+            },
+            {
+              "timestamp": "20250630172322",
+              "archive_url": "http://web.archive.org/web/20250630172322/http://globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://ejscreen.epa.gov/mapper",
+      "target_id": "epa-ejscreen",
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20250118125507",
+              "archive_url": "http://web.archive.org/web/20250118125507/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250119215816",
+              "archive_url": "http://web.archive.org/web/20250119215816/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250120213703",
+              "archive_url": "http://web.archive.org/web/20250120213703/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250120213903",
+              "archive_url": "http://web.archive.org/web/20250120213903/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250121223417",
+              "archive_url": "http://web.archive.org/web/20250121223417/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250122220213",
+              "archive_url": "http://web.archive.org/web/20250122220213/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250123034216",
+              "archive_url": "http://web.archive.org/web/20250123034216/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250123082802",
+              "archive_url": "http://web.archive.org/web/20250123082802/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250123104245",
+              "archive_url": "http://web.archive.org/web/20250123104245/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250123161056",
+              "archive_url": "http://web.archive.org/web/20250123161056/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250123203934",
+              "archive_url": "http://web.archive.org/web/20250123203934/https://ejscreen.epa.gov/mapper/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250123214649",
+              "archive_url": "http://web.archive.org/web/20250123214649/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250131224732",
+              "archive_url": "http://web.archive.org/web/20250131224732/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250201025753",
+              "archive_url": "http://web.archive.org/web/20250201025753/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250201173705",
+              "archive_url": "http://web.archive.org/web/20250201173705/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250201201633",
+              "archive_url": "http://web.archive.org/web/20250201201633/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250202055022",
+              "archive_url": "http://web.archive.org/web/20250202055022/https://ejscreen.epa.gov/mapper/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250202234950",
+              "archive_url": "http://web.archive.org/web/20250202234950/https://ejscreen.epa.gov/mapper",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250204091320",
+              "archive_url": "http://web.archive.org/web/20250204091320/https://ejscreen.epa.gov/mapper/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250205205645",
+              "archive_url": "http://web.archive.org/web/20250205205645/https://ejscreen.epa.gov/mapper/",
+              "mime": "warc/revisit",
+              "status": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://hazards.fema.gov/nri/",
+      "target_id": "fema-nri",
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261112002053",
+              "archive_url": "http://web.archive.org/web/20261112002053/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261112021756",
+              "archive_url": "http://web.archive.org/web/20261112021756/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261113151418",
+              "archive_url": "http://web.archive.org/web/20261113151418/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261114021708",
+              "archive_url": "http://web.archive.org/web/20261114021708/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261117011920",
+              "archive_url": "http://web.archive.org/web/20261117011920/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261117014409",
+              "archive_url": "http://web.archive.org/web/20261117014409/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261118161710",
+              "archive_url": "http://web.archive.org/web/20261118161710/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261119015023",
+              "archive_url": "http://web.archive.org/web/20261119015023/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261121003009",
+              "archive_url": "http://web.archive.org/web/20261121003009/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261121014247",
+              "archive_url": "http://web.archive.org/web/20261121014247/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261123235625",
+              "archive_url": "http://web.archive.org/web/20261123235625/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261124020225",
+              "archive_url": "http://web.archive.org/web/20261124020225/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261125151549",
+              "archive_url": "http://web.archive.org/web/20261125151549/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261126020503",
+              "archive_url": "http://web.archive.org/web/20261126020503/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261127210942",
+              "archive_url": "http://web.archive.org/web/20261127210942/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261128020630",
+              "archive_url": "http://web.archive.org/web/20261128020630/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261130195958",
+              "archive_url": "http://web.archive.org/web/20261130195958/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261201020852",
+              "archive_url": "http://web.archive.org/web/20261201020852/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261201063218",
+              "archive_url": "http://web.archive.org/web/20261201063218/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20261217021304",
+              "archive_url": "http://web.archive.org/web/20261217021304/https://hazards.fema.gov/nri/",
+              "mime": "text/html",
+              "status": "301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://nca2023.globalchange.gov/",
+      "target_id": "nca5",
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20250629214809",
+              "archive_url": "http://web.archive.org/web/20250629214809/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629214812",
+              "archive_url": "http://web.archive.org/web/20250629214812/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629214818",
+              "archive_url": "http://web.archive.org/web/20250629214818/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629214823",
+              "archive_url": "http://web.archive.org/web/20250629214823/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629215108",
+              "archive_url": "http://web.archive.org/web/20250629215108/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629215211",
+              "archive_url": "http://web.archive.org/web/20250629215211/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629215402",
+              "archive_url": "http://web.archive.org/web/20250629215402/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629215415",
+              "archive_url": "http://web.archive.org/web/20250629215415/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629215419",
+              "archive_url": "http://web.archive.org/web/20250629215419/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629215420",
+              "archive_url": "http://web.archive.org/web/20250629215420/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629220454",
+              "archive_url": "http://web.archive.org/web/20250629220454/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250629221818",
+              "archive_url": "http://web.archive.org/web/20250629221818/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629222237",
+              "archive_url": "http://web.archive.org/web/20250629222237/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250629225621",
+              "archive_url": "http://web.archive.org/web/20250629225621/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250630022822",
+              "archive_url": "http://web.archive.org/web/20250630022822/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630023729",
+              "archive_url": "http://web.archive.org/web/20250630023729/http://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250630025844",
+              "archive_url": "http://web.archive.org/web/20250630025844/https://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "200"
+            },
+            {
+              "timestamp": "20250630035401",
+              "archive_url": "http://web.archive.org/web/20250630035401/http://nca2023.globalchange.gov/",
+              "mime": "text/html",
+              "status": "301"
+            },
+            {
+              "timestamp": "20250630040138",
+              "archive_url": "http://web.archive.org/web/20250630040138/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            },
+            {
+              "timestamp": "20250630055042",
+              "archive_url": "http://web.archive.org/web/20250630055042/https://nca2023.globalchange.gov/",
+              "mime": "warc/revisit",
+              "status": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/Criteria-Air-Pollutants/Naaqs-Table",
+      "target_id": null,
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261117234644",
+              "archive_url": "http://web.archive.org/web/20261117234644/https://www.epa.gov/Criteria-Air-Pollutants/Naaqs-Table",
+              "mime": "text/html",
+              "status": "301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/Ghgemissions/Inventory-Us-Greenhouse-Gas-Emissions-and-Sinks",
+      "target_id": null,
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261203125513",
+              "archive_url": "http://web.archive.org/web/20261203125513/https://www.epa.gov/Ghgemissions/Inventory-Us-Greenhouse-Gas-Emissions-and-Sinks",
+              "mime": "text/html",
+              "status": "301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/ingredients-used-pesticide-products/Glyphosate",
+      "target_id": null,
+      "attested": false,
+      "lookup_failed": [],
+      "badge": null,
+      "verderer": null,
+      "external": [
+        {
+          "source": "wayback",
+          "limit": 20,
+          "captures": [
+            {
+              "timestamp": "20261119053302",
+              "archive_url": "http://web.archive.org/web/20261119053302/https://www.epa.gov/ingredients-used-pesticide-products/Glyphosate",
+              "mime": "text/html",
+              "status": "301"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
