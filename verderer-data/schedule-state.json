@@ -3,10 +3,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797682076.693559,
-      "last_run": 1797682076.693559,
+      "last_ok": 1797742851.889657,
+      "last_run": 1797742851.889657,
       "last_status": "unchanged",
-      "next_due": 1797726825.2961528,
+      "next_due": 1797787797.538076,
       "target_id": "epa-ghgrp"
     },
     {
@@ -30,19 +30,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797631160.663232,
-      "last_run": 1797631160.663232,
+      "last_ok": 1797742852.0220997,
+      "last_run": 1797742852.0220997,
       "last_status": "unchanged",
-      "next_due": 1797724088.1376731,
+      "next_due": 1797831420.6745172,
       "target_id": "epa-glyphosate"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797682078.2182322,
-      "last_run": 1797682078.2182322,
+      "last_ok": 1797742853.0369794,
+      "last_run": 1797742853.0369794,
       "last_status": "unchanged",
-      "next_due": 1797727118.7246933,
+      "next_due": 1797786561.124869,
       "target_id": "epa-climate-indicators"
     },
     {
@@ -75,10 +75,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797682079.2324388,
-      "last_run": 1797682079.2324388,
+      "last_ok": 1797742854.4330647,
+      "last_run": 1797742854.4330647,
       "last_status": "observed",
-      "next_due": 1797726081.8567452,
+      "next_due": 1797784758.1915917,
       "target_id": "noaa-climate-gov"
     },
     {
@@ -93,10 +93,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797631163.0429559,
-      "last_run": 1797631163.0429559,
+      "last_ok": 1797742854.83631,
+      "last_run": 1797742854.83631,
       "last_status": "observed",
-      "next_due": 1797720332.8262355,
+      "next_due": 1797833813.8545396,
       "target_id": "usda-climate-hubs"
     },
     {
@@ -120,19 +120,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797682080.3470323,
-      "last_run": 1797682080.3470323,
+      "last_ok": 1797742855.538208,
+      "last_run": 1797742855.538208,
       "last_status": "unchanged",
-      "next_due": 1797727168.4645529,
+      "next_due": 1797783928.543206,
       "target_id": "epa-naaqs-table"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797682080.3923466,
-      "last_run": 1797682080.3923466,
+      "last_ok": 1797742855.584133,
+      "last_run": 1797742855.584133,
       "last_status": "unchanged",
-      "next_due": 1797726448.9260304,
+      "next_due": 1797786582.0492108,
       "target_id": "epa-endangerment-finding"
     },
     {
@@ -156,19 +156,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797631165.9456084,
-      "last_run": 1797631165.9456084,
+      "last_ok": 1797742856.5915458,
+      "last_run": 1797742856.5915458,
       "last_status": "unchanged",
-      "next_due": 1797725393.3343503,
+      "next_due": 1797829219.594241,
       "target_id": "noaa-billion-dollar-disasters"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797631166.6293366,
-      "last_run": 1797631166.6293366,
+      "last_ok": 1797742857.4390423,
+      "last_run": 1797742857.4390423,
       "last_status": "unchanged",
-      "next_due": 1797723667.903389,
+      "next_due": 1797828905.1432016,
       "target_id": "cdc-environmental-justice-index"
     },
     {
@@ -183,10 +183,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797657167.9078174,
-      "last_run": 1797657167.9078174,
+      "last_ok": 1797742858.4632366,
+      "last_run": 1797742858.4632366,
       "last_status": "unchanged",
-      "next_due": 1797736224.2208235,
+      "next_due": 1797830409.645647,
       "target_id": "nca5-noaa-repository"
     },
     {
