@@ -1,8 +1,8 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1797654348\"",
-      "last_modified": "Sat, 19 Dec 2026 04:25:48 GMT"
+      "etag": "\"1797769006\"",
+      "last_modified": "Sun, 20 Dec 2026 12:16:46 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
       "etag": "\"1797739521-gzip\"",
@@ -34,16 +34,16 @@
       "last_modified": "Sat, 19 Dec 2026 06:34:57 GMT"
     },
     "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations": {
-      "etag": "W/\"1797662043\"",
-      "last_modified": "Sat, 19 Dec 2026 06:34:03 GMT"
+      "etag": "W/\"1797743156\"",
+      "last_modified": "Sun, 20 Dec 2026 05:05:56 GMT"
     },
     "https://www.epa.gov/ingredients-used-pesticide-products/glyphosate": {
       "etag": "W/\"1797662856\"",
       "last_modified": "Sat, 19 Dec 2026 06:47:36 GMT"
     },
     "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas": {
-      "etag": "W/\"1797663202\"",
-      "last_modified": "Sat, 19 Dec 2026 06:53:22 GMT"
+      "etag": "W/\"1797743360\"",
+      "last_modified": "Sun, 20 Dec 2026 05:09:20 GMT"
     },
     "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip": {
       "last_modified": "Tue, 15 Oct 2024 14:42:16 GMT"

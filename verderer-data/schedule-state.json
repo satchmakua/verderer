@@ -21,10 +21,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797715108.8044438,
-      "last_run": 1797715108.8044438,
+      "last_ok": 1797769005.9260304,
+      "last_run": 1797769005.9260304,
       "last_status": "unchanged",
-      "next_due": 1797762225.0573401,
+      "next_due": 1797811204.0952654,
       "target_id": "epa-drinking-water-mcl"
     },
     {
@@ -102,19 +102,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797657165.597255,
-      "last_run": 1797657165.597255,
+      "last_ok": 1797769006.1593833,
+      "last_run": 1797769006.1593833,
       "last_status": "observed",
-      "next_due": 1797743286.6209495,
+      "next_due": 1797851934.1200607,
       "target_id": "fema-nri"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797715109.0293632,
-      "last_run": 1797715109.0293632,
+      "last_ok": 1797769015.7698238,
+      "last_run": 1797769015.7698238,
       "last_status": "unchanged",
-      "next_due": 1797761384.77412,
+      "next_due": 1797812924.4867182,
       "target_id": "epa-pfas-drinking-water"
     },
     {
@@ -147,10 +147,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797657166.5992448,
-      "last_run": 1797657166.5992448,
+      "last_ok": 1797769015.8240004,
+      "last_run": 1797769015.8240004,
       "last_status": "unchanged",
-      "next_due": 1797748791.4946876,
+      "next_due": 1797855805.8774767,
       "target_id": "epa-environmental-justice"
     },
     {
@@ -192,10 +192,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797657168.1737657,
-      "last_run": 1797657168.1737657,
+      "last_ok": 1797769017.1571822,
+      "last_run": 1797769017.1571822,
       "last_status": "unchanged",
-      "next_due": 1797749979.5021179,
+      "next_due": 1797847950.5863366,
       "target_id": "epa-ejscreen-page"
     }
   ]
