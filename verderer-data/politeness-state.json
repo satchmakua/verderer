@@ -1,12 +1,12 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1797769006\"",
-      "last_modified": "Sun, 20 Dec 2026 12:16:46 GMT"
+      "etag": "\"1797860710\"",
+      "last_modified": "Mon, 21 Dec 2026 13:45:10 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
-      "etag": "\"1797739521-gzip\"",
-      "last_modified": "Sun, 20 Dec 2026 04:05:21 GMT"
+      "etag": "\"1797865617-gzip\"",
+      "last_modified": "Mon, 21 Dec 2026 15:06:57 GMT"
     },
     "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a": {
       "etag": "W/\"1797830841\"",
@@ -30,8 +30,8 @@
       "last_modified": "Sun, 20 Dec 2026 16:02:06 GMT"
     },
     "https://www.epa.gov/ghgreporting": {
-      "etag": "W/\"1797782706\"",
-      "last_modified": "Sun, 20 Dec 2026 16:05:06 GMT"
+      "etag": "W/\"1797862012\"",
+      "last_modified": "Mon, 21 Dec 2026 14:06:52 GMT"
     },
     "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations": {
       "etag": "W/\"1797811593\"",
