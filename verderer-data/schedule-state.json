@@ -93,19 +93,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797866501.9282198,
-      "last_run": 1797866501.9282198,
+      "last_ok": 1797980825.6280963,
+      "last_run": 1797980825.6280963,
       "last_status": "observed",
-      "next_due": 1797954850.3290145,
+      "next_due": 1798068995.2751095,
       "target_id": "usda-climate-hubs"
     },
     {
-      "consecutive_failures": 0,
-      "last_error": "",
+      "consecutive_failures": 1,
+      "last_error": "TransientFetchError: https://hazards.fema.gov/nri/: [Errno 104] Connection reset by peer",
       "last_ok": 1797866502.5919886,
-      "last_run": 1797866502.5919886,
-      "last_status": "observed",
-      "next_due": 1797953377.3177958,
+      "last_run": 1797980826.5764768,
+      "last_status": "error",
+      "next_due": 1797981126.5764768,
       "target_id": "fema-nri"
     },
     {
@@ -147,10 +147,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797866507.2992952,
-      "last_run": 1797866507.2992952,
+      "last_ok": 1797980837.83536,
+      "last_run": 1797980837.83536,
       "last_status": "unchanged",
-      "next_due": 1797956402.67359,
+      "next_due": 1798072894.782289,
       "target_id": "epa-environmental-justice"
     },
     {
@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797899760.6422927,
-      "last_run": 1797899760.6422927,
+      "last_ok": 1797980838.64984,
+      "last_run": 1797980838.64984,
       "last_status": "observed",
-      "next_due": 1797978697.1202917,
+      "next_due": 1798074241.0090206,
       "target_id": "nasa-climate"
     },
     {
@@ -192,10 +192,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797866508.0785134,
-      "last_run": 1797866508.0785134,
+      "last_ok": 1797980839.2385085,
+      "last_run": 1797980839.2385085,
       "last_status": "unchanged",
-      "next_due": 1797957343.9592865,
+      "next_due": 1798064988.6974902,
       "target_id": "epa-ejscreen-page"
     }
   ]
