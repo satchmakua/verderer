@@ -156,19 +156,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798066601.0285208,
-      "last_run": 1798066601.0285208,
+      "last_ok": 1798152951.9113004,
+      "last_run": 1798152951.9113004,
       "last_status": "unchanged",
-      "next_due": 1798146629.8373942,
+      "next_due": 1798237627.3441842,
       "target_id": "noaa-billion-dollar-disasters"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798066601.7751992,
-      "last_run": 1798066601.7751992,
+      "last_ok": 1798152952.401286,
+      "last_run": 1798152952.401286,
       "last_status": "unchanged",
-      "next_due": 1798146882.1146197,
+      "next_due": 1798234811.2938058,
       "target_id": "cdc-environmental-justice-index"
     },
     {
@@ -192,10 +192,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798066603.3091428,
-      "last_run": 1798066603.3091428,
+      "last_ok": 1798152953.3731396,
+      "last_run": 1798152953.3731396,
       "last_status": "unchanged",
-      "next_due": 1798152386.2350292,
+      "next_due": 1798239894.9276464,
       "target_id": "epa-ejscreen-page"
     }
   ]
