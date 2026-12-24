@@ -93,19 +93,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797980825.6280963,
-      "last_run": 1797980825.6280963,
+      "last_ok": 1798092327.652923,
+      "last_run": 1798092327.652923,
       "last_status": "observed",
-      "next_due": 1798068995.2751095,
+      "next_due": 1798185601.8482614,
       "target_id": "usda-climate-hubs"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798005627.9288294,
-      "last_run": 1798005627.9288294,
+      "last_ok": 1798092328.0703666,
+      "last_run": 1798092328.0703666,
       "last_status": "observed",
-      "next_due": 1798084143.9475012,
+      "next_due": 1798170737.0841715,
       "target_id": "fema-nri"
     },
     {
@@ -138,19 +138,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798005648.9227858,
-      "last_run": 1798005648.9227858,
-      "last_status": "unchanged",
-      "next_due": 1798088377.9023895,
+      "last_ok": 1798092328.3918731,
+      "last_run": 1798092328.3918731,
+      "last_status": "observed",
+      "next_due": 1798171300.2221506,
       "target_id": "epa-ghg-inventory"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797980837.83536,
-      "last_run": 1797980837.83536,
+      "last_ok": 1798092328.510141,
+      "last_run": 1798092328.510141,
       "last_status": "unchanged",
-      "next_due": 1798072894.782289,
+      "next_due": 1798176501.27094,
       "target_id": "epa-environmental-justice"
     },
     {
@@ -174,10 +174,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1797980838.64984,
-      "last_run": 1797980838.64984,
+      "last_ok": 1798092329.8255372,
+      "last_run": 1798092329.8255372,
       "last_status": "observed",
-      "next_due": 1798074241.0090206,
+      "next_due": 1798179051.3562672,
       "target_id": "nasa-climate"
     },
     {

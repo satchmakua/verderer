@@ -1,12 +1,12 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1798005634\"",
-      "last_modified": "Wed, 23 Dec 2026 06:00:34 GMT"
+      "etag": "\"1798091295\"",
+      "last_modified": "Thu, 24 Dec 2026 05:48:15 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
-      "etag": "\"1797980811-gzip\"",
-      "last_modified": "Tue, 22 Dec 2026 23:06:51 GMT"
+      "etag": "\"1798088767-gzip\"",
+      "last_modified": "Thu, 24 Dec 2026 05:06:07 GMT"
     },
     "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a": {
       "etag": "W/\"1798066600\"",
@@ -26,8 +26,8 @@
       "etag": "W/\"6b241ea7-1976\""
     },
     "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks": {
-      "etag": "W/\"1798003485\"",
-      "last_modified": "Wed, 23 Dec 2026 05:24:45 GMT"
+      "etag": "W/\"1798078744\"",
+      "last_modified": "Thu, 24 Dec 2026 02:19:04 GMT"
     },
     "https://www.epa.gov/ghgreporting": {
       "etag": "W/\"1798061617\"",
