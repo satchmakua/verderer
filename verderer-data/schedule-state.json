@@ -3,10 +3,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178405.3394065,
-      "last_run": 1798178405.3394065,
+      "last_ok": 1798239329.0857558,
+      "last_run": 1798239329.0857558,
       "last_status": "unchanged",
-      "next_due": 1798219369.1955802,
+      "next_due": 1798279677.5633397,
       "target_id": "epa-ghgrp"
     },
     {
@@ -21,28 +21,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178405.9728005,
-      "last_run": 1798178405.9728005,
+      "last_ok": 1798239329.2541962,
+      "last_run": 1798239329.2541962,
       "last_status": "unchanged",
-      "next_due": 1798223318.0434935,
+      "next_due": 1798279381.3959215,
       "target_id": "epa-drinking-water-mcl"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798120407.8789158,
-      "last_run": 1798120407.8789158,
-      "last_status": "observed",
-      "next_due": 1798214239.7879183,
+      "last_ok": 1798239330.2507834,
+      "last_run": 1798239330.2507834,
+      "last_status": "unchanged",
+      "next_due": 1798324960.6955404,
       "target_id": "epa-glyphosate"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178406.7671661,
-      "last_run": 1798178406.7671661,
+      "last_ok": 1798239331.2601779,
+      "last_run": 1798239331.2601779,
       "last_status": "unchanged",
-      "next_due": 1798220663.0834115,
+      "next_due": 1798284315.615606,
       "target_id": "epa-climate-indicators"
     },
     {
@@ -75,19 +75,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178408.0725877,
-      "last_run": 1798178408.0725877,
+      "last_ok": 1798239332.5744097,
+      "last_run": 1798239332.5744097,
       "last_status": "observed",
-      "next_due": 1798222212.660451,
+      "next_due": 1798280348.4008183,
       "target_id": "noaa-climate-gov"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798120410.7898269,
-      "last_run": 1798120410.7898269,
+      "last_ok": 1798239333.0978286,
+      "last_run": 1798239333.0978286,
       "last_status": "unchanged",
-      "next_due": 1798206741.971102,
+      "next_due": 1798318036.1965601,
       "target_id": "noaa-co2-trends"
     },
     {
@@ -111,28 +111,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178409.732431,
-      "last_run": 1798178409.732431,
+      "last_ok": 1798239333.5498757,
+      "last_run": 1798239333.5498757,
       "last_status": "unchanged",
-      "next_due": 1798219078.0232935,
+      "next_due": 1798281724.5070662,
       "target_id": "epa-pfas-drinking-water"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178409.7823448,
-      "last_run": 1798178409.7823448,
+      "last_ok": 1798239333.5953517,
+      "last_run": 1798239333.5953517,
       "last_status": "unchanged",
-      "next_due": 1798223202.0736287,
+      "next_due": 1798280930.2125566,
       "target_id": "epa-naaqs-table"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178410.9365523,
-      "last_run": 1798178410.9365523,
+      "last_ok": 1798239334.5926778,
+      "last_run": 1798239334.5926778,
       "last_status": "unchanged",
-      "next_due": 1798223623.4795716,
+      "next_due": 1798281416.9468787,
       "target_id": "epa-endangerment-finding"
     },
     {
@@ -156,19 +156,19 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798152951.9113004,
-      "last_run": 1798152951.9113004,
+      "last_ok": 1798239335.5931003,
+      "last_run": 1798239335.5931003,
       "last_status": "unchanged",
-      "next_due": 1798237627.3441842,
+      "next_due": 1798330197.8922198,
       "target_id": "noaa-billion-dollar-disasters"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798152952.401286,
-      "last_run": 1798152952.401286,
+      "last_ok": 1798239335.965592,
+      "last_run": 1798239335.965592,
       "last_status": "unchanged",
-      "next_due": 1798234811.2938058,
+      "next_due": 1798332439.5993094,
       "target_id": "cdc-environmental-justice-index"
     },
     {
