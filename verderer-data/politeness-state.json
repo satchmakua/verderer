@@ -1,23 +1,23 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1798091295\"",
-      "last_modified": "Thu, 24 Dec 2026 05:48:15 GMT"
+      "etag": "\"1798173718\"",
+      "last_modified": "Fri, 25 Dec 2026 04:41:58 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
       "etag": "\"1798088767-gzip\"",
       "last_modified": "Thu, 24 Dec 2026 05:06:07 GMT"
     },
     "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a": {
-      "etag": "W/\"1798116569\"",
-      "last_modified": "Thu, 24 Dec 2026 12:49:29 GMT"
+      "etag": "W/\"1798132472\"",
+      "last_modified": "Thu, 24 Dec 2026 17:14:32 GMT"
     },
     "https://www.epa.gov/climate-indicators": {
       "etag": "W/\"6b241ea7-1976\""
     },
     "https://www.epa.gov/criteria-air-pollutants/naaqs-table": {
-      "etag": "W/\"1798090735\"",
-      "last_modified": "Thu, 24 Dec 2026 05:38:55 GMT"
+      "etag": "W/\"1798132790\"",
+      "last_modified": "Thu, 24 Dec 2026 17:19:50 GMT"
     },
     "https://www.epa.gov/ejscreen": {
       "etag": "W/\"6b241ea7-1976\""
@@ -26,24 +26,24 @@
       "etag": "W/\"6b241ea7-1976\""
     },
     "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks": {
-      "etag": "W/\"1798078744\"",
-      "last_modified": "Thu, 24 Dec 2026 02:19:04 GMT"
+      "etag": "W/\"1798132792\"",
+      "last_modified": "Thu, 24 Dec 2026 17:19:52 GMT"
     },
     "https://www.epa.gov/ghgreporting": {
-      "etag": "W/\"1798088965\"",
-      "last_modified": "Thu, 24 Dec 2026 05:09:25 GMT"
+      "etag": "W/\"1798132550\"",
+      "last_modified": "Thu, 24 Dec 2026 17:15:50 GMT"
     },
     "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations": {
-      "etag": "W/\"1798088890\"",
-      "last_modified": "Thu, 24 Dec 2026 05:08:10 GMT"
+      "etag": "W/\"1798132296\"",
+      "last_modified": "Thu, 24 Dec 2026 17:11:36 GMT"
     },
     "https://www.epa.gov/ingredients-used-pesticide-products/glyphosate": {
       "etag": "W/\"1798089099\"",
       "last_modified": "Thu, 24 Dec 2026 05:11:39 GMT"
     },
     "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas": {
-      "etag": "W/\"1798088882\"",
-      "last_modified": "Thu, 24 Dec 2026 05:08:02 GMT"
+      "etag": "W/\"1798132990\"",
+      "last_modified": "Thu, 24 Dec 2026 17:23:10 GMT"
     },
     "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip": {
       "last_modified": "Tue, 15 Oct 2024 14:42:16 GMT"
