@@ -102,10 +102,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178408.9416733,
-      "last_run": 1798178408.9416733,
+      "last_ok": 1798264418.100063,
+      "last_run": 1798264418.100063,
       "last_status": "observed",
-      "next_due": 1798261707.9055438,
+      "next_due": 1798359279.172375,
       "target_id": "fema-nri"
     },
     {
@@ -147,10 +147,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798178412.988704,
-      "last_run": 1798178412.988704,
+      "last_ok": 1798264418.6853023,
+      "last_run": 1798264418.6853023,
       "last_status": "unchanged",
-      "next_due": 1798260638.4425282,
+      "next_due": 1798349712.3367903,
       "target_id": "epa-environmental-justice"
     },
     {
@@ -192,10 +192,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798152953.3731396,
-      "last_run": 1798152953.3731396,
+      "last_ok": 1798264419.180176,
+      "last_run": 1798264419.180176,
       "last_status": "unchanged",
-      "next_due": 1798239894.9276464,
+      "next_due": 1798356296.1342595,
       "target_id": "epa-ejscreen-page"
     }
   ]
