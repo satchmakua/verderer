@@ -1,8 +1,8 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1798494700\"",
-      "last_modified": "Mon, 28 Dec 2026 21:51:40 GMT"
+      "etag": "\"1798608925\"",
+      "last_modified": "Wed, 30 Dec 2026 05:35:25 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
       "etag": "\"1798571113-gzip\"",
@@ -26,8 +26,8 @@
       "etag": "W/\"6b241ea7-1976\""
     },
     "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks": {
-      "etag": "W/\"1798496032\"",
-      "last_modified": "Mon, 28 Dec 2026 22:13:52 GMT"
+      "etag": "W/\"1798608559\"",
+      "last_modified": "Wed, 30 Dec 2026 05:29:19 GMT"
     },
     "https://www.epa.gov/ghgreporting": {
       "etag": "W/\"1798562894\"",
