@@ -1,12 +1,12 @@
 {
   "validators": {
     "https://hazards.fema.gov/nri/": {
-      "etag": "\"1798692591\"",
-      "last_modified": "Thu, 31 Dec 2026 04:49:51 GMT"
+      "etag": "\"1798782539\"",
+      "last_modified": "Fri, 01 Jan 2027 05:48:59 GMT"
     },
     "https://www.climatehubs.usda.gov/": {
-      "etag": "\"1798657616-gzip\"",
-      "last_modified": "Wed, 30 Dec 2026 19:06:56 GMT"
+      "etag": "\"1798783615-gzip\"",
+      "last_modified": "Fri, 01 Jan 2027 06:06:55 GMT"
     },
     "https://www.epa.gov/climate-change/endangerment-and-cause-or-contribute-findings-greenhouse-gases-under-section-202a": {
       "etag": "W/\"1798746677\"",
@@ -16,8 +16,8 @@
       "etag": "W/\"6b241ea7-1976\""
     },
     "https://www.epa.gov/criteria-air-pollutants/naaqs-table": {
-      "etag": "W/\"1798734343\"",
-      "last_modified": "Thu, 31 Dec 2026 16:25:43 GMT"
+      "etag": "W/\"1798763568\"",
+      "last_modified": "Fri, 01 Jan 2027 00:32:48 GMT"
     },
     "https://www.epa.gov/ejscreen": {
       "etag": "W/\"6b241ea7-1976\""

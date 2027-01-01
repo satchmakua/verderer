@@ -84,28 +84,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798659154.907873,
-      "last_run": 1798659154.907873,
+      "last_ok": 1798786547.1967413,
+      "last_run": 1798786547.1967413,
       "last_status": "unchanged",
-      "next_due": 1798749261.5411403,
+      "next_due": 1798865336.5884798,
       "target_id": "noaa-co2-trends"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798659155.2755363,
-      "last_run": 1798659155.2755363,
+      "last_ok": 1798786626.8768425,
+      "last_run": 1798786626.8768425,
       "last_status": "observed",
-      "next_due": 1798747029.2707992,
+      "next_due": 1798871726.8040955,
       "target_id": "usda-climate-hubs"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798698141.971426,
-      "last_run": 1798698141.971426,
+      "last_ok": 1798786627.5918467,
+      "last_run": 1798786627.5918467,
       "last_status": "observed",
-      "next_due": 1798781307.3610475,
+      "next_due": 1798881088.0100956,
       "target_id": "fema-nri"
     },
     {
@@ -120,10 +120,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798746675.107328,
-      "last_run": 1798746675.107328,
+      "last_ok": 1798786628.2769647,
+      "last_run": 1798786628.2769647,
       "last_status": "unchanged",
-      "next_due": 1798785901.669908,
+      "next_due": 1798832324.08797,
       "target_id": "epa-naaqs-table"
     },
     {
@@ -147,10 +147,10 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798659158.037634,
-      "last_run": 1798659158.037634,
+      "last_ok": 1798786628.5630047,
+      "last_run": 1798786628.5630047,
       "last_status": "unchanged",
-      "next_due": 1798747965.5729656,
+      "next_due": 1798876392.8807056,
       "target_id": "epa-environmental-justice"
     },
     {
@@ -165,28 +165,28 @@
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798698142.6887841,
-      "last_run": 1798698142.6887841,
+      "last_ok": 1798786629.7893007,
+      "last_run": 1798786629.7893007,
       "last_status": "unchanged",
-      "next_due": 1798776049.0132926,
+      "next_due": 1798871386.991395,
       "target_id": "cdc-environmental-justice-index"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798698143.7225597,
-      "last_run": 1798698143.7225597,
+      "last_ok": 1798786629.947954,
+      "last_run": 1798786629.947954,
       "last_status": "observed",
-      "next_due": 1798779051.4364228,
+      "next_due": 1798874072.46943,
       "target_id": "nasa-climate"
     },
     {
       "consecutive_failures": 0,
       "last_error": "",
-      "last_ok": 1798698144.2658925,
-      "last_run": 1798698144.2658925,
+      "last_ok": 1798786630.3997533,
+      "last_run": 1798786630.3997533,
       "last_status": "unchanged",
-      "next_due": 1798782349.7977817,
+      "next_due": 1798874762.2567525,
       "target_id": "nca5-noaa-repository"
     },
     {
