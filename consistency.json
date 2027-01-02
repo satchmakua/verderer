@@ -1,0 +1,19 @@
+{
+  "schema": "verderer.consistency/v1",
+  "origin": "verderer.watchdog/m1-log",
+  "from": 1210,
+  "to": 1215,
+  "old_checkpoint": "verderer.watchdog/m1-log\n1210\nTox24SETB5XZoqB8djcvysf4faZaubZCrA5BKQQFZaw=\n\n\u2014 verderer.watchdog/m1-log IbxwBaqXd80pYiudT3zVEUJ1g37Gem/mY1HQGOG10zFpinH01JvqDKyCuIRApS4tCiJSZjcCX9fSsc0+wSqKm6ZF6Qo=\n",
+  "new_checkpoint": "verderer.watchdog/m1-log\n1215\njXJPGLRCSJoNeel+MS+k+t1O7o8bq1lOD4Nu/RKjqXU=\n\n\u2014 verderer.watchdog/m1-log IbxwBQFg/uECcKTw0vYW/076Gi4EkMD//BvKslJ16+bTofgWeIy2GN5i5m8qbj8akG+O4FVtKdtdnHr8eQGgzGab3AM=\n",
+  "proof": [
+    "b4ab54ff346fe233c1cc0ee119faeb6ff121c50b2504733cdcebcb6789b08725",
+    "9c8bae59922c967f080716305c055fe0dd4ec532e866dcbe4ecdeb99a484a137",
+    "dc0048e661a81c13a898eca40516fd92e5061aee070ae87e4b3327e2bd479a27",
+    "2a37149290b17738554eb3ad6e6edb44d2194bf700908ceb178a489a9ec7d28a",
+    "f004014275beb567cd8d546f07c47e1a8b03752b64eb5dddadf845000d99ce09",
+    "b0bb8b430bdd7a7c4dde036344501993eee338d3584b4366b3171ed178bb807f",
+    "43161c5c054410f56463490aa2795dc069fedf8aae407865bf2e4312606635f6",
+    "fbc76fae564f2242fbb4aa26842aca14e76e8eb62665f975ccff33285d652dbc"
+  ],
+  "pubkey_hex": "5ba707a9c137b726d5494d73d9d946e581969cbc65f01dab5e3bcf83a52a24db"
+}
